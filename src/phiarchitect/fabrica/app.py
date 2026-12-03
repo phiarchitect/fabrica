@@ -1,0 +1,106 @@
+"""Command-line interface for ``phiarchitect.fabrica``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections.abc import Sequence
+
+from .atelier import ATELIER_ROLES
+from .vocabulary import TradeDivision
+
+__all__ = [
+    "build_parser",
+    "main",
+    "run",
+]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Construct the command-line argument parser.
+
+    Returns:
+        Configured :class:`argparse.ArgumentParser` instance.
+    """
+    parser = argparse.ArgumentParser(
+        prog="fabrica",
+        description=(
+            "Grounded AI-augmented architectural practice — Engelbart's Augmented "
+            "Architect workshop integrated with modern trades, codes, IngeTrazo "
+            "BIM/IFC, and FreeCAD fabrication."
+        ),
+    )
+    parser.add_argument(
+        "command",
+        nargs="?",
+        default="summary",
+        choices=("summary", "roles", "trades"),
+        help="Inspection command to run (default: summary).",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        dest="as_json",
+        help="Emit structured JSON output.",
+    )
+    return parser
+
+
+def run(argv: Sequence[str] | None = None) -> int:
+    """Execute the command-line workflow.
+
+    Args:
+        argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
+
+    Returns:
+        Exit code (``0`` on success).
+    """
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else [])
+
+    if args.command == "roles":
+        payload = [
+            {
+                "slug": role.slug,
+                "title": role.title,
+                "loci": list(role.engelbart_loci),
+                "tools": list(role.tools),
+                "gate": role.verification_gate,
+            }
+            for role in ATELIER_ROLES
+        ]
+        if args.as_json:
+            print(json.dumps(payload, indent=2))
+        else:
+            for role in ATELIER_ROLES:
+                loci = ", ".join(f"[{loc}]" for loc in role.engelbart_loci)
+                print(f"{role.slug:12s}  {role.title} ({loci})")
+        return 0
+
+    if args.command == "trades":
+        trades = [trade.value for trade in TradeDivision]
+        if args.as_json:
+            print(json.dumps(trades, indent=2))
+        else:
+            for trade in trades:
+                print(trade)
+        return 0
+
+    summary = {
+        "package": "phiarchitect.fabrica",
+        "mission": "Grounded AI architecture for real-world trades, codes, BIM/IFC, and craft.",
+        "sibling": "phiarchitect.holonica",
+        "role_count": len(ATELIER_ROLES),
+        "trade_count": len(TradeDivision),
+    }
+    if args.as_json:
+        print(json.dumps(summary, indent=2))
+    else:
+        print(f"Fabrica — {summary['mission']}")
+        print(f"Atelier roles: {summary['role_count']} | Trade divisions: {summary['trade_count']}")
+    return 0
+
+
+def main() -> None:
+    """Console-script entry point."""
+    raise SystemExit(run())

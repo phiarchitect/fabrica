@@ -1,0 +1,35 @@
+phi ARCHITECT • fabrica
+=======================
+
+**Visit the Online Documentation:** https://phiarchitect.github.io/fabrica/
+
+**Grounded AI-augmented architectural practice — Engelbart's Augmented Architect workshop integrated with modern trades, building codes, IngeTrazo BIM/IFC, and FreeCAD fabrication.**
+
+Mission
+-------
+
+Vitruvius opened *De Architectura* with *fabrica et ratiocinatio* — practical craft joined to reasoned theory. ``phiarchitect/fabrica`` translates the voice-first, human-clerk workflow pioneered in `phiarchitect/mountangel <https://github.com/phiarchitect/mountangel>`_ and documented in `photon-platform/engelbart <https://github.com/photon-platform/engelbart>`_ into a repeatable, grounded studio framework for designing real, permittable, buildable architecture today.
+
+``fabrica`` is intentionally **not** bound to a biomimetic or speculative model. It speaks the language of real construction — working-point survey datums, trade divisions, building codes, IFC classes, hermetic 3D assemblies, heliodon solar verification, and quantity takeoffs — while serving as the **graduation target** for proven concepts emerging from its speculative sibling, `phiarchitect/holonica <https://github.com/phiarchitect/holonica>`_.
+
+Sibling Ventures
+----------------
+
+- **``phiarchitect/fabrica`` (this repository)** — Grounded AI architecture: modern trades, codes, materials, IngeTrazo BIM/IFC, FreeCAD/Maker fabrication, and Engelbart's Augmented Architect Workshop.
+- **``phiarchitect/holonica``** — Experimental living architecture: *"bodies living in bodies,"* homeostatic organ systems, holarchic composition, and straightedge-and-compass algorithmic unfolding.
+
+Repository Contents
+-------------------
+
+- ``src/phiarchitect/fabrica/`` — Core Python 3.13 domain vocabulary, atelier role registry, and CLI.
+- ``docsrc/`` — Sphinx Foundation documentation site compiled by `PHOTON publish <https://github.com/photon-platform/publish>`_.
+- ``tests/`` & ``demos/`` — Automated verification suite and runnable hillside studio brief example.
+
+Local Build & Verification
+--------------------------
+
+.. code-block:: bash
+
+   PYTHONPATH=src pytest tests
+   ruff check src tests demos
+   publish build --repo /home/phi/PROJECTS/phiarchitect/fabrica --jobs 4 --json
