@@ -7,6 +7,7 @@ import json
 from collections.abc import Sequence
 
 from .atelier import ATELIER_ROLES
+from .lessons import LESSONS_LEDGER
 from .vocabulary import TradeDivision
 
 __all__ = [
@@ -25,16 +26,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fabrica",
         description=(
-            "Grounded AI-augmented architectural practice — Engelbart's Augmented "
-            "Architect workshop integrated with modern trades, codes, IngeTrazo "
-            "BIM/IFC, and FreeCAD fabrication."
+            "Instrumental anchor for grounded AI-augmented architectural practice — "
+            "processes, lessons learned, Engelbart's Augmented Architect workshop, "
+            "trades, codes, IngeTrazo BIM/IFC, and FreeCAD fabrication."
         ),
     )
     parser.add_argument(
         "command",
         nargs="?",
         default="summary",
-        choices=("summary", "roles", "trades"),
+        choices=("summary", "roles", "trades", "lessons"),
         help="Inspection command to run (default: summary).",
     )
     parser.add_argument(
@@ -86,18 +87,46 @@ def run(argv: Sequence[str] | None = None) -> int:
                 print(trade)
         return 0
 
+    if args.command == "lessons":
+        payload = [
+            {
+                "slug": lesson.slug,
+                "title": lesson.title,
+                "source_project": lesson.source_project,
+                "clerk_role": lesson.clerk_role,
+                "vocabulary_terms": list(lesson.vocabulary_terms),
+                "verification_gate": lesson.verification_gate,
+            }
+            for lesson in LESSONS_LEDGER
+        ]
+        if args.as_json:
+            print(json.dumps(payload, indent=2))
+        else:
+            for lesson in LESSONS_LEDGER:
+                print(f"{lesson.slug:32s}  [{lesson.source_project}] {lesson.title}")
+        return 0
+
     summary = {
         "package": "phiarchitect.fabrica",
-        "mission": "Grounded AI architecture for real-world trades, codes, BIM/IFC, and craft.",
+        "anchor_role": "instrumental",
+        "mission": (
+            "Instrumental anchor capturing grounded AI architecture processes, "
+            "lessons learned, and buildable craft vocabulary."
+        ),
         "sibling": "phiarchitect.holonica",
         "role_count": len(ATELIER_ROLES),
         "trade_count": len(TradeDivision),
+        "lesson_count": len(LESSONS_LEDGER),
     }
     if args.as_json:
         print(json.dumps(summary, indent=2))
     else:
         print(f"Fabrica — {summary['mission']}")
-        print(f"Atelier roles: {summary['role_count']} | Trade divisions: {summary['trade_count']}")
+        print(
+            f"Atelier roles: {summary['role_count']} | "
+            f"Trades: {summary['trade_count']} | "
+            f"Lessons: {summary['lesson_count']}"
+        )
     return 0
 
 

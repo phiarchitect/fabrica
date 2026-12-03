@@ -11,6 +11,7 @@ Inspect the ``fabrica`` workshop roles, standard construction trade divisions, o
 
    PYTHONPATH=src python3 -m phiarchitect.fabrica summary
    PYTHONPATH=src python3 -m phiarchitect.fabrica roles --json
+   PYTHONPATH=src python3 -m phiarchitect.fabrica lessons
    PYTHONPATH=src python3 -m phiarchitect.fabrica trades
    PYTHONPATH=src python3 demos/demo.py
 

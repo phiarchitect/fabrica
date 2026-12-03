@@ -2,7 +2,7 @@
 
 .. container:: author-overline
 
-   phi ARCHITECT • grounded AI architecture
+   phi ARCHITECT • instrumental anchor for AI architecture
 
 =======
 Fabrica
@@ -13,9 +13,10 @@ Fabrica
 Core Pillars
 ------------
 
+- **The Instrumental Anchor** (:doc:`lessons/index`) — Captures repeatable processes, verification gates, anti-patterns, and buildable craft vocabulary distilled from real design and analysis projects (``mountangel``, ``GOR-9``, ``maker``, and future commissions).
 - **The Augmented Architect Workshop** (:doc:`workshop/index`) — Voice-first human–clerk collaboration across five specialized architectural clerk roles mapped directly to Engelbart's 1962 framework.
 - **Trades, Codes & BIM/IFC Rigor** — Standard construction divisions (``TradeDivision``), traceable code requirements (``DesignRequirement``), and watertight ``unpaired == 0`` assemblies compiled into **IngeTrazo** and **FreeCAD / Maker**.
-- **The Graduation Bridge** — A deliberate twin-repo architecture paired with `phiarchitect/holonica <https://github.com/phiarchitect/holonica>`_: explore radical living-system ideas without constraint in ``holonica``, and graduate proven methods into real-world craft here in ``fabrica``.
+- **Twin-Anchor Synthesis** — Paired with theoretical anchor `phiarchitect/holonica <https://github.com/phiarchitect/holonica>`_: explore first-principles living systems and new architectural language in ``holonica``, and distill battle-tested methods and buildable craft here in ``fabrica``.
 
 .. toctree::
    :hidden:
@@ -23,6 +24,7 @@ Core Pillars
 
    about/index
    workshop/index
+   lessons/index
    usage/index
    demos/index
    log/index

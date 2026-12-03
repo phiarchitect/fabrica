@@ -1,16 +1,16 @@
 # phi ARCHITECT • `fabrica` (`phiarchitect/fabrica`)
 
-Grounded AI-augmented architectural practice — **Engelbart's Augmented Architect Workshop** integrated into today's standard construction processes, trades, building codes, materials, **IngeTrazo** BIM/IFC modeling, and **FreeCAD / `phi-WORKS/maker`** fabrication.
+**Instrumental Anchor** for grounded AI-augmented architectural practice — capturing repeatable processes, lessons learned, buildable craft vocabulary, and **Engelbart's Augmented Architect Workshop** integrated into today's standard construction trades, building codes, materials, **IngeTrazo** BIM/IFC modeling, and **FreeCAD / `phi-WORKS/maker`** fabrication.
 
 ---
 
-## 1. Repository Identity & Sibling Split
+## 1. Repository Identity & Twin-Anchor Role
 
 - **Organization**: `phiarchitect` (`phi ARCHITECT`)
 - **Package**: `phiarchitect.fabrica` (`src/phiarchitect/fabrica/`)
-- **Archetype**: `code` (Living workshop treatise + executable Python architecture specs)
-- **Sibling Venture**: [`phiarchitect/holonica`](file:///home/phi/PROJECTS/phiarchitect/holonica/GEMINI.md) — experimental, speculative, biomimetic/holarchic living architecture ("bodies living in bodies").
-- **Scope Boundary**: `fabrica` is deliberately **not** tied to an organic or biomimetic metaphor. It focuses on real-world buildability, standard trade divisions, building codes, deterministic IFC/quantity takeoffs, and conventional craft. Mature ideas proven in `holonica` may graduate into `fabrica` once they map cleanly to buildable assemblies and standards.
+- **Anchor Role**: **Instrumental Anchor** — distills concrete workflows, verification gates, anti-patterns, and practical terminology from every design and analysis project (`mountangel`, `GOR-9`, `maker`, and new commissions) so our buildable practice compounds over time (Engelbart C-Activity `[3b10u]`).
+- **Theoretical Anchor Sibling**: [`phiarchitect/holonica`](file:///home/phi/PROJECTS/phiarchitect/holonica/GEMINI.md) — experimental, speculative living architecture ("bodies living in bodies"), systems theory, and evolving theoretical vocabulary.
+- **Scope Boundary**: `fabrica` is deliberately **not** tied to an organic or biomimetic metaphor. It focuses on real-world buildability, standard trade divisions, building codes, deterministic IFC/quantity takeoffs, and conventional craft. Mature ideas proven in `holonica` graduate into `fabrica` once they map cleanly to buildable assemblies and standards.
 
 ---
 
@@ -18,8 +18,9 @@ Grounded AI-augmented architectural practice — **Engelbart's Augmented Archite
 
 - `src/phiarchitect/fabrica/vocabulary.py` — Grounded domain types (`TradeDivision`, `ToolchainTarget`, `DesignRequirement`, `AssemblySpec`, `ProjectBrief`).
 - `src/phiarchitect/fabrica/atelier.py` — Canonical Augmented Architect Workshop roles (`ATELIER_ROLES`: `arch-survey`, `arch-model`, `arch-code`, `arch-render`, `arch-docent`) linked to Engelbart's 1962 *Augmenting Human Intellect* loci (`[1a12]`–`[1a18]`, `[3b10t]`).
-- `src/phiarchitect/fabrica/app.py` — `fabrica` CLI (`summary`, `roles`, `trades`, `--json`).
-- `docsrc/` — Sphinx Foundation documentation site, workshop charter (`docsrc/workshop/`), glossary, demos, and project log.
+- `src/phiarchitect/fabrica/lessons.py` — Queryable instrumental lessons ledger (`LESSONS_LEDGER`, `ProcessLesson`) capturing durable workflows and terms from real projects.
+- `src/phiarchitect/fabrica/app.py` — `fabrica` CLI (`summary`, `roles`, `trades`, `lessons`, `--json`).
+- `docsrc/` — Sphinx Foundation documentation site, workshop charter (`docsrc/workshop/`), processes & lessons learned (`docsrc/lessons/`), glossary, demos, and project log.
 - `demos/demo.py` — Sample hillside studio `ProjectBrief` bridging Engelbart `[1a12]`–`[1a16]` to IngeTrazo BIM and FreeCAD Maker assemblies.
 
 ---

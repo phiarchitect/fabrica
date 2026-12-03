@@ -9,12 +9,14 @@ import pytest
 import phiarchitect.fabrica as pkg
 from phiarchitect.fabrica import (
     ATELIER_ROLES,
+    LESSONS_LEDGER,
     AssemblySpec,
     DesignRequirement,
     ProjectBrief,
     ToolchainTarget,
     TradeDivision,
     get_role,
+    lessons_for_project,
 )
 
 
@@ -25,12 +27,14 @@ def test_version_and_cli_summary(capsys: pytest.CaptureFixture[str]) -> None:
     assert pkg.run(["summary", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["package"] == "phiarchitect.fabrica"
+    assert data["anchor_role"] == "instrumental"
     assert data["sibling"] == "phiarchitect.holonica"
     assert data["role_count"] == len(ATELIER_ROLES)
+    assert data["lesson_count"] == len(LESSONS_LEDGER)
 
 
-def test_cli_roles_and_trades(capsys: pytest.CaptureFixture[str]) -> None:
-    """CLI lists workshop clerk roles and standard trade divisions."""
+def test_cli_roles_trades_and_lessons(capsys: pytest.CaptureFixture[str]) -> None:
+    """CLI lists workshop clerk roles, trade divisions, and project lessons."""
     assert pkg.run(["roles", "--json"]) == 0
     roles = json.loads(capsys.readouterr().out)
     assert any(role["slug"] == "arch-model" for role in roles)
@@ -39,6 +43,11 @@ def test_cli_roles_and_trades(capsys: pytest.CaptureFixture[str]) -> None:
     trades = json.loads(capsys.readouterr().out)
     assert TradeDivision.CONCRETE.value in trades
     assert TradeDivision.PLUMBING.value in trades
+
+    assert pkg.run(["lessons", "--json"]) == 0
+    lessons = json.loads(capsys.readouterr().out)
+    assert len(lessons) == len(LESSONS_LEDGER)
+    assert len(lessons_for_project("mountangel")) >= 3
 
 
 def test_get_role_lookup() -> None:
