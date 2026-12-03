@@ -1,0 +1,89 @@
+src.phiarchitect.fabrica.atelier
+================================
+
+.. py:module:: src.phiarchitect.fabrica.atelier
+
+.. autoapi-nested-parse::
+
+   Augmented Architect Workshop roles mapped from Engelbart (1962) to modern tools.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.atelier.ATELIER_ROLES
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.atelier.AtelierRole
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.atelier.get_role
+
+
+Module Contents
+---------------
+
+.. py:class:: AtelierRole
+
+   Specialized clerk role within the Augmented Architect Workshop.
+
+   :ivar slug: Short canonical skill/role identifier (e.g. ``"arch-survey"``).
+   :ivar title: Human-facing role title.
+   :ivar engelbart_loci: Purple Number loci in *Augmenting Human Intellect* (1962).
+   :ivar responsibility: Primary direct-contributive domain owned by this role.
+   :ivar tools: Concrete PHOTON / phi-WORKS / CAD tools backing the role.
+   :ivar verification_gate: Objective quality check guarding deliverables.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: engelbart_loci
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: responsibility
+      :type:  str
+
+
+   .. py:attribute:: tools
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: verification_gate
+      :type:  str
+
+
+.. py:data:: ATELIER_ROLES
+   :type:  tuple[AtelierRole, ...]
+
+.. py:function:: get_role(slug: str) -> AtelierRole
+
+   Look up an :class:`AtelierRole` by its canonical slug.
+
+   :param slug: Role slug such as ``"arch-model"``.
+
+   :returns: Matching :class:`AtelierRole` definition.
+
+   :raises KeyError: If no role matches ``slug``.
+
+

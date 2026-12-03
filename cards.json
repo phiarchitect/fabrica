@@ -1,0 +1,266 @@
+{
+  "schema": "photon.card.v1",
+  "site": {
+    "org": "phiarchitect",
+    "org_name": "phi ARCHITECT",
+    "repo": "fabrica",
+    "repo_name": "fabrica",
+    "title": "Fabrica",
+    "base_url": "https://phiarchitect.github.io/fabrica",
+    "github_url": "https://github.com/phiarchitect/fabrica",
+    "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png"
+  },
+  "cards": {
+    "about/index": {
+      "id": "about/index",
+      "docname": "about/index",
+      "type": "article",
+      "title": "About",
+      "url": "https://phiarchitect.github.io/fabrica/about/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "In Book I of De Architectura, Vitruvius wrote that architectural knowledge springs from two inseparable roots: fabrica (continuous practice and mastery of materials and construction) and ratiocinatio (reasoned explanation and proportion).…",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "About"
+    },
+    "changelog": {
+      "id": "changelog",
+      "docname": "changelog",
+      "type": "article",
+      "title": "Changelog",
+      "url": "https://phiarchitect.github.io/fabrica/changelog.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Initialized phiarchitect/fabrica as the grounded AI-augmented architecture sibling to phiarchitect/holonica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Changelog"
+    },
+    "connect": {
+      "id": "connect",
+      "docname": "connect",
+      "type": "article",
+      "title": "Connect",
+      "url": "https://phiarchitect.github.io/fabrica/connect.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Join the discussion, report issues, or contribute via GitHub:",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Connect"
+    },
+    "demos/demo": {
+      "id": "demos/demo",
+      "docname": "demos/demo",
+      "type": "article",
+      "title": "Demo",
+      "url": "https://phiarchitect.github.io/fabrica/demos/demo.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description_source": "empty",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Demo"
+    },
+    "demos/index": {
+      "id": "demos/index",
+      "docname": "demos/index",
+      "type": "article",
+      "title": "Demos",
+      "url": "https://phiarchitect.github.io/fabrica/demos/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Executable demonstration scripts in demos/:",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Demos"
+    },
+    "glossary": {
+      "id": "glossary",
+      "docname": "glossary",
+      "type": "article",
+      "title": "Glossary",
+      "url": "https://phiarchitect.github.io/fabrica/glossary.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Douglas Engelbart’s October 1962 archetype (AFOSR-3223, [1a11]–[1a18]) of an architect working in continuous dialogue with a computer “clerk” over a unified site, specification, and 3D model structure.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Glossary"
+    },
+    "index": {
+      "id": "index",
+      "docname": "index",
+      "type": "project",
+      "title": "Fabrica",
+      "url": "https://phiarchitect.github.io/fabrica/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Fabrica is the grounded, real-world AI architecture workshop of phi ARCHITECT — bringing Douglas Engelbart’s 1962 vision of the Augmented Architect (AFOSR-3223, [1a11]–[1a18]) directly into today’s construction trades, building codes…",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Fabrica"
+    },
+    "lessons/index": {
+      "id": "lessons/index",
+      "docname": "lessons/index",
+      "type": "article",
+      "title": "Processes & Lessons Learned",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "phiarchitect/fabrica serves as the instrumental anchor for all new design and analysis projects under phi ARCHITECT. Following Douglas Engelbart’s C-Activity discipline ([3b10u] — distilling working sessions into reusable methods and…",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Processes & Lessons Learned"
+    },
+    "log/26.337-000000/index": {
+      "id": "log/26.337-000000/index",
+      "docname": "log/26.337-000000/index",
+      "type": "log",
+      "title": "Initialize Fabrica & Twin Split",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.337-000000/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Established phiarchitect/fabrica as the grounded, buildable AI architecture workshop under phi ARCHITECT, paired with speculative sibling phiarchitect/holonica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Initialize Fabrica & Twin Split",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.337-000000",
+        "tags": [
+          "init",
+          "fabrica",
+          "architecture"
+        ],
+        "categories": [
+          "initialization"
+        ]
+      }
+    },
+    "log/index": {
+      "id": "log/index",
+      "docname": "log/index",
+      "type": "article",
+      "title": "Log",
+      "url": "https://phiarchitect.github.io/fabrica/log/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Chronological development and research log for phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Log"
+    },
+    "modules/api/src/phiarchitect/fabrica/__main__/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/__main__/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/__main__/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.__main__",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/__main__/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Package entry point for python -m phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.__main__"
+    },
+    "modules/api/src/phiarchitect/fabrica/app/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/app/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/app/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.app",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/app/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Command-line interface for phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.app"
+    },
+    "modules/api/src/phiarchitect/fabrica/atelier/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/atelier/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/atelier/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.atelier",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/atelier/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Augmented Architect Workshop roles mapped from Engelbart (1962) to modern tools.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.atelier"
+    },
+    "modules/api/src/phiarchitect/fabrica/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Public package interface for phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica"
+    },
+    "modules/api/src/phiarchitect/fabrica/lessons/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/lessons/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/lessons/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.lessons",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/lessons/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Distilled process patterns and lessons learned from real design & analysis projects.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.lessons"
+    },
+    "modules/api/src/phiarchitect/fabrica/vocabulary/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/vocabulary/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/vocabulary/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.vocabulary",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/vocabulary/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Core domain vocabulary for grounded AI-augmented architectural practice.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.vocabulary"
+    },
+    "modules/index": {
+      "id": "modules/index",
+      "docname": "modules/index",
+      "type": "article",
+      "title": "Modules",
+      "url": "https://phiarchitect.github.io/fabrica/modules/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "API summary for phiarchitect.fabrica:",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Modules"
+    },
+    "todos/index": {
+      "id": "todos/index",
+      "docname": "todos/index",
+      "type": "article",
+      "title": "Todos",
+      "url": "https://phiarchitect.github.io/fabrica/todos/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description_source": "empty",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Todos"
+    },
+    "usage/index": {
+      "id": "usage/index",
+      "docname": "usage/index",
+      "type": "article",
+      "title": "Usage",
+      "url": "https://phiarchitect.github.io/fabrica/usage/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Inspect the fabrica workshop roles, standard construction trade divisions, or run the local test and documentation suite on Python 3.13:",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Usage"
+    },
+    "workshop/index": {
+      "id": "workshop/index",
+      "docname": "workshop/index",
+      "type": "article",
+      "title": "The Augmented Architect Staff",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "In October 1962, Douglas Engelbart observed that a lone knowledge worker gets trapped juggling nine concurrent roles (policy maker, planner, specialist, clerk, janitor — [2c5d1]). Conventional CAD and BIM tools intensify that drag: the…",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "The Augmented Architect Staff"
+    }
+  },
+  "labels": {}
+}

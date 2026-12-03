@@ -1,0 +1,435 @@
+src.phiarchitect.fabrica
+========================
+
+.. py:module:: src.phiarchitect.fabrica
+
+.. autoapi-nested-parse::
+
+   Public package interface for ``phiarchitect.fabrica``.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /modules/api/src/phiarchitect/fabrica/__main__/index
+   /modules/api/src/phiarchitect/fabrica/app/index
+   /modules/api/src/phiarchitect/fabrica/atelier/index
+   /modules/api/src/phiarchitect/fabrica/lessons/index
+   /modules/api/src/phiarchitect/fabrica/vocabulary/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.ATELIER_ROLES
+   src.phiarchitect.fabrica.LESSONS_LEDGER
+   src.phiarchitect.fabrica.__version__
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.AtelierRole
+   src.phiarchitect.fabrica.ProcessLesson
+   src.phiarchitect.fabrica.AssemblySpec
+   src.phiarchitect.fabrica.DesignRequirement
+   src.phiarchitect.fabrica.ProjectBrief
+   src.phiarchitect.fabrica.ToolchainTarget
+   src.phiarchitect.fabrica.TradeDivision
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.main
+   src.phiarchitect.fabrica.run
+   src.phiarchitect.fabrica.get_role
+   src.phiarchitect.fabrica.lessons_for_project
+
+
+Package Contents
+----------------
+
+.. py:function:: main() -> None
+
+   Console-script entry point.
+
+
+.. py:function:: run(argv: collections.abc.Sequence[str] | None = None) -> int
+
+   Execute the command-line workflow.
+
+   :param argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
+
+   :returns: Exit code (``0`` on success).
+
+
+.. py:data:: ATELIER_ROLES
+   :type:  tuple[AtelierRole, ...]
+
+.. py:class:: AtelierRole
+
+   Specialized clerk role within the Augmented Architect Workshop.
+
+   :ivar slug: Short canonical skill/role identifier (e.g. ``"arch-survey"``).
+   :ivar title: Human-facing role title.
+   :ivar engelbart_loci: Purple Number loci in *Augmenting Human Intellect* (1962).
+   :ivar responsibility: Primary direct-contributive domain owned by this role.
+   :ivar tools: Concrete PHOTON / phi-WORKS / CAD tools backing the role.
+   :ivar verification_gate: Objective quality check guarding deliverables.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: engelbart_loci
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: responsibility
+      :type:  str
+
+
+   .. py:attribute:: tools
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: verification_gate
+      :type:  str
+
+
+.. py:function:: get_role(slug: str) -> AtelierRole
+
+   Look up an :class:`AtelierRole` by its canonical slug.
+
+   :param slug: Role slug such as ``"arch-model"``.
+
+   :returns: Matching :class:`AtelierRole` definition.
+
+   :raises KeyError: If no role matches ``slug``.
+
+
+.. py:data:: LESSONS_LEDGER
+   :type:  tuple[ProcessLesson, ...]
+
+.. py:class:: ProcessLesson
+
+   Reusable instrumental lesson captured from a design or analysis project.
+
+   :ivar slug: Short stable identifier for cross-referencing in specs and logs.
+   :ivar title: Concise imperative summary of the lesson.
+   :ivar source_project: Origin repository or commission (e.g. ``"phiarchitect/mountangel"``).
+   :ivar clerk_role: Primary atelier clerk role slug owning this practice.
+   :ivar process_rule: Actionable standard procedure to adopt in future projects.
+   :ivar anti_pattern: Fragile habit or failure mode this lesson eliminates.
+   :ivar vocabulary_terms: Shared terms introduced or sharpened by this lesson.
+   :ivar verification_gate: Concrete check proving the lesson was applied.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: source_project
+      :type:  str
+
+
+   .. py:attribute:: clerk_role
+      :type:  str
+
+
+   .. py:attribute:: process_rule
+      :type:  str
+
+
+   .. py:attribute:: anti_pattern
+      :type:  str
+
+
+   .. py:attribute:: vocabulary_terms
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: verification_gate
+      :type:  str
+
+
+.. py:function:: lessons_for_project(source_project: str) -> list[ProcessLesson]
+
+   Return all recorded lessons originating from a given project slug or substring.
+
+   :param source_project: Project identifier or substring (case-insensitive).
+
+   :returns: List of matching :class:`ProcessLesson` records.
+
+
+.. py:class:: AssemblySpec
+
+   Buildable architectural assembly tagged for BIM/IFC and quantity takeoff.
+
+   :ivar name: Human-readable assembly identifier.
+   :ivar ifc_class: Canonical IFC entity class (e.g. ``"IfcWall"``, ``"IfcSlab"``).
+   :ivar trade: Construction trade division responsible for execution.
+   :ivar target: Primary modeling or fabrication toolchain target.
+   :ivar nominal_thickness_mm: Optional nominal section thickness in millimeters.
+   :ivar material_ref: Reference to a project-native material card or finish spec.
+   :ivar hermetic_required: Whether the 3D solid must pass an ``unpaired == 0`` manifold gate.
+   :ivar requirement_refs: Tuple of :attr:`DesignRequirement.ref_id` keys satisfied.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: trade
+      :type:  TradeDivision
+
+
+   .. py:attribute:: target
+      :type:  ToolchainTarget
+
+
+   .. py:attribute:: nominal_thickness_mm
+      :type:  int | None
+      :value: None
+
+
+
+   .. py:attribute:: material_ref
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: hermetic_required
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: requirement_refs
+      :type:  tuple[str, ...]
+      :value: ()
+
+
+
+.. py:class:: DesignRequirement
+
+   Traceable code, site, or program requirement linked to a project brief.
+
+   :ivar ref_id: Stable Purple-Number-style reference identifier (e.g. ``"1a1"``).
+   :ivar title: Concise statement of the requirement.
+   :ivar discipline: Responsible trade or architectural domain.
+   :ivar verification: Concrete check confirming satisfaction in model or review.
+   :ivar code_reference: Optional building code or standard citation (e.g. ``"IRC R303"``).
+
+
+
+   .. py:attribute:: ref_id
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: discipline
+      :type:  str
+
+
+   .. py:attribute:: verification
+      :type:  str
+
+
+   .. py:attribute:: code_reference
+      :type:  str
+      :value: ''
+
+
+
+.. py:class:: ProjectBrief
+
+   Executable thought structure for a buildable architectural commission.
+
+   :ivar name: Project display title.
+   :ivar datum_name: Shared 3D survey working point (e.g. ``"WP #1"``).
+   :ivar jurisdiction: Applicable building code or planning jurisdiction.
+   :ivar requirements: Traceable program, site, and code requirements.
+   :ivar assemblies: Buildable BIM/fabrication assemblies comprising the work.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: datum_name
+      :type:  str
+
+
+   .. py:attribute:: jurisdiction
+      :type:  str
+
+
+   .. py:attribute:: requirements
+      :type:  tuple[DesignRequirement, ...]
+      :value: ()
+
+
+
+   .. py:attribute:: assemblies
+      :type:  tuple[AssemblySpec, ...]
+      :value: ()
+
+
+
+   .. py:method:: assemblies_by_trade() -> dict[TradeDivision, list[AssemblySpec]]
+
+      Group project assemblies by construction trade division.
+
+      :returns: Mapping from each represented :class:`TradeDivision` to its assemblies.
+
+
+
+   .. py:method:: unreferenced_requirements() -> list[DesignRequirement]
+
+      Return requirements not yet linked to at least one buildable assembly.
+
+      :returns: List of :class:`DesignRequirement` objects lacking assembly coverage.
+
+
+
+   .. py:method:: summary() -> dict[str, object]
+
+      Produce a structured machine-readable summary of the commission brief.
+
+      :returns: Dictionary containing datum, jurisdiction, counts, and trade coverage.
+
+
+
+.. py:class:: ToolchainTarget
+
+   Bases: :py:obj:`enum.StrEnum`
+
+
+   Downstream buildable CAD, BIM, fabrication, and publication targets.
+
+
+   .. py:attribute:: INGETRAZO_BIM
+      :value: 'ingetrazo-bim'
+
+
+
+   .. py:attribute:: FREECAD_MAKER
+      :value: 'freecad-maker'
+
+
+
+   .. py:attribute:: IFC_EXPORT
+      :value: 'ifc-export'
+
+
+
+   .. py:attribute:: WEBGL_MANUAL
+      :value: 'webgl-manual'
+
+
+
+   .. py:attribute:: STUDIO_QHD
+      :value: 'studio-qhd'
+
+
+
+.. py:class:: TradeDivision
+
+   Bases: :py:obj:`enum.StrEnum`
+
+
+   Standard construction trade divisions aligned with real-world building delivery.
+
+
+   .. py:attribute:: SITEWORK
+      :value: 'sitework'
+
+
+
+   .. py:attribute:: CONCRETE
+      :value: 'concrete'
+
+
+
+   .. py:attribute:: MASONRY
+      :value: 'masonry'
+
+
+
+   .. py:attribute:: METALS
+      :value: 'metals'
+
+
+
+   .. py:attribute:: WOOD_PLASTICS
+      :value: 'wood-and-plastics'
+
+
+
+   .. py:attribute:: THERMAL_MOISTURE
+      :value: 'thermal-and-moisture'
+
+
+
+   .. py:attribute:: OPENINGS
+      :value: 'openings'
+
+
+
+   .. py:attribute:: FINISHES
+      :value: 'finishes'
+
+
+
+   .. py:attribute:: MECHANICAL_HVAC
+      :value: 'mechanical-hvac'
+
+
+
+   .. py:attribute:: PLUMBING
+      :value: 'plumbing'
+
+
+
+   .. py:attribute:: ELECTRICAL
+      :value: 'electrical'
+
+
+
+.. py:data:: __version__
+   :value: '0.1.0'
+
+

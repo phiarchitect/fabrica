@@ -1,0 +1,271 @@
+src.phiarchitect.fabrica.vocabulary
+===================================
+
+.. py:module:: src.phiarchitect.fabrica.vocabulary
+
+.. autoapi-nested-parse::
+
+   Core domain vocabulary for grounded AI-augmented architectural practice.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.vocabulary.TradeDivision
+   src.phiarchitect.fabrica.vocabulary.ToolchainTarget
+   src.phiarchitect.fabrica.vocabulary.DesignRequirement
+   src.phiarchitect.fabrica.vocabulary.AssemblySpec
+   src.phiarchitect.fabrica.vocabulary.ProjectBrief
+
+
+Module Contents
+---------------
+
+.. py:class:: TradeDivision
+
+   Bases: :py:obj:`enum.StrEnum`
+
+
+   Standard construction trade divisions aligned with real-world building delivery.
+
+
+   .. py:attribute:: SITEWORK
+      :value: 'sitework'
+
+
+
+   .. py:attribute:: CONCRETE
+      :value: 'concrete'
+
+
+
+   .. py:attribute:: MASONRY
+      :value: 'masonry'
+
+
+
+   .. py:attribute:: METALS
+      :value: 'metals'
+
+
+
+   .. py:attribute:: WOOD_PLASTICS
+      :value: 'wood-and-plastics'
+
+
+
+   .. py:attribute:: THERMAL_MOISTURE
+      :value: 'thermal-and-moisture'
+
+
+
+   .. py:attribute:: OPENINGS
+      :value: 'openings'
+
+
+
+   .. py:attribute:: FINISHES
+      :value: 'finishes'
+
+
+
+   .. py:attribute:: MECHANICAL_HVAC
+      :value: 'mechanical-hvac'
+
+
+
+   .. py:attribute:: PLUMBING
+      :value: 'plumbing'
+
+
+
+   .. py:attribute:: ELECTRICAL
+      :value: 'electrical'
+
+
+
+.. py:class:: ToolchainTarget
+
+   Bases: :py:obj:`enum.StrEnum`
+
+
+   Downstream buildable CAD, BIM, fabrication, and publication targets.
+
+
+   .. py:attribute:: INGETRAZO_BIM
+      :value: 'ingetrazo-bim'
+
+
+
+   .. py:attribute:: FREECAD_MAKER
+      :value: 'freecad-maker'
+
+
+
+   .. py:attribute:: IFC_EXPORT
+      :value: 'ifc-export'
+
+
+
+   .. py:attribute:: WEBGL_MANUAL
+      :value: 'webgl-manual'
+
+
+
+   .. py:attribute:: STUDIO_QHD
+      :value: 'studio-qhd'
+
+
+
+.. py:class:: DesignRequirement
+
+   Traceable code, site, or program requirement linked to a project brief.
+
+   :ivar ref_id: Stable Purple-Number-style reference identifier (e.g. ``"1a1"``).
+   :ivar title: Concise statement of the requirement.
+   :ivar discipline: Responsible trade or architectural domain.
+   :ivar verification: Concrete check confirming satisfaction in model or review.
+   :ivar code_reference: Optional building code or standard citation (e.g. ``"IRC R303"``).
+
+
+
+   .. py:attribute:: ref_id
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: discipline
+      :type:  str
+
+
+   .. py:attribute:: verification
+      :type:  str
+
+
+   .. py:attribute:: code_reference
+      :type:  str
+      :value: ''
+
+
+
+.. py:class:: AssemblySpec
+
+   Buildable architectural assembly tagged for BIM/IFC and quantity takeoff.
+
+   :ivar name: Human-readable assembly identifier.
+   :ivar ifc_class: Canonical IFC entity class (e.g. ``"IfcWall"``, ``"IfcSlab"``).
+   :ivar trade: Construction trade division responsible for execution.
+   :ivar target: Primary modeling or fabrication toolchain target.
+   :ivar nominal_thickness_mm: Optional nominal section thickness in millimeters.
+   :ivar material_ref: Reference to a project-native material card or finish spec.
+   :ivar hermetic_required: Whether the 3D solid must pass an ``unpaired == 0`` manifold gate.
+   :ivar requirement_refs: Tuple of :attr:`DesignRequirement.ref_id` keys satisfied.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: trade
+      :type:  TradeDivision
+
+
+   .. py:attribute:: target
+      :type:  ToolchainTarget
+
+
+   .. py:attribute:: nominal_thickness_mm
+      :type:  int | None
+      :value: None
+
+
+
+   .. py:attribute:: material_ref
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: hermetic_required
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: requirement_refs
+      :type:  tuple[str, ...]
+      :value: ()
+
+
+
+.. py:class:: ProjectBrief
+
+   Executable thought structure for a buildable architectural commission.
+
+   :ivar name: Project display title.
+   :ivar datum_name: Shared 3D survey working point (e.g. ``"WP #1"``).
+   :ivar jurisdiction: Applicable building code or planning jurisdiction.
+   :ivar requirements: Traceable program, site, and code requirements.
+   :ivar assemblies: Buildable BIM/fabrication assemblies comprising the work.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: datum_name
+      :type:  str
+
+
+   .. py:attribute:: jurisdiction
+      :type:  str
+
+
+   .. py:attribute:: requirements
+      :type:  tuple[DesignRequirement, ...]
+      :value: ()
+
+
+
+   .. py:attribute:: assemblies
+      :type:  tuple[AssemblySpec, ...]
+      :value: ()
+
+
+
+   .. py:method:: assemblies_by_trade() -> dict[TradeDivision, list[AssemblySpec]]
+
+      Group project assemblies by construction trade division.
+
+      :returns: Mapping from each represented :class:`TradeDivision` to its assemblies.
+
+
+
+   .. py:method:: unreferenced_requirements() -> list[DesignRequirement]
+
+      Return requirements not yet linked to at least one buildable assembly.
+
+      :returns: List of :class:`DesignRequirement` objects lacking assembly coverage.
+
+
+
+   .. py:method:: summary() -> dict[str, object]
+
+      Produce a structured machine-readable summary of the commission brief.
+
+      :returns: Dictionary containing datum, jurisdiction, counts, and trade coverage.
+
+
+
