@@ -26,6 +26,7 @@ Core Pillars
    workshop/index
    lessons/index
    usage/index
+   gallery/index
    demos/index
    log/index
    modules/index

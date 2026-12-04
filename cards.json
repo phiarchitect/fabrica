@@ -70,6 +70,18 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "Demos"
     },
+    "gallery/index": {
+      "id": "gallery/index",
+      "docname": "gallery/index",
+      "type": "article",
+      "title": "Timber Tectonics 2026 — Studio Render Deck",
+      "url": "https://phiarchitect.github.io/fabrica/gallery/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description_source": "empty",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_29_iter7_variations_diptych.png",
+      "image_alt": "Iteration 7 side-by-side comparison of PHYLLO-DEEP-LAP vertical interlocking ribs and PHYLLO-NODE-KIT short straight struts with custom-angle walnut node hubs"
+    },
     "glossary": {
       "id": "glossary",
       "docname": "glossary",
@@ -92,8 +104,8 @@
       "description": "Fabrica is the grounded, real-world AI architecture workshop of phi ARCHITECT — bringing Douglas Engelbart’s 1962 vision of the Augmented Architect (AFOSR-3223, [1a11]–[1a18]) directly into today’s construction trades, building codes…",
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
-      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_07_phyllo_web.png",
-      "image_alt": "Scheme E PHYLLO-WEB Fibonacci 8x13 parastichy timber dome built from 10 plywood sheets at 92 percent nesting yield"
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_29_iter7_variations_diptych.png",
+      "image_alt": "Iteration 7 side-by-side comparison of PHYLLO-DEEP-LAP vertical interlocking ribs and PHYLLO-NODE-KIT short straight struts with custom-angle walnut node hubs"
     },
     "lessons/index": {
       "id": "lessons/index",
@@ -229,6 +241,39 @@
       },
       "labels": [
         "timber-tectonics-2026-iter56-log"
+      ]
+    },
+    "log/26.338-083500/index": {
+      "id": "log/26.338-083500/index",
+      "docname": "log/26.338-083500/index",
+      "type": "log",
+      "title": "Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.338-083500/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Two structural variations on the 16x16 rib-formed phyllotactic dome: vertical 145 mm edge-on interlocking half-lap ribs (PHYLLO-DEEP-LAP, 11/20 sheets) vs. 168 short straight struts slotting into 5 unique exact-angle walnut node hub…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_27_phyllo_nodekit_persp.png",
+      "image_alt": "Scheme L PHYLLO-NODE-KIT short straight struts fitted into dark walnut exact-angle crossing node hubs N1 through N5",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.338-083500",
+        "tags": [
+          "timber-tectonics-2026",
+          "phyllo-deep-lap",
+          "phyllo-node-kit",
+          "half-lap",
+          "crossing-hubs",
+          "mobile-gallery"
+        ],
+        "categories": [
+          "design-experiment",
+          "cnc-tectonics",
+          "geometry"
+        ]
+      },
+      "labels": [
+        "timber-tectonics-2026-iter7-log"
       ]
     },
     "log/index": {
@@ -379,6 +424,7 @@
   "labels": {
     "timber-tectonics-2026-log": "log/26.338-025000/index",
     "timber-tectonics-2026-iter34-log": "log/26.338-032500/index",
-    "timber-tectonics-2026-iter56-log": "log/26.338-043000/index"
+    "timber-tectonics-2026-iter56-log": "log/26.338-043000/index",
+    "timber-tectonics-2026-iter7-log": "log/26.338-083500/index"
   }
 }
