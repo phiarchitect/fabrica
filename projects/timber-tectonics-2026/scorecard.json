@@ -1135,5 +1135,294 @@
         }
       ]
     }
+  },
+  {
+    "slug": "phyllo-bend",
+    "title": "Scheme I: PHYLLO-BEND (Active-Bent Curved Ribbons + Rib-Formed Arch)",
+    "polyhedron_family": "16 CW x 16 CCW Active-Bent Geodesic-Shaped 1/2 in. Plywood Ribbons",
+    "bending_physics": {
+      "arc_length_m": 3.945995258668189,
+      "min_normal_bend_radius_m": 2.0458564893827877,
+      "avg_geodesic_curvature": 0.2605888512610002,
+      "max_geodesic_curvature": 0.5740850966607356,
+      "pin_count": 74.0,
+      "ribbon_count": 32.0
+    },
+    "us_stock": {
+      "kit_slug": "phyllo-bend",
+      "kit_title": "Scheme I: PHYLLO-BEND (Active-Bent Curved Ribbons + Rib-Formed Arch)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 160.3,
+      "max_module_mass_kg": 20.0,
+      "utilization_pct": 82.9,
+      "total_site_bolts": 32,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "8 sheets (82.9% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "12.70 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 20.0 kg (44 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 32 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "lima_stock": {
+      "kit_slug": "phyllo-bend",
+      "kit_title": "Scheme I: PHYLLO-BEND (Active-Bent Curved Ribbons + Rib-Formed Arch)",
+      "passed_all": false,
+      "passed_count": 8,
+      "total_checks": 9,
+      "total_mass_kg": 153.8,
+      "max_module_mass_kg": 19.2,
+      "utilization_pct": 82.8,
+      "total_site_bolts": 32,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "8 sheets (82.8% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": false,
+          "actual": "12.00 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 19.2 kg (42 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 32 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "arborea-90",
+    "title": "Scheme J: ARBOREA-90 (Flared Tree-Columns & Bridging Canopy)",
+    "polyhedron_family": "4 Flared 90-deg Columns (Linked Roots) Bridging Across Top Into Canopy",
+    "dihedral_angles_deg": [
+      90.0
+    ],
+    "us_stock": {
+      "kit_slug": "arborea-90",
+      "kit_title": "Scheme J: ARBOREA-90 (Flared Tree-Columns & Bridging Canopy)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 221.3,
+      "max_module_mass_kg": 27.7,
+      "utilization_pct": 79.7,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "8 sheets (79.7% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.25 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.8 m2 (213 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.72 m (8.92 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 27.7 kg (61 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "1950 mm W x 2180 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "lima_stock": {
+      "kit_slug": "arborea-90",
+      "kit_title": "Scheme J: ARBOREA-90 (Flared Tree-Columns & Bridging Canopy)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 225.1,
+      "max_module_mass_kg": 28.1,
+      "utilization_pct": 79.6,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "8 sheets (79.6% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.00 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.8 m2 (213 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.72 m (8.92 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 28.1 kg (62 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "1950 mm W x 2180 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    }
   }
 ]

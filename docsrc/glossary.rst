@@ -39,3 +39,12 @@ Glossary
 
    Zero-Waste Sheet Tessellation
       Designing a CNC kit of parts strictly around small polygons and straight strips that pack edge-to-edge on standard ``4 × 8 ft`` (``122 × 244 cm``) boards at ``>= 90%`` material utilization.
+
+   Active-Bent Geodesic Ribbon
+      A thin ``1/2"`` (``12.7 mm``) plywood strip CNC-cut flat along its exact integrated geodesic curvature ``κ_g(s)`` so it cold-bends smoothly flatwise onto a curved shell (``R_min >= 150t``) with zero steaming and tight spoon-to-spoon ``4 × 8 ft`` nesting.
+
+   Rib-Formed Entrance Arch
+      A pointed gothic-like ADA portal whose outline is formed directly by two double-laminated opposing structural spiral ribs crossing overhead, eliminating arbitrary cut-through openings and chopped rib stubs.
+
+   Flared Tree-Column Canopy
+      A column-and-canopy tectonic assembly built strictly from small ``90°`` corner-slotted squares and triangles whose bases widen into linked floor buttress roots and whose capitals branch overhead into a continuous coffered shade lattice.

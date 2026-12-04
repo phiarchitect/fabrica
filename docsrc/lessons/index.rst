@@ -52,6 +52,11 @@ Active Instrumental Ledger
      - ``arch-model``
      - Decompose spatial shells into small tessellating triangles, squares, golden ``36°–72°–72°`` triangles, and deep straight ``90°`` shear webs rather than large vacuated rings (>90% CNC yield, ~100× bending stiffness).
      - *Depth-by-90° Shear Web*, *Zero-Waste Tessellation*, *Phyllotactic Parastichy Web*
+   * - **Active-Bent Geodesic Ribbons & Rib-Formed Portals**
+     - ``timber-tectonics-2026``
+     - ``arch-model``
+     - Unroll exact geodesic curvature ``κ_g(s)`` into flat ``1/2"`` plywood boomerang strips (``R_min >= 150t``, zero steaming) nested spoon-to-spoon on ``4 × 8 ft`` sheets, and form ADA entrances directly from crossing structural ribs.
+     - *Active-Bent Geodesic Ribbon*, *Rib-Formed Entrance Arch*, *Flared Tree-Column Canopy*
 
 How New Projects Feed Back into the Anchors
 -------------------------------------------

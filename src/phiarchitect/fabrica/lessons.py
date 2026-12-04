@@ -143,6 +143,31 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
             ">= 90% CNC 4x8 ft sheet utilization and pure 90-deg 3-axis wood joinery."
         ),
     ),
+    ProcessLesson(
+        slug="active-bending-geodesic-ribbons",
+        title="Unroll geodesic curvature for flatwise active-bent ribbons and rib-formed portals",
+        source_project="phiarchitect/fabrica:timber-tectonics-2026",
+        clerk_role="arch-model",
+        process_rule=(
+            "Compute normal curvature k_n (enforcing R_min >= 150*t for cold-bent 1/2 in. ply) "
+            "and geodesic curvature k_g(s) along each 3D spiral, unroll the exact 2D boomerang "
+            "strip for spoon-to-spoon 4x8 ft CNC nesting, and let crossing structural ribs form "
+            "natural pointed entrance arches rather than chopping ribs along an arbitrary cutout."
+        ),
+        anti_pattern=(
+            "Forcing straight strips into non-geodesic spirals (inducing in-plane buckling) or "
+            "shearing off dome ribs mid-span around an overlaid doorway silhouette."
+        ),
+        vocabulary_terms=(
+            "Active-Bent Geodesic Ribbon",
+            "Rib-Formed Entrance Arch",
+            "Flared Tree-Column Canopy",
+        ),
+        verification_gate=(
+            "Analytical R_min >= 150*t check, 2D unrolled nesting sheet proof, and zero chopped "
+            "rib ends at the ADA portal threshold."
+        ),
+    ),
 )
 
 
