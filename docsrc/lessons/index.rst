@@ -47,6 +47,11 @@ Active Instrumental Ledger
      - ``arch-model``
      - Isolate reusable hardware modules and project-native ``.FCMat`` material cards from project scripts; derive mass, CoG, and cut lists parametrically.
      - *Component Module*, *Material Card*, *Parametric Takeoff*
+   * - **Small 90° Webs Over Hollow Cutouts**
+     - ``timber-tectonics-2026``
+     - ``arch-model``
+     - Decompose spatial shells into small tessellating triangles, squares, golden ``36°–72°–72°`` triangles, and deep straight ``90°`` shear webs rather than large vacuated rings (>90% CNC yield, ~100× bending stiffness).
+     - *Depth-by-90° Shear Web*, *Zero-Waste Tessellation*, *Phyllotactic Parastichy Web*
 
 How New Projects Feed Back into the Anchors
 -------------------------------------------

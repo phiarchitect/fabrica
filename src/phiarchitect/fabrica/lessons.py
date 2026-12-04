@@ -117,6 +117,32 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
         vocabulary_terms=("Component Module", "Material Card", "Parametric Takeoff"),
         verification_gate="Zero inline RGB constants; automated mass/CoG and takeoff generation.",
     ),
+    ProcessLesson(
+        slug="small-parts-90deg-web-nesting",
+        title="Favor small tessellating parts and pure 90-deg deep shear webs over hollow cutouts",
+        source_project="phiarchitect/fabrica:timber-tectonics-2026",
+        clerk_role="arch-model",
+        process_rule=(
+            "Decompose curved or polyhedral canopies into small tessellating polygons "
+            "(equilateral triangles, squares, 36-72-72 pentagonal golden triangles) and "
+            "180-190 mm deep straight rectangular shear webs interlocking at pure 90-deg "
+            "corners/half-laps to push 4x8 ft CNC nesting past 90% yield with ~100x stiffness."
+        ),
+        anti_pattern=(
+            "Cutting oversized vacuated polygonal rings from flat plywood sheets, wasting "
+            "25-45% of stock in awkward voids while relying on thin out-of-plane panels and "
+            "bulky custom-angled external spline brackets."
+        ),
+        vocabulary_terms=(
+            "Depth-by-90-deg Shear Web",
+            "Zero-Waste Sheet Tessellation",
+            "Pentagonal Golden Triangle Tile",
+            "Phyllotactic Parastichy Web",
+        ),
+        verification_gate=(
+            ">= 90% CNC 4x8 ft sheet utilization and pure 90-deg 3-axis wood joinery."
+        ),
+    ),
 )
 
 

@@ -27,3 +27,15 @@ Glossary
 
    Working Point (Datum)
       The canonical 3D survey origin (e.g., ``WP #1``) anchoring site contours, existing conditions, regulating lines, and every downstream CAD/BIM assembly to one shared coordinate system.
+
+   Depth-by-90° Shear Web
+      Turning flat CNC sheet goods (18 mm thick) edge-on (165–190 mm deep) and interlocking crossings at pure 90° half-lap or corner-cap joints, raising out-of-plane bending stiffness by ~100× without compound 5-axis bevels.
+
+   Pentagonal Golden Triangle Tile
+      An acute ``36°–72°–72°`` isosceles triangle (side ratio ``1 : φ : φ``) whose alternating tip-up/tip-down strips tessellate flat plywood sheets with near-zero waste while composing 5-fold pentagonal arches and golden-angle cellular canopies.
+
+   Phyllotactic Parastichy Web
+      A structural timber dome or canopy woven from opposing Fibonacci spirals (e.g., 8 clockwise × 13 counter-clockwise) derived from ``geometor.phyllotaxis``, where short straight web chords cross at pure 90° eggcrate notches.
+
+   Zero-Waste Sheet Tessellation
+      Designing a CNC kit of parts strictly around small polygons and straight strips that pack edge-to-edge on standard ``4 × 8 ft`` (``122 × 244 cm``) boards at ``>= 90%`` material utilization.
