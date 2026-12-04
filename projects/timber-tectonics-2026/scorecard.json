@@ -1424,5 +1424,304 @@
         }
       ]
     }
+  },
+  {
+    "slug": "phyllo-deep-lap",
+    "title": "Scheme K: PHYLLO-DEEP-LAP (Vertical Edge-On Interlocking Ribs)",
+    "polyhedron_family": "16 CW x 16 CCW Edge-On 145 mm Deep Half-Lap Interlocking Ribs",
+    "dihedral_angles_deg": [
+      90.0
+    ],
+    "us_stock": {
+      "kit_slug": "phyllo-deep-lap",
+      "kit_title": "Scheme K: PHYLLO-DEEP-LAP (Vertical Edge-On Interlocking Ribs)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 292.6,
+      "max_module_mass_kg": 36.6,
+      "utilization_pct": 76.6,
+      "total_site_bolts": 32,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "11 sheets (76.6% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.25 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 36.6 kg (81 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 32 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "lima_stock": {
+      "kit_slug": "phyllo-deep-lap",
+      "kit_title": "Scheme K: PHYLLO-DEEP-LAP (Vertical Edge-On Interlocking Ribs)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 297.6,
+      "max_module_mass_kg": 37.2,
+      "utilization_pct": 76.5,
+      "total_site_bolts": 32,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "11 sheets (76.5% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.00 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 37.2 kg (82 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 32 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "phyllo-node-kit",
+    "title": "Scheme L: PHYLLO-NODE-KIT (Short Straight Struts + Exact-Angle Hubs)",
+    "polyhedron_family": "Short Straight 120 mm Struts + 5 Unique Custom-Angle CNC Node Hubs (N1-N5)",
+    "dihedral_angles_deg": [
+      41.3,
+      66.4
+    ],
+    "us_stock": {
+      "kit_slug": "phyllo-node-kit",
+      "kit_title": "Scheme L: PHYLLO-NODE-KIT (Short Straight Struts + Exact-Angle Hubs)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 285.1,
+      "max_module_mass_kg": 35.6,
+      "utilization_pct": 82.1,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "10 sheets (82.1% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.25 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 35.6 kg (79 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "lima_stock": {
+      "kit_slug": "phyllo-node-kit",
+      "kit_title": "Scheme L: PHYLLO-NODE-KIT (Short Straight Struts + Exact-Angle Hubs)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 290.0,
+      "max_module_mass_kg": 36.2,
+      "utilization_pct": 82.0,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "10 sheets (82.0% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.00 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.3 m2 (208 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.92 m (9.58 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 36.2 kg (80 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "2100 mm W x 2270 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "node_ring_angles_deg": {
+      "N1": 41.28,
+      "N2": 52.09,
+      "N3": 59.51,
+      "N4": 64.05,
+      "N5": 66.36
+    },
+    "kit_stats": {
+      "strut_count": 168.0,
+      "hub_count": 74.0,
+      "min_strut_mm": 406.87189744614085,
+      "max_strut_mm": 726.5133686246646,
+      "unique_node_types": 5.0
+    }
   }
 ]

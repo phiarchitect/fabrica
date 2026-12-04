@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14161a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Timber Tectonics 2026 — Fabrica Phone Deck</title>
+  <style>
+    :root {
+      --bg: #14161a;
+      --card: #1d2026;
+      --border: #2e333d;
+      --text: #f2ece0;
+      --muted: #a6a095;
+      --accent: #e5b870;
+      --pass: #4cc38a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(20, 22, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+    .kicker {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700;
+    }
+    h1 {
+      margin: 2px 0 8px; font-size: 18px; font-weight: 700; color: var(--text);
+    }
+    .filters {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent); color: #16181c; border-color: var(--accent);
+    }
+    main {
+      max-width: 960px; margin: 0 auto;
+      padding: 12px 12px 48px;
+      display: grid; gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .card img {
+      display: block; width: 100%; height: auto;
+      background: #ece7de; cursor: zoom-in;
+    }
+    .card-body { padding: 12px 14px 14px; }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    }
+    .iter {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .badge {
+      font-size: 11px; font-weight: 700; color: #0f291e;
+      background: var(--pass); border-radius: 999px; padding: 2px 8px;
+    }
+    .card h2 {
+      margin: 4px 0 6px; font-size: 16px; line-height: 1.25;
+    }
+    .card p {
+      margin: 0 0 8px; font-size: 13.5px; color: var(--muted);
+    }
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .pill {
+      font-size: 11.5px; color: var(--text);
+      background: #282c34; border: 1px solid #383e4a;
+      border-radius: 6px; padding: 3px 7px;
+    }
+    .hint {
+      text-align: center; font-size: 12px; color: var(--muted);
+      padding: 4px 0 0;
+    }
+    /* Fullscreen Swipe Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 11, 14, 0.98);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+    }
+    .lb-count { font-size: 13px; color: var(--accent); font-weight: 700; }
+    .lb-close {
+      background: #282c34; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-stage {
+      flex: 1 1 auto; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: auto; padding: 8px;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .lb-stage img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      border-radius: 6px;
+    }
+    .lb-foot {
+      padding: 10px 14px 16px; border-top: 1px solid var(--border);
+      background: rgba(20, 22, 26, 0.96);
+    }
+    .lb-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .lb-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .lb-nav {
+      display: flex; justify-content: space-between; gap: 10px;
+    }
+    .lb-btn {
+      flex: 1 1 0; padding: 10px 12px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .lb-btn:active { background: var(--accent); color: #14161a; }
+    footer {
+      text-align: center; padding: 10px 16px 28px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">phi ARCHITECT • Fabrica Studio Deck</div>
+    <h1>Timber Tectonics 2026 — Review Pics</h1>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="best">Best Picks</button>
+      <button class="chip" data-cat="all">All 15</button>
+      <button class="chip" data-cat="phyllo">Phyllo Spirals</button>
+      <button class="chip" data-cat="corner90">90° Canopy &amp; Lotus</button>
+      <button class="chip" data-cat="details">Details &amp; CNC</button>
+    </div>
+  </header>
+
+  <div class="hint">Tap any image to go full-screen &amp; swipe left/right (pinch to zoom)</div>
+  <main id="gallery"></main>
+
+  <footer>
+    Full logs &amp; CAD models: <a href="../../log/index.html">Fabrica Studio Log</a> •
+    <a href="https://github.com/phiarchitect/fabrica">GitHub Repo</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <span class="lb-count" id="lbCount">1 / 15</span>
+      <button class="lb-close" id="lbClose">Done ✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-foot">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-sub" id="lbSub"></div>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev">← Prev</button>
+        <button class="lb-btn" id="lbNext">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        file: "render_29_iter7_variations_diptych.png",
+        iter: "Iteration 7 • Compare",
+        title: "Vertical Interlocking Ribs vs. Short Struts + Node Hubs",
+        desc: "Two tectonic builds on the exact 16×16 rib-formed Gothic arch dome: deep 145 mm half-lap ribs (left) vs. 168 short straight struts + 5 custom-angle walnut hub templates N1–N5 (right).",
+        metrics: ["10–11/20 sheets", "19.3 m²", "8.73 ft", "US & Lima 18 mm"],
+        cats: ["best", "phyllo"]
+      },
+      {
+        file: "render_27_phyllo_nodekit_persp.png",
+        iter: "Iteration 7 • Scheme L",
+        title: "PHYLLO-NODE-KIT — Short Straight Struts + Exact-Angle Hubs",
+        desc: "168 short straight rectangular bars (407–727 mm, ~95% strip yield) slotting into dark walnut twin-plate hubs milled to exact ring angles (N1: 41.3° → N5: 66.4°). Zero site bolts.",
+        metrics: ["10/20 sheets (82%)", "0 site bolts", "5 hub types", "19.3 m²"],
+        cats: ["best", "phyllo"]
+      },
+      {
+        file: "render_26_phyllo_deeplap_persp.png",
+        iter: "Iteration 7 • Scheme K",
+        title: "PHYLLO-DEEP-LAP — Edge-On Vertical Interlocking Ribs",
+        desc: "145 mm deep vertical plywood ribs notched 50% top-down (CW) and 50% bottom-up (CCW) to lock flush top-and-bottom with ~100× stiffness and natural crossing-rib portals.",
+        metrics: ["11/20 sheets (77%)", "145 mm deep", "50% half-lap", "19.3 m²"],
+        cats: ["best", "phyllo"]
+      },
+      {
+        file: "render_28_crossing_detail_compare.png",
+        iter: "Iteration 7 • Joint Macro",
+        title: "Crossing-Node Anatomy: Half-Lap vs. Exact-Angle Hub",
+        desc: "Macro 3D comparison of flush 50/50 vertical rib half-lap (left) against short straight birch/amber struts locked into a twin-plate walnut crossing hub (right).",
+        metrics: ["N1 41.3°", "N2 52.1°", "N3 59.5°", "N4 64.0°", "N5 66.4°"],
+        cats: ["best", "phyllo", "details"]
+      },
+      {
+        file: "render_22_phyllo_bend_diptych.png",
+        iter: "Iteration 5 • Scheme I",
+        title: "PHYLLO-BEND — Active-Bent 1/2 in. Curved Ribbons",
+        desc: "Cold-bent flatwise 1/2 in. plywood ribbons unrolled via exact geodesic curvature (R_min = 2.05 m, zero steaming), with twin laminated spirals naturally framing the pointed ADA entrance.",
+        metrics: ["8/20 sheets (83%)", "20 kg max bundle", "19.3 m²", "8.73 ft"],
+        cats: ["best", "phyllo"]
+      },
+      {
+        file: "render_21_bent_rib_flat_pattern.png",
+        iter: "Iteration 5 • CNC Flat Pattern",
+        title: "Exact Geodesic Unrolling & 4×8 ft Spoon-to-Spoon Nesting",
+        desc: "Cutting the exact 2D geodesic curvature κ_g(s) flat on the CNC lets the 1/2 in. ribbon bend smoothly into 3D without fighting the wood grain.",
+        metrics: ["R_min = 2.05 m", "Zero steaming", "6 strips/sheet"],
+        cats: ["phyllo", "details"]
+      },
+      {
+        file: "render_25_arborea90_diptych.png",
+        iter: "Iteration 6 • Scheme J",
+        title: "ARBOREA-90 — Flared 90° Tree-Columns & Bridging Canopy",
+        desc: "Four pure-90° corner-slotted timber columns widening at the base into linked flank roots and branching overhead into a continuous 3×3 woven shade canopy.",
+        metrics: ["8/20 sheets (80%)", "0 site bolts", "19.8 m²", "8.92 ft"],
+        cats: ["best", "corner90"]
+      },
+      {
+        file: "render_23_arborea90_persp.png",
+        iter: "Iteration 6 • Colonnade View",
+        title: "ARBOREA-90 — Eye-Level Colonnade & Linked Flank Roots",
+        desc: "Widened dark buttress roots tie adjoining flank columns together along the floor for zero-penetration overturning stability while leaving front/rear ADA access wide open.",
+        metrics: ["Pure 90.0° slots", "27.7 kg crate", "19.8 m²"],
+        cats: ["corner90"]
+      },
+      {
+        file: "render_18_lotus90_closed_diptych.png",
+        iter: "Iteration 3B • Scheme G",
+        title: "CLOSED LOTUS-90 — 8 Golden-Triangle & Square Ribs + Octagram Crown",
+        desc: "All 8 radial ribs unify overhead at a two-tier 90° octagram star keystone, covering 19.1 m² from only 3 standard 4×8 ft plywood sheets.",
+        metrics: ["3/20 sheets (81%)", "10.5 kg crate", "0 bolts", "19.1 m²"],
+        cats: ["best", "corner90"]
+      },
+      {
+        file: "render_16_phyllo_pure_diptych.png",
+        iter: "Iteration 4 • Scheme H",
+        title: "PHYLLO-WEB PURE — 13 CW × 21 CCW Opposing Spirals",
+        desc: "Pure bench-free Fibonacci parastichy dome woven from 13 clockwise × 21 counter-clockwise straight 90° web chords with flush-clipped elliptical portals.",
+        metrics: ["8/20 sheets (87%)", "13 × 21 spirals", "18.7 m²"],
+        cats: ["phyllo"]
+      },
+      {
+        file: "render_11_vertex90_vault.png",
+        iter: "Iteration 3 • Scheme F",
+        title: "VERTEX-90 — Closed 5-Bay Vault from Only 2 Tile Shapes",
+        desc: "Self-supporting honeycomb arch built exclusively from 442 mm equilateral triangles and 346 mm squares locking corner-to-corner at exact 90.0°.",
+        metrics: ["9/20 sheets (88%)", "Only 2 shapes", "0 bolts", "18.6 m²"],
+        cats: ["corner90"]
+      },
+      {
+        file: "render_10_corner90_closeup.png",
+        iter: "Iteration 3 • Joint Macro",
+        title: "Pure 90° Corner-to-Corner Slotted Polygons (|n_A · n_B| = 0.000)",
+        desc: "Bisector half-lap slots cut inward from polygon corners align collinearly while holding adjacent faces at exact 90.0° with zero metal fasteners.",
+        metrics: ["Equilateral Tri", "Square", "36–72–72 Golden Tri"],
+        cats: ["best", "corner90", "details"]
+      },
+      {
+        file: "render_09_zero_waste_nesting.png",
+        iter: "Iteration 2 • CNC Yield Proof",
+        title: "Zero-Waste 4×8 ft CNC Nesting (92–95% Sheet Yield)",
+        desc: "Decomposing shells into small tessellating polygons and straight shear webs jumps sheet utilization from ~70% hollow cutouts past 92%.",
+        metrics: ["92–95% yield", "3-axis CNC", "US & Lima caliper"],
+        cats: ["details"]
+      },
+      {
+        file: "render_07_phyllo_web.png",
+        iter: "Iteration 2 • Scheme E",
+        title: "PHYLLO-WEB (8×13) — Early Parastichy Web + Integrated Arc Benches",
+        desc: "First phyllotactic pivot pairing 8×13 interlocking spirals with weighted perimeter arc benches for zero-penetration ballast.",
+        metrics: ["10/20 sheets (92%)", "18.2 m²", "8.73 ft"],
+        cats: ["phyllo"]
+      },
+      {
+        file: "render_04_triptych_comparison.png",
+        iter: "Iteration 1 • Baseline",
+        title: "Baseline Hollow Polyhedra (Rhombica, Corpus Vacuum, Kelvin Arch)",
+        desc: "Starting baseline from geometor.polyhedra — proved dual-site feasibility (9/9 PASS) while exposing the ~30% cutout waste that drove the pivot to small 90° webs and spirals.",
+        metrics: ["13–15/20 sheets", "68–75% yield", "109.5°–125.3°"],
+        cats: ["details"]
+      }
+    ];
+
+    let activeCat = "best";
+    let filtered = [];
+    let lbIndex = 0;
+    let touchStartX = 0;
+
+    const galleryEl = document.getElementById("gallery");
+    const lbEl = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const lbCount = document.getElementById("lbCount");
+
+    function renderGallery() {
+      filtered = activeCat === "all" ? ITEMS : ITEMS.filter(it => it.cats.includes(activeCat));
+      galleryEl.innerHTML = filtered.map((it, i) => `
+        <article class="card">
+          <img src="${it.file}" alt="${it.title}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" data-idx="${i}" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="iter">${it.iter}</span>
+              <span class="badge">9/9 PASS</span>
+            </div>
+            <h2>${it.title}</h2>
+            <p>${it.desc}</p>
+            <div class="metrics">${it.metrics.map(m => `<span class="pill">${m}</span>`).join("")}</div>
+          </div>
+        </article>
+      `).join("");
+      galleryEl.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => openLightbox(Number(img.dataset.idx)));
+      });
+    }
+
+    function openLightbox(idx) {
+      lbIndex = (idx + filtered.length) % filtered.length;
+      const it = filtered[lbIndex];
+      lbImg.src = it.file;
+      lbImg.alt = it.title;
+      lbTitle.textContent = it.title;
+      lbSub.textContent = it.metrics.join("  •  ");
+      lbCount.textContent = `${lbIndex + 1} / ${filtered.length}`;
+      lbEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lbEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("filters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderGallery();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(lbIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(lbIndex + 1));
+
+    const stage = document.getElementById("lbStage");
+    stage.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) openLightbox(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener("keydown", e => {
+      if (!lbEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
