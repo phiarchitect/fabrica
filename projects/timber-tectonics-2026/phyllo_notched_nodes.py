@@ -133,6 +133,65 @@ def _add_notched_straight_strut(
     return strut_len * depth_m, strut_len
 
 
+def _quad_corner_slot_geom(
+    arm_angles: list[float],
+    *,
+    arm_reach_m: float = 0.145,
+    slot_width_m: float = 0.020,
+    slot_depth_m: float = 0.062,
+) -> tuple[list[tuple[float, float]], list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]]:
+    """Compute exact 2D outline and solid sectors of a 4-sided corner-slotted polygon connector.
+
+    Connects the 4 incoming strut tips directly into a SOLID convex 4-sided polygon
+    (exact rectangle on rings N1-N5; solid trapezoid/quad on crown N0) with ZERO V-cutouts
+    between struts — just 4 clean half-lap slots cut straight inward from the 4 corners!
+    """
+    angles = sorted(arm_angles)
+    n_a = len(angles)
+    corners = [np.array([arm_reach_m * math.cos(a), arm_reach_m * math.sin(a)]) for a in angles]
+    half_sw = slot_width_m * 0.5
+    r_slot_bot = max(0.028, arm_reach_m - slot_depth_m)
+
+    # For each corner i, find exact intersection of the +-half_sw slot walls with the
+    # two adjacent straight polygon edges meeting at corner i!
+    slot_data: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = []
+    for i in range(n_a):
+        c_i = corners[i]
+        c_prev = corners[(i - 1) % n_a]
+        c_next = corners[(i + 1) % n_a]
+        ang = angles[i]
+        ux_a = np.array([math.cos(ang), math.sin(ang)])
+        vy_a = np.array([-math.sin(ang), math.cos(ang)])
+
+        # Edge toward previous corner: c_i + t * (c_prev - c_i), solve dot(..., vy_a) = -half_sw
+        d_prev = c_prev - c_i
+        denom_r = float(np.dot(d_prev, vy_a))
+        t_r = (-half_sw / denom_r) if abs(denom_r) > 1e-6 else 0.15
+        t_r = max(0.02, min(0.42, t_r))
+        p_r_out = c_i + t_r * d_prev
+
+        # Edge toward next corner: c_i + t * (c_next - c_i), solve dot(..., vy_a) = +half_sw
+        d_next = c_next - c_i
+        denom_l = float(np.dot(d_next, vy_a))
+        t_l = (half_sw / denom_l) if abs(denom_l) > 1e-6 else 0.15
+        t_l = max(0.02, min(0.42, t_l))
+        p_l_out = c_i + t_l * d_next
+
+        # Slot bottom points along the strut axis at r = r_slot_bot
+        r_bot_eff = min(r_slot_bot, float(np.dot(p_r_out, ux_a)) - 0.015, float(np.dot(p_l_out, ux_a)) - 0.015)
+        r_bot_eff = max(0.022, r_bot_eff)
+        p_r_in = ux_a * r_bot_eff - vy_a * half_sw
+        p_l_in = ux_a * r_bot_eff + vy_a * half_sw
+        slot_data.append((p_r_out, p_r_in, p_l_in, p_l_out))
+
+    # Full perimeter outline strictly hugs the 4 straight polygon edges + 4 corner notches!
+    outline: list[tuple[float, float]] = []
+    for p_r_out, p_r_in, p_l_in, p_l_out in slot_data:
+        for p in (p_r_out, p_r_in, p_l_in, p_l_out):
+            outline.append((float(p[0]), float(p[1])))
+    return outline, slot_data
+
+
 def _build_notched_star_2d(
     arm_angles: list[float],
     *,
@@ -142,45 +201,15 @@ def _build_notched_star_2d(
     slot_depth_m: float = 0.068,
     arm_half_width_m: float = 0.036,
 ) -> list[tuple[float, float]]:
-    """Return exact 2D polygon outline of a SINGLE flat notched star connector plate!
-
-    Every arm extends outward along an exact crossing strut direction ``ang`` and has
-    a crisp rectangular half-lap notch cut straight inward from its tip (just like our
-    90-deg corner-slotted triangles & squares!).
-    """
-    angles = sorted(arm_angles)
-    n_a = len(angles)
-    pts: list[tuple[float, float]] = []
-    half_sw = slot_width_m * 0.5
-    r_slot_bot = arm_reach_m - slot_depth_m
-
-    for idx, ang in enumerate(angles):
-        ca, sa = math.cos(ang), math.sin(ang)
-        ux_a = np.array([ca, sa])
-        vy_a = np.array([-sa, ca])
-
-        # Arm right cheek outer -> slot outer right -> slot bottom right -> slot bottom left
-        # -> slot outer left -> arm left cheek outer -> valley to next arm!
-        p_r_tip = ux_a * arm_reach_m - vy_a * arm_half_width_m
-        p_r_slot_out = ux_a * arm_reach_m - vy_a * half_sw
-        p_r_slot_in = ux_a * r_slot_bot - vy_a * half_sw
-        p_l_slot_in = ux_a * r_slot_bot + vy_a * half_sw
-        p_l_slot_out = ux_a * arm_reach_m + vy_a * half_sw
-        p_l_tip = ux_a * arm_reach_m + vy_a * arm_half_width_m
-
-        for p in (p_r_tip, p_r_slot_out, p_r_slot_in, p_l_slot_in, p_l_slot_out, p_l_tip):
-            pts.append((float(p[0]), float(p[1])))
-
-        # Valley waist midway to next arm
-        a_next = angles[(idx + 1) % n_a]
-        if idx == n_a - 1:
-            a_next += 2.0 * math.pi
-        mid_ang = 0.5 * (ang + a_next)
-        # Keep valleys cleanly outside the slot bottoms
-        r_val = max(hub_radius_m * 0.88, r_slot_bot * 0.92)
-        pts.append((r_val * math.cos(mid_ang), r_val * math.sin(mid_ang)))
-
-    return pts
+    """Return exact 2D outline of the solid 4-sided corner-slotted polygon connector."""
+    _ = (hub_radius_m, arm_half_width_m)
+    outline, _ = _quad_corner_slot_geom(
+        arm_angles,
+        arm_reach_m=arm_reach_m,
+        slot_width_m=slot_width_m,
+        slot_depth_m=slot_depth_m,
+    )
+    return outline
 
 
 def _add_single_notched_connector(
@@ -192,18 +221,18 @@ def _add_single_notched_connector(
     hub_radius_m: float = 0.072,
     arm_reach_m: float = 0.145,
     plate_thick_m: float = 0.01825,
-    slot_width_m: float = 0.0195,
-    slot_depth_m: float = 0.068,
+    slot_width_m: float = 0.020,
+    slot_depth_m: float = 0.064,
     arm_half_width_m: float = 0.036,
     mat_face: str = "walnut_spline",
     mat_edge: str = "plinth_dark",
 ) -> float:
-    """Extrude ONE single flat 18.25 mm CNC notched star connector plate at ``center``.
+    """Extrude ONE solid 4-sided corner-slotted 18.25 mm CNC polygon connector at ``center``.
 
-    Sits at ``z_local = 0`` (tangent to the dome, normal = ``n_out``) so every vertical
-    strut meets it at exact ``90.000 deg`` (`|n_out . b_strut| = 0.000`) via direct
-    interlocking half-lap slots — ZERO bolts, ZERO pins, ZERO double plates!
+    Zero V-cutouts between struts: the 4 corners connect straight across with thick solid
+    plywood edges, locking all 4 vertical bars at exact ``90.000 deg`` (`|n_hub . n_bar| = 0`).
     """
+    _ = (hub_radius_m, arm_half_width_m)
     ref = np.array([0.0, 0.0, 1.0]) if abs(n_out[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
     u_ref = ref - float(np.dot(ref, n_out)) * n_out
     u_ref /= max(float(np.linalg.norm(u_ref)), 1e-9)
@@ -221,82 +250,52 @@ def _add_single_notched_connector(
     if len(arm_angles) < 2:
         return 0.0
 
-    poly_2d = _build_notched_star_2d(
+    poly_2d, slot_data = _quad_corner_slot_geom(
         arm_angles,
-        hub_radius_m=hub_radius_m,
         arm_reach_m=arm_reach_m,
         slot_width_m=slot_width_m,
         slot_depth_m=slot_depth_m,
-        arm_half_width_m=arm_half_width_m,
     )
-
-    # Note: because the notched star is mildly non-convex (carved slots), triangulate
-    # cleanly via a hub core polygon + two trapezoidal cheek tabs per arm!
     ht = n_out * (plate_thick_m * 0.5)
-    angles = sorted(arm_angles)
-    n_a = len(angles)
-    half_sw = slot_width_m * 0.5
-    r_slot_bot = arm_reach_m - slot_depth_m
-    r_val = max(hub_radius_m * 0.88, r_slot_bot * 0.92)
+    n_a = len(slot_data)
 
     def _p3(x: float, y: float) -> np.ndarray:
         return center + u_ref * x + v_ref * y
 
-    def _extrude_convex_poly(pts2d: list[tuple[float, float]]) -> None:
-        top_v = [_p3(x, y) + ht for x, y in pts2d]
-        bot_v = [_p3(x, y) - ht for x, y in pts2d]
-        cx = sum(p[0] for p in pts2d) / len(pts2d)
-        cy = sum(p[1] for p in pts2d) / len(pts2d)
-        c_top = _p3(cx, cy) + ht
-        c_bot = _p3(cx, cy) - ht
+    def _extrude_convex(pts2d: list[np.ndarray], skip_edges: set[int] | None = None) -> None:
+        top_v = [_p3(float(p[0]), float(p[1])) + ht for p in pts2d]
+        bot_v = [_p3(float(p[0]), float(p[1])) - ht for p in pts2d]
+        c2 = sum(pts2d) / len(pts2d)
+        c_top = _p3(float(c2[0]), float(c2[1])) + ht
+        c_bot = _p3(float(c2[0]), float(c2[1])) - ht
         m_v = len(pts2d)
         for i in range(m_v):
             j = (i + 1) % m_v
             mesh.tris.append((c_top, top_v[i], top_v[j], mat_face))
             mesh.tris.append((c_bot, bot_v[j], bot_v[i], mat_face))
-            mesh.add_quad(bot_v[i], bot_v[j], top_v[j], top_v[i], mat_edge)
+            if skip_edges is None or i not in skip_edges:
+                mesh.add_quad(bot_v[i], bot_v[j], top_v[j], top_v[i], mat_edge)
 
-    # 1. Central convex star-core connecting all slot-bottom corners and valleys!
-    core_pts: list[tuple[float, float]] = []
-    for idx, ang in enumerate(angles):
-        ca, sa = math.cos(ang), math.sin(ang)
-        ux_a = np.array([ca, sa])
-        vy_a = np.array([-sa, ca])
-        # Right cheek base -> slot bottom -> left cheek base -> valley
-        p_rb = ux_a * r_slot_bot - vy_a * arm_half_width_m
-        p_lb = ux_a * r_slot_bot + vy_a * arm_half_width_m
-        core_pts.append((float(p_rb[0]), float(p_rb[1])))
-        core_pts.append((float(p_lb[0]), float(p_lb[1])))
-        a_next = angles[(idx + 1) % n_a]
-        if idx == n_a - 1:
-            a_next += 2.0 * math.pi
-        mid_ang = 0.5 * (ang + a_next)
-        core_pts.append((r_val * math.cos(mid_ang), r_val * math.sin(mid_ang)))
-    _extrude_convex_poly(core_pts)
+    # Decompose cleanly into 1 solid convex central core (joining all slot bottoms)
+    # + n_a solid convex trapezoids spanning straight between consecutive slots (ZERO V-cutouts!)
+    core_pts: list[np.ndarray] = []
+    for p_r_out, p_r_in, p_l_in, p_l_out in slot_data:
+        core_pts.append(p_r_in)
+        core_pts.append(p_l_in)
+    # Side walls on core: even index (p_r_in -> p_l_in) is real slot bottom; odd index is interior seam!
+    _extrude_convex(core_pts, skip_edges={2 * k + 1 for k in range(n_a)})
 
-    # 2. Pair of crisp cheek fingers flanking the open radial notch on EVERY arm!
-    for ang in angles:
-        ca, sa = math.cos(ang), math.sin(ang)
-        ux_a = np.array([ca, sa])
-        vy_a = np.array([-sa, ca])
-        # Right cheek finger
-        r_finger = [
-            ux_a * r_slot_bot - vy_a * arm_half_width_m,
-            ux_a * arm_reach_m - vy_a * arm_half_width_m,
-            ux_a * arm_reach_m - vy_a * half_sw,
-            ux_a * r_slot_bot - vy_a * half_sw,
-        ]
-        # Left cheek finger
-        l_finger = [
-            ux_a * r_slot_bot + vy_a * half_sw,
-            ux_a * arm_reach_m + vy_a * half_sw,
-            ux_a * arm_reach_m + vy_a * arm_half_width_m,
-            ux_a * r_slot_bot + vy_a * arm_half_width_m,
-        ]
-        _extrude_convex_poly([(float(p[0]), float(p[1])) for p in r_finger])
-        _extrude_convex_poly([(float(p[0]), float(p[1])) for p in l_finger])
+    for i in range(n_a):
+        j = (i + 1) % n_a
+        p_l_in_i = slot_data[i][2]
+        p_l_out_i = slot_data[i][3]
+        p_r_out_j = slot_data[j][0]
+        p_r_in_j = slot_data[j][1]
+        # Solid cheek bridge: p_l_in_i -> p_l_out_i (slot wall) -> p_r_out_j (straight polygon side!)
+        # -> p_r_in_j (next slot wall) -> back to p_l_in_i (interior seam = edge 3)
+        _extrude_convex([p_l_in_i, p_l_out_i, p_r_out_j, p_r_in_j], skip_edges={3})
 
-    # Crisp dark ink perimeter outline around the full notched star silhouette!
+    # Crisp perimeter ink outline strictly following the 4 straight sides + 4 corner notches!
     m_all = len(poly_2d)
     for i in range(m_all):
         j = (i + 1) % m_all
@@ -305,21 +304,66 @@ def _add_single_notched_connector(
         mesh.edges.append((p0 + ht, p1 + ht, "crease"))
         mesh.edges.append((p0 - ht, p1 - ht, "crease"))
 
-    # Single-plate nested area (~0.048 m2 per notched star connector!)
-    return math.pi * (arm_reach_m * 0.78) ** 2
+    # Exact shoelace area of the solid 4-sided polygon!
+    xs = [p[0] for p in poly_2d]
+    ys = [p[1] for p in poly_2d]
+    area = 0.5 * abs(sum(xs[i] * ys[(i + 1) % m_all] - xs[(i + 1) % m_all] * ys[i] for i in range(m_all)))
+    return area
+
+
+def _add_flat_base_shoes_only(mesh: MeshBundle) -> float:
+    """Add ONLY the flat-cut horizontal floor base shoes (zero bent vertical oculus drum!)."""
+    area = 0.0
+    half_arc_deg = 90.0 - (64.0 - STEP_DEG)  # 48.5 deg each side -> 97 deg grounded arc
+    uz = np.array([0.0, 0.0, 1.0])
+    for side_center_deg in (0.0, 180.0):
+        n_seg = 12  # Crisp faceted flat-CNC floor plates
+        arc_pts = np.zeros((n_seg + 1, 3), dtype=float)
+        for i in range(n_seg + 1):
+            a_deg = side_center_deg - half_arc_deg + (2.0 * half_arc_deg) * (i / n_seg)
+            p_g, _ = _dome_surface(1.0, math.radians(a_deg))
+            arc_pts[i] = np.array([p_g[0], p_g[1], 0.045])
+        for i in range(n_seg):
+            p0, p1 = arc_pts[i], arc_pts[i + 1]
+            r0 = np.array([p0[0], p0[1], 0.0])
+            r0 /= max(float(np.linalg.norm(r0)), 1e-9)
+            r1 = np.array([p1[0], p1[1], 0.0])
+            r1 /= max(float(np.linalg.norm(r1)), 1e-9)
+            w_s = 0.14
+            h_s = 0.0365
+            a0, b0 = p0 - r0 * w_s, p0 + r0 * w_s
+            a1, b1 = p1 - r1 * w_s, p1 + r1 * w_s
+            mesh.add_quad(a0 + uz * h_s, b0 + uz * h_s, b1 + uz * h_s, a1 + uz * h_s, "plinth_dark")
+            mesh.add_quad(a0 - uz * 0.045, a1 - uz * 0.045, a1 + uz * h_s, a0 + uz * h_s, "plinth_dark")
+            mesh.add_quad(b0 + uz * h_s, b1 + uz * h_s, b1 - uz * 0.045, b0 - uz * 0.045, "plinth_dark")
+            mesh.edges.append((a0 + uz * h_s, a1 + uz * h_s, "crease"))
+            mesh.edges.append((b0 + uz * h_s, b1 + uz * h_s, "crease"))
+            area += float(np.linalg.norm(p1 - p0)) * (2.0 * w_s) * 2.0
+    return area
 
 
 def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dict[str, float]]:
-    """Build Scheme M: PHYLLO-NOTCH-NODE — single-plate 90-deg notched star connectors + straight bars."""
+    """Build Scheme M: PHYLLO-NOTCH-NODE — 100% straight notched bars + single-plate stars (N0-N5).
+
+    Zero bent parts anywhere: even the top compression oculus is built strictly from
+    16 straight notched bars locking at 90.0 deg into 16 identical N0 crown star connectors!
+    """
     mesh = MeshBundle(tris=[], edges=[])
     nodes, ring_angles = _collect_crossing_rings()
+
+    # Register all 16 Crown Oculus Nodes (m = 0, j = 0..15) so the top ring uses
+    # ONLY flat N0 star connectors + 16 short straight notched oculus bars!
+    crown_nodes: dict[int, tuple[np.ndarray, np.ndarray, list[np.ndarray]]] = {}
+    for j in range(N_SPIRALS):
+        p0, n0 = _dome_surface(0.0, math.radians(j * STEP_DEG))
+        crown_nodes[j] = (p0, n0, [])
 
     total_strut_area = 0.0
     total_hub_area = 0.0
     strut_count = 0
     strut_lengths: list[float] = []
 
-    # 1. Build 168 short straight notched bars running cleanly node-to-node!
+    # 1. Build 168 short straight notched spiral bars running cleanly node-to-node!
     for direction, mat_face, hero_set in (
         (+1, "birch_face", HERO_CW),
         (-1, "bench_top", HERO_CCW),
@@ -342,7 +386,9 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
 
                 d_ab = p_b - p_a
                 d_ab /= max(float(np.linalg.norm(d_ab)), 1e-9)
-                if 1 <= m <= 5:
+                if m == 0:
+                    crown_nodes[k % N_SPIRALS][2].append(d_ab)
+                elif 1 <= m <= 5:
                     j_a = round((math.degrees(th_a) / STEP_DEG) - (0.5 if m % 2 == 1 else 0.0)) % N_SPIRALS
                     if (m, j_a) in nodes:
                         nodes[(m, j_a)][2].append(d_ab)
@@ -352,7 +398,7 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
                         nodes[(m + 1, j_b)][2].append(-d_ab)
 
                 # Struts reach right INTO the radial notches of each single-plate connector!
-                inset_a = 0.025 if m == 0 else 0.055
+                inset_a = 0.042 if m == 0 else 0.055
                 inset_b = 0.020 if (m + 1) >= 6 else 0.055
                 if is_hero:
                     a_s, l_s = _add_notched_straight_strut(
@@ -385,8 +431,53 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
                 strut_count += 1
                 strut_lengths.append(l_s)
 
-    # 2. Build ONE single flat notched walnut star connector plate at every crossing node!
+    # 1b. Build the 16-sided Faceted Compression Oculus STRICTLY from 16 short straight notched bars!
+    for j in range(N_SPIRALS):
+        jn = (j + 1) % N_SPIRALS
+        p_a, n_a, dirs_a = crown_nodes[j]
+        p_b, n_b, dirs_b = crown_nodes[jn]
+        d_ring = p_b - p_a
+        d_ring /= max(float(np.linalg.norm(d_ring)), 1e-9)
+        dirs_a.append(d_ring)
+        dirs_b.append(-d_ring)
+        n_mid = n_a + n_b
+        n_mid /= max(float(np.linalg.norm(n_mid)), 1e-9)
+        a_oc, l_oc = _add_notched_straight_strut(
+            mesh,
+            p_a,
+            p_b,
+            n_mid,
+            depth_m=0.135,
+            thickness_m=0.01825,
+            inset_a_m=0.034,
+            inset_b_m=0.034,
+            face_mat="walnut_spline",
+            edge_mat="plinth_dark",
+        )
+        total_strut_area += a_oc
+        strut_count += 1
+        strut_lengths.append(l_oc)
+
+    # 2. Build 16 identical single-plate N0 Crown Star Connectors + 74 body star connectors (N1-N5)!
     hub_count = 0
+    for j in range(N_SPIRALS):
+        pos, nrm, dirs = crown_nodes[j]
+        total_hub_area += _add_single_notched_connector(
+            mesh,
+            pos,
+            nrm,
+            dirs,
+            hub_radius_m=0.052,
+            arm_reach_m=0.098,
+            plate_thick_m=0.01825,
+            slot_width_m=0.020,
+            slot_depth_m=0.046,
+            arm_half_width_m=0.028,
+            mat_face="walnut_spline",
+            mat_edge="plinth_dark",
+        )
+        hub_count += 1
+
     for (_m, _j), (pos, nrm, dirs) in nodes.items():
         if not dirs:
             continue
@@ -406,10 +497,10 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
         )
         hub_count += 1
 
-    ring_area = _add_base_and_oculus_rings(mesh, deep_m=0.135)
+    base_area = _add_flat_base_shoes_only(mesh)
     _add_human_scale_figure(mesh, 0.0, -2.15, 0.0)
 
-    total_area = total_strut_area + total_hub_area + ring_area
+    total_area = total_strut_area + total_hub_area + base_area
     # Straight bars (~95% yield) + single flat notched stars (~82%) -> ~87% overall yield -> ONLY 8 SHEETS!
     sheets_needed = math.ceil(total_area / (US_PLY_3_4.sheet_area_m2 * 0.87))
     n_mods = 8
@@ -417,8 +508,8 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
     all_pts = np.vstack([np.vstack((t[0], t[1], t[2])) for t in mesh.tris])
     kit = KitDesign(
         slug="phyllo-notch-node",
-        title="Scheme M: PHYLLO-NOTCH-NODE (Single-Plate 90-deg Notched Connectors)",
-        polyhedron_family="168 Short Notched Bars + 74 Single-Plate 90-deg Notched Star Connectors (N1-N5)",
+        title="Scheme M: PHYLLO-NOTCH-NODE (100% Straight Bars + Notched Star Connectors)",
+        polyhedron_family="184 Short Notched Bars + 90 Single-Plate 90-deg Notched Stars (N0 Crown + N1-N5)",
         dihedral_angles_deg=(90.0,),
         footprint_m2=19.3,
         philomath_height_mm=2660.0,
@@ -435,18 +526,18 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
                 pack_h_mm=280.0,
                 parts=(
                     PanelPart(
-                        "Straight 125 mm Notched Bar (400-700 mm)",
+                        "Straight 125 mm Notched Bar (150-715 mm)",
                         round(strut_count / n_mods),
                         128.0,
                         680.0,
                         (total_strut_area / n_mods) / max(1, round(strut_count / n_mods)),
                     ),
                     PanelPart(
-                        "Single Flat Notched Star Connector (N1-N5)",
+                        "Single Flat Notched Star Connector (N0-N5)",
                         round(hub_count / n_mods),
                         285.0,
                         285.0,
-                        ((total_hub_area + ring_area) / n_mods) / max(1, round(hub_count / n_mods)),
+                        ((total_hub_area + base_area) / n_mods) / max(1, round(hub_count / n_mods)),
                     ),
                 ),
                 site_bolts=0,
@@ -459,7 +550,7 @@ def build_scheme_phyllo_notchnode() -> tuple[SchemeOutput, dict[int, float], dic
         "hub_count": float(hub_count),
         "min_strut_mm": min(strut_lengths) * 1000.0 if strut_lengths else 0.0,
         "max_strut_mm": max(strut_lengths) * 1000.0 if strut_lengths else 0.0,
-        "unique_node_types": 5.0,
+        "unique_node_types": 6.0,
         "plates_per_node": 1.0,
         "pins_or_bolts": 0.0,
     }
@@ -665,7 +756,7 @@ def render_notchnode_suite(
     stamped_p = _stamp_title_block(
         img_p,
         scheme,
-        subtitle="168 short notched bars locking at exact 90.0 deg into 74 single-plate notched walnut stars (N1-N5) — zero bolts, zero pins",
+        subtitle="184 straight notched bars + 90 single-plate stars (incl. 16-gon crown N0 + N1-N5) — zero bent parts, zero bolts",
     )
     p2 = renders_dir / "render_31_phyllo_notchnode_persp.png"
     stamped_p.save(p2)

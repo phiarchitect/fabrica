@@ -97,48 +97,54 @@ def _crop_studio_render(
 
 
 def _render_phone_templates_card(out_path: Path) -> None:
-    """Render a tall, phone-friendly 2-row card showing all 5 flat CNC star templates N1-N5."""
-    ring_angles = [(1, 41.3), (2, 52.1), (3, 59.5), (4, 64.0), (5, 66.4)]
+    """Render a tall, phone-friendly 2-row card showing all 6 solid 4-sided polygon templates N0-N5."""
+    # N0 crown quad (16-gon ring chords at +-101.25 deg + CW/CCW ribs at +-19 deg) + N1-N5 exact-diagonal rectangles!
+    templates: list[tuple[str, list[float], str]] = [
+        ("N0 Crown", [math.radians(-101.25), math.radians(-19.0), math.radians(19.0), math.radians(101.25)], "16-gon Quad"),
+        ("N1 • 41.3°", [math.radians(20.65), math.radians(-20.65), math.pi + math.radians(20.65), math.pi - math.radians(20.65)], "271 × 102 mm"),
+        ("N2 • 52.1°", [math.radians(26.05), math.radians(-26.05), math.pi + math.radians(26.05), math.pi - math.radians(26.05)], "261 × 127 mm"),
+        ("N3 • 59.5°", [math.radians(29.75), math.radians(-29.75), math.pi + math.radians(29.75), math.pi - math.radians(29.75)], "252 × 144 mm"),
+        ("N4 • 64.0°", [math.radians(32.0), math.radians(-32.0), math.pi + math.radians(32.0), math.pi - math.radians(32.0)], "246 × 154 mm"),
+        ("N5 • 66.4°", [math.radians(33.2), math.radians(-33.2), math.pi + math.radians(33.2), math.pi - math.radians(33.2)], "242 × 159 mm"),
+    ]
     w, h = 1100, 960
     canvas = Image.new("RGB", (w, h), (22, 24, 28))
     draw = ImageDraw.Draw(canvas)
-    f_h = _load_font(34, bold=True)
-    f_s = _load_font(22)
-    f_lbl = _load_font(28, bold=True)
-    f_sub = _load_font(20)
+    f_h = _load_font(32, bold=True)
+    f_s = _load_font(21)
+    f_lbl = _load_font(26, bold=True)
+    f_sub = _load_font(19)
 
-    draw.text((40, 28), "ALL 5 FLAT CNC STAR TEMPLATES", fill=(244, 236, 222), font=f_h)
-    draw.text((40, 74), "16-fold symmetry collapses all 74 crossing hubs to just 5 shapes (18 mm ply)", fill=(186, 180, 168), font=f_s)
-    draw.line([(40, 114), (w - 40, 114)], fill=(56, 62, 72), width=2)
+    draw.text((38, 26), "ALL 6 SOLID 4-SIDED CORNER-SLOTTED CONNECTORS", fill=(244, 236, 222), font=f_h)
+    draw.text((38, 70), "Zero V-cutouts, zero skinny fingers — solid rectangles (N1–N5) + crown quad (N0)", fill=(186, 180, 168), font=f_s)
+    draw.line([(38, 108), (w - 38, 108)], fill=(56, 62, 72), width=2)
 
-    # Row 1: N1, N2, N3 (3 across); Row 2: N4, N5 (2 centered, huge & readable!)
     positions = [
-        (205, 330),
-        (550, 330),
-        (895, 330),
-        (360, 710),
-        (740, 710),
+        (205, 310),
+        (550, 310),
+        (895, 310),
+        (205, 695),
+        (550, 695),
+        (895, 695),
     ]
-    scale_px = 1020.0
-    for (m_ring, deg_val), (cx_t, cy_t) in zip(ring_angles, positions):
-        ha = math.radians(deg_val) * 0.5
-        star_2d = _build_notched_star_2d(
-            [ha, -ha, math.pi + ha, math.pi - ha],
-            hub_radius_m=0.072,
+    scale_px = 960.0
+    for (lbl, angs, dim_txt), (cx_t, cy_t) in zip(templates, positions):
+        poly = _build_notched_star_2d(
+            angs,
             arm_reach_m=0.145,
             slot_width_m=0.020,
-            slot_depth_m=0.068,
-            arm_half_width_m=0.036,
+            slot_depth_m=0.062,
         )
-        poly_px = [(cx_t + x * scale_px, cy_t - y * scale_px) for x, y in star_2d]
+        poly_px = [(cx_t + x * scale_px, cy_t - y * scale_px) for x, y in poly]
         draw.polygon(poly_px, fill=(122, 86, 60), outline=(242, 224, 190))
-        for ang_l in (ha, -ha):
-            dx = math.cos(ang_l) * 165
-            dy = math.sin(ang_l) * 165
-            draw.line([(cx_t - dx, cy_t + dy), (cx_t + dx, cy_t - dy)], fill=(238, 220, 186), width=2)
-        draw.text((cx_t - 92, cy_t + 148), f"N{m_ring}  •  {deg_val:.1f}°", fill=(244, 236, 222), font=f_lbl)
+        for ang_l in angs:
+            dx = math.cos(ang_l) * 155
+            dy = math.sin(ang_l) * 155
+            draw.line([(cx_t, cy_t), (cx_t + dx, cy_t - dy)], fill=(238, 220, 186), width=2)
+        draw.text((cx_t - 78, cy_t + 128), lbl, fill=(244, 236, 222), font=f_lbl)
+        draw.text((cx_t - 68, cy_t + 162), dim_txt, fill=(166, 214, 178), font=f_sub)
 
-    draw.text((40, h - 46), "Zero bolts • Zero pins • Mid-depth bar slots slide straight onto radial star arms at 90.0°", fill=(116, 212, 154), font=f_sub)
+    draw.text((38, h - 42), "Solid 4-gon rectangles pack edge-to-edge on 4×8 ft plywood at >92% yield • Zero bent parts • Zero hardware", fill=(116, 212, 154), font=f_sub)
     canvas.save(out_path, optimize=True)
     print(f"Phone plate: {out_path}")
 

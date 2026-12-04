@@ -1726,8 +1726,8 @@
   },
   {
     "slug": "phyllo-notch-node",
-    "title": "Scheme M: PHYLLO-NOTCH-NODE (Single-Plate 90-deg Notched Connectors)",
-    "polyhedron_family": "168 Short Notched Bars + 74 Single-Plate 90-deg Notched Star Connectors (N1-N5)",
+    "title": "Scheme M: PHYLLO-NOTCH-NODE (100% Straight Bars + Notched Star Connectors)",
+    "polyhedron_family": "184 Short Notched Bars + 90 Single-Plate 90-deg Notched Stars (N0 Crown + N1-N5)",
     "dihedral_angles_deg": [
       90.0
     ],
@@ -1739,29 +1739,29 @@
       "N5": 66.36
     },
     "kit_stats": {
-      "strut_count": 168.0,
-      "hub_count": 74.0,
-      "min_strut_mm": 406.87189744614085,
+      "strut_count": 184.0,
+      "hub_count": 90.0,
+      "min_strut_mm": 150.50116065806338,
       "max_strut_mm": 712.513368624665,
-      "unique_node_types": 5.0,
+      "unique_node_types": 6.0,
       "plates_per_node": 1.0,
       "pins_or_bolts": 0.0
     },
     "us_stock": {
       "kit_slug": "phyllo-notch-node",
-      "kit_title": "Scheme M: PHYLLO-NOTCH-NODE (Single-Plate 90-deg Notched Connectors)",
+      "kit_title": "Scheme M: PHYLLO-NOTCH-NODE (100% Straight Bars + Notched Star Connectors)",
       "passed_all": true,
       "passed_count": 9,
       "total_checks": 9,
-      "total_mass_kg": 262.8,
-      "max_module_mass_kg": 32.8,
-      "utilization_pct": 84.1,
+      "total_mass_kg": 243.0,
+      "max_module_mass_kg": 30.4,
+      "utilization_pct": 77.7,
       "total_site_bolts": 0,
       "checks": [
         {
           "name": "Sheet budget",
           "passed": true,
-          "actual": "9 sheets (84.1% yield)",
+          "actual": "9 sheets (77.7% yield)",
           "limit": "<= 20 sheets (4x8 ft)"
         },
         {
@@ -1791,7 +1791,7 @@
         {
           "name": "Two-person lift weight",
           "passed": true,
-          "actual": "max 32.8 kg (72 lb)",
+          "actual": "max 30.4 kg (67 lb)",
           "limit": "<= 45.0 kg (99 lb)"
         },
         {
@@ -1816,19 +1816,19 @@
     },
     "lima_stock": {
       "kit_slug": "phyllo-notch-node",
-      "kit_title": "Scheme M: PHYLLO-NOTCH-NODE (Single-Plate 90-deg Notched Connectors)",
+      "kit_title": "Scheme M: PHYLLO-NOTCH-NODE (100% Straight Bars + Notched Star Connectors)",
       "passed_all": true,
       "passed_count": 9,
       "total_checks": 9,
-      "total_mass_kg": 267.3,
-      "max_module_mass_kg": 33.4,
-      "utilization_pct": 84.0,
+      "total_mass_kg": 247.1,
+      "max_module_mass_kg": 30.9,
+      "utilization_pct": 77.6,
       "total_site_bolts": 0,
       "checks": [
         {
           "name": "Sheet budget",
           "passed": true,
-          "actual": "9 sheets (84.0% yield)",
+          "actual": "9 sheets (77.6% yield)",
           "limit": "<= 20 sheets (4x8 ft)"
         },
         {
@@ -1858,7 +1858,7 @@
         {
           "name": "Two-person lift weight",
           "passed": true,
-          "actual": "max 33.4 kg (74 lb)",
+          "actual": "max 30.9 kg (68 lb)",
           "limit": "<= 45.0 kg (99 lb)"
         },
         {
