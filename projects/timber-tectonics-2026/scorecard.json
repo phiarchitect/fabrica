@@ -853,148 +853,6 @@
     }
   },
   {
-    "slug": "pentastar-90",
-    "title": "Scheme G: PENTASTAR-90 (5-Fold Golden Triangles & Squares)",
-    "polyhedron_family": "5-Fold Golden Star Blossom: 36-72-72 Pentagonal Triangles + 361 mm Squares at 90 deg",
-    "dihedral_angles_deg": [
-      90.0
-    ],
-    "us_stock": {
-      "kit_slug": "pentastar-90",
-      "kit_title": "Scheme G: PENTASTAR-90 (5-Fold Golden Triangles & Squares)",
-      "passed_all": true,
-      "passed_count": 9,
-      "total_checks": 9,
-      "total_mass_kg": 119.1,
-      "max_module_mass_kg": 23.8,
-      "utilization_pct": 85.8,
-      "total_site_bolts": 0,
-      "checks": [
-        {
-          "name": "Sheet budget",
-          "passed": true,
-          "actual": "4 sheets (85.8% yield)",
-          "limit": "<= 20 sheets (4x8 ft)"
-        },
-        {
-          "name": "Plywood thickness & US/Lima caliper",
-          "passed": true,
-          "actual": "18.25 mm (parametric=True)",
-          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
-        },
-        {
-          "name": "Footprint range",
-          "passed": true,
-          "actual": "17.8 m2 (192 sq ft)",
-          "limit": "15-20 m2"
-        },
-        {
-          "name": "Philomath height limit",
-          "passed": true,
-          "actual": "1.73 m (5.66 ft)",
-          "limit": "<= 2.74 m (9.00 ft)"
-        },
-        {
-          "name": "Lima LIMINAL height limit",
-          "passed": true,
-          "actual": "1.93 m (6.32 ft)",
-          "limit": "<= 3.00 m (9.84 ft)"
-        },
-        {
-          "name": "Two-person lift weight",
-          "passed": true,
-          "actual": "max 23.8 kg (53 lb)",
-          "limit": "<= 45.0 kg (99 lb)"
-        },
-        {
-          "name": "2025 Ford Transit pack-out",
-          "passed": true,
-          "actual": "All modules fit",
-          "limit": "1364 x 3600 mm bay"
-        },
-        {
-          "name": "ADA access & headroom",
-          "passed": true,
-          "actual": "2100 mm W x 2150 mm H",
-          "limit": ">= 915 mm W x 2032 mm H"
-        },
-        {
-          "name": "Reversible wood joinery & non-invasive base",
-          "passed": true,
-          "actual": "wood-to-wood=True, 0 site bolts",
-          "limit": "Reversible wood-to-wood + zero floor anchors"
-        }
-      ]
-    },
-    "lima_stock": {
-      "kit_slug": "pentastar-90",
-      "kit_title": "Scheme G: PENTASTAR-90 (5-Fold Golden Triangles & Squares)",
-      "passed_all": true,
-      "passed_count": 9,
-      "total_checks": 9,
-      "total_mass_kg": 121.2,
-      "max_module_mass_kg": 24.2,
-      "utilization_pct": 85.7,
-      "total_site_bolts": 0,
-      "checks": [
-        {
-          "name": "Sheet budget",
-          "passed": true,
-          "actual": "4 sheets (85.7% yield)",
-          "limit": "<= 20 sheets (4x8 ft)"
-        },
-        {
-          "name": "Plywood thickness & US/Lima caliper",
-          "passed": true,
-          "actual": "18.00 mm (parametric=True)",
-          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
-        },
-        {
-          "name": "Footprint range",
-          "passed": true,
-          "actual": "17.8 m2 (192 sq ft)",
-          "limit": "15-20 m2"
-        },
-        {
-          "name": "Philomath height limit",
-          "passed": true,
-          "actual": "1.73 m (5.66 ft)",
-          "limit": "<= 2.74 m (9.00 ft)"
-        },
-        {
-          "name": "Lima LIMINAL height limit",
-          "passed": true,
-          "actual": "1.93 m (6.32 ft)",
-          "limit": "<= 3.00 m (9.84 ft)"
-        },
-        {
-          "name": "Two-person lift weight",
-          "passed": true,
-          "actual": "max 24.2 kg (53 lb)",
-          "limit": "<= 45.0 kg (99 lb)"
-        },
-        {
-          "name": "2025 Ford Transit pack-out",
-          "passed": true,
-          "actual": "All modules fit",
-          "limit": "1364 x 3600 mm bay"
-        },
-        {
-          "name": "ADA access & headroom",
-          "passed": true,
-          "actual": "2100 mm W x 2150 mm H",
-          "limit": ">= 915 mm W x 2032 mm H"
-        },
-        {
-          "name": "Reversible wood joinery & non-invasive base",
-          "passed": true,
-          "actual": "wood-to-wood=True, 0 site bolts",
-          "limit": "Reversible wood-to-wood + zero floor anchors"
-        }
-      ]
-    }
-  },
-  {
     "slug": "phyllo-pure-13x21",
     "title": "Scheme H: PHYLLO-WEB PURE (13 CW x 21 CCW Interlocking Spirals)",
     "polyhedron_family": "Pure Fibonacci 13x21 Parastichy Web (geometor.phyllotaxis \u2014 Zero Benches)",
@@ -1131,6 +989,148 @@
           "name": "Reversible wood joinery & non-invasive base",
           "passed": true,
           "actual": "wood-to-wood=True, 16 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "phyllo-vertex-90",
+    "title": "Scheme G: CLOSED LOTUS-90 (8-Rib Golden Triangles & Squares)",
+    "polyhedron_family": "Closed Octagram Crown + 8 Radial Golden-Triangle & Square Arches at 90 deg",
+    "dihedral_angles_deg": [
+      90.0
+    ],
+    "us_stock": {
+      "kit_slug": "phyllo-vertex-90",
+      "kit_title": "Scheme G: CLOSED LOTUS-90 (8-Rib Golden Triangles & Squares)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 84.3,
+      "max_module_mass_kg": 10.5,
+      "utilization_pct": 80.9,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "3 sheets (80.9% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.25 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.1 m2 (206 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.86 m (9.38 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 10.5 kg (23 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "1980 mm W x 2180 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
+          "limit": "Reversible wood-to-wood + zero floor anchors"
+        }
+      ]
+    },
+    "lima_stock": {
+      "kit_slug": "phyllo-vertex-90",
+      "kit_title": "Scheme G: CLOSED LOTUS-90 (8-Rib Golden Triangles & Squares)",
+      "passed_all": true,
+      "passed_count": 9,
+      "total_checks": 9,
+      "total_mass_kg": 85.7,
+      "max_module_mass_kg": 10.7,
+      "utilization_pct": 80.8,
+      "total_site_bolts": 0,
+      "checks": [
+        {
+          "name": "Sheet budget",
+          "passed": true,
+          "actual": "3 sheets (80.8% yield)",
+          "limit": "<= 20 sheets (4x8 ft)"
+        },
+        {
+          "name": "Plywood thickness & US/Lima caliper",
+          "passed": true,
+          "actual": "18.00 mm (parametric=True)",
+          "limit": "12.70-19.05 mm (1/2-3/4 in.)"
+        },
+        {
+          "name": "Footprint range",
+          "passed": true,
+          "actual": "19.1 m2 (206 sq ft)",
+          "limit": "15-20 m2"
+        },
+        {
+          "name": "Philomath height limit",
+          "passed": true,
+          "actual": "2.66 m (8.73 ft)",
+          "limit": "<= 2.74 m (9.00 ft)"
+        },
+        {
+          "name": "Lima LIMINAL height limit",
+          "passed": true,
+          "actual": "2.86 m (9.38 ft)",
+          "limit": "<= 3.00 m (9.84 ft)"
+        },
+        {
+          "name": "Two-person lift weight",
+          "passed": true,
+          "actual": "max 10.7 kg (24 lb)",
+          "limit": "<= 45.0 kg (99 lb)"
+        },
+        {
+          "name": "2025 Ford Transit pack-out",
+          "passed": true,
+          "actual": "All modules fit",
+          "limit": "1364 x 3600 mm bay"
+        },
+        {
+          "name": "ADA access & headroom",
+          "passed": true,
+          "actual": "1980 mm W x 2180 mm H",
+          "limit": ">= 915 mm W x 2032 mm H"
+        },
+        {
+          "name": "Reversible wood joinery & non-invasive base",
+          "passed": true,
+          "actual": "wood-to-wood=True, 0 site bolts",
           "limit": "Reversible wood-to-wood + zero floor anchors"
         }
       ]

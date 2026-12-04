@@ -57,6 +57,14 @@ Focusing directly on the **interlocking opposing spirals** from ``geometor.phyll
 Key Breakthroughs Captured
 --------------------------
 
-- **Less Than Half the 20-Sheet Cap**: Both ``PHYLLO-WEB PURE`` (**8 sheets**) and ``VERTEX-90`` (**9 sheets**) achieve full ``18.6–18.7 m²`` civic scale while leaving 11–12 sheets of margin for double-ply reinforcement, signage, or future site furniture.
+- **Closing the 8-Rib Crown (``CLOSED LOTUS-90``)**: Following visual review of the open-ring lotus prototype (*"this is great — but it needs to come together at the top"*), we unified all 8 radial ribs of alternating ``36°–72°–72°`` golden triangles and ``90°`` squares into a **two-tier interlocking octagram star keystone** (two horizontal squares rotated ``45°`` pinned by a central vertical ``90°`` cruciform spine), replaced all floating mid-air triangles with corner-to-corner tangential diamond ties, and flared the arch profile cleanly to a measured **19.1 m² (206 sq ft)** footprint using **only 3 of 20 plywood sheets** (`10.5 kg` / `23 lb` per rib crate, `0` site bolts, `9/9 PASS`).
+
+.. image:: /_static/timber-tectonics-2026/render_18_lotus90_closed_diptych.png
+   :alt: Closed Lotus-90 eye-level perspective and overhead octagram star crown proof
+   :align: center
+
+| *Figure 4 — Scheme G (CLOSED LOTUS-90): all 8 golden-triangle and square ribs converge into a locked 90° octagram keystone at 8.73 ft, covering 19.1 m² from only 3 standard 4 × 8 ft plywood sheets.*
+
+- **Less Than Half the 20-Sheet Cap**: ``CLOSED LOTUS-90`` (**3 sheets**), ``PHYLLO-WEB PURE`` (**8 sheets**), and ``VERTEX-90`` (**9 sheets**) all achieve full ``18.6–19.1 m²`` civic scale while leaving abundant sheet margin for double-ply reinforcement, signage, or future site furniture.
 - **Zero-Gap Portal Clipping**: Binary-searching exact ellipse-intersection endpoints clips every spiral chord dead flush into the parabolic portal arch ring, eliminating jagged stair-stepped portal cutouts.
 - **Exact ``90°`` Orthogonality Gate**: Enforcing ``|n_A · n_B| < 1e-6`` directly in code guarantees every corner-slotted tile assembly remains strictly 3-axis CNC fabricable in both Oregon (``18.25 mm``) and Lima (``18.0 mm``).
