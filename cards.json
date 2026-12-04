@@ -92,7 +92,8 @@
       "description": "Fabrica is the grounded, real-world AI architecture workshop of phi ARCHITECT — bringing Douglas Engelbart’s 1962 vision of the Augmented Architect (AFOSR-3223, [1a11]–[1a18]) directly into today’s construction trades, building codes…",
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
-      "image_alt": "Fabrica"
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_07_phyllo_web.png",
+      "image_alt": "Scheme E PHYLLO-WEB Fibonacci 8x13 parastichy timber dome built from 10 plywood sheets at 92 percent nesting yield"
     },
     "lessons/index": {
       "id": "lessons/index",
@@ -130,6 +131,106 @@
         ]
       }
     },
+    "log/26.338-025000/index": {
+      "id": "log/26.338-025000/index",
+      "docname": "log/26.338-025000/index",
+      "type": "log",
+      "title": "Timber Tectonics 2026: From Hollow Cutouts to 90° Cellular & Phyllotactic Webs",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.338-025000/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "First real-world Fabrica design experiment against UO ARCH 484/584 Timber Tectonics 2026 (Philomath OR + Lima Peru) — tracing the pivot from wasteful hollow polyhedral rings (~70% yield) to pure 90-deg small-piece cellular kits and an…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_07_phyllo_web.png",
+      "image_alt": "Scheme E PHYLLO-WEB Fibonacci 8x13 parastichy timber dome built from 10 plywood sheets at 92 percent nesting yield",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.338-025000",
+        "tags": [
+          "timber-tectonics-2026",
+          "philomath",
+          "lima",
+          "polyhedra",
+          "phyllotaxis",
+          "zero-waste",
+          "90-deg-joinery"
+        ],
+        "categories": [
+          "design-experiment",
+          "cnc-tectonics",
+          "lessons-learned"
+        ]
+      },
+      "labels": [
+        "timber-tectonics-2026-log"
+      ]
+    },
+    "log/26.338-032500/index": {
+      "id": "log/26.338-032500/index",
+      "docname": "log/26.338-032500/index",
+      "type": "log",
+      "title": "Pure 90° Corner Polygons & the 8-Sheet 13 × 21 Interlocking Phyllotactic Web",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.338-032500/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Stripping away benches and extra framing to test two pure tectonic grammars: small equilateral triangles & squares locking corner-to-corner at exact 90.0 deg (VERTEX-90, 9 sheets, 0 bolts) and a pure 13 CW x 21 CCW interlocking…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_14_phyllo_pure_persp.png",
+      "image_alt": "Scheme H PHYLLO-WEB PURE 13x21 opposing Fibonacci spirals dome built from only 8 plywood sheets",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.338-032500",
+        "tags": [
+          "timber-tectonics-2026",
+          "corner-90",
+          "vertex-90",
+          "phyllotaxis",
+          "13x21-spirals",
+          "zero-waste"
+        ],
+        "categories": [
+          "design-experiment",
+          "cnc-tectonics",
+          "geometry"
+        ]
+      },
+      "labels": [
+        "timber-tectonics-2026-iter34-log"
+      ]
+    },
+    "log/26.338-043000/index": {
+      "id": "log/26.338-043000/index",
+      "docname": "log/26.338-043000/index",
+      "type": "log",
+      "title": "Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.338-043000/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Two new tectonic responses to studio review: active-bent 1/2 in. geodesic-shaped plywood ribbons with rib-formed pointed entrance arches (PHYLLO-BEND, 8 sheets, 19.3 m2) and 4 flared 90-deg corner-slotted tree-columns with linked floor…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_19_phyllo_bend_persp.png",
+      "image_alt": "Scheme I PHYLLO-BEND active-bent curved plywood ribbons with a natural pointed entrance arch formed directly by crossing ribs",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.338-043000",
+        "tags": [
+          "timber-tectonics-2026",
+          "active-bending",
+          "geodesic-curvature",
+          "phyllo-bend",
+          "arborea-90",
+          "tree-columns"
+        ],
+        "categories": [
+          "design-experiment",
+          "cnc-tectonics",
+          "geometry"
+        ]
+      },
+      "labels": [
+        "timber-tectonics-2026-iter56-log"
+      ]
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -140,7 +241,8 @@
       "description": "Chronological development and research log for phiarchitect.fabrica.",
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
-      "image_alt": "Log"
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_07_phyllo_web.png",
+      "image_alt": "Scheme E PHYLLO-WEB Fibonacci 8x13 parastichy timber dome built from 10 plywood sheets at 92 percent nesting yield"
     },
     "modules/api/src/phiarchitect/fabrica/__main__/index": {
       "id": "modules/api/src/phiarchitect/fabrica/__main__/index",
@@ -202,6 +304,18 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "src.phiarchitect.fabrica.lessons"
     },
+    "modules/api/src/phiarchitect/fabrica/tectonics/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/tectonics/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/tectonics/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.tectonics",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/tectonics/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Grounded CNC sheet-goods, logistics, and dual-site constraint verifier for fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.tectonics"
+    },
     "modules/api/src/phiarchitect/fabrica/vocabulary/index": {
       "id": "modules/api/src/phiarchitect/fabrica/vocabulary/index",
       "docname": "modules/api/src/phiarchitect/fabrica/vocabulary/index",
@@ -262,5 +376,9 @@
       "image_alt": "The Augmented Architect Staff"
     }
   },
-  "labels": {}
+  "labels": {
+    "timber-tectonics-2026-log": "log/26.338-025000/index",
+    "timber-tectonics-2026-iter34-log": "log/26.338-032500/index",
+    "timber-tectonics-2026-iter56-log": "log/26.338-043000/index"
+  }
 }
