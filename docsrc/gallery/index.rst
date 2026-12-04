@@ -13,6 +13,17 @@ Timber Tectonics 2026 — Studio Render Deck
    **Viewing on your phone?** Open the dedicated full-screen touch-swipe deck:
    `Open Full-Screen Phone Swipe Gallery <../_static/timber-tectonics-2026/phone.html>`_
 
+Iteration 8 — ``PHYLLO-NOTCH-NODE`` Single-Plate 90° Notched Star Connectors
+----------------------------------------------------------------------------
+
+.. image:: /_static/timber-tectonics-2026/render_32_phyllo_notchnode_diptych.png
+   :alt: Iteration 8 PHYLLO-NOTCH-NODE pavilion perspective and single-plate 90-degree notched star connector macro
+   :align: center
+
+.. image:: /_static/timber-tectonics-2026/render_30_notched_node_macro.png
+   :alt: Exploded and locked 90-degree notched intersection showing mid-depth bar slots locking onto one flat CNC walnut star connector plate plus N1-N5 flat templates
+   :align: center
+
 Iteration 7 — Vertical Interlocking Ribs vs. Short Struts + Exact-Angle Node Hubs
 ---------------------------------------------------------------------------------
 
