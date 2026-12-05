@@ -308,6 +308,41 @@
         "timber-tectonics-2026-iter8-log"
       ]
     },
+    "log/26.339-074500/index": {
+      "id": "log/26.339-074500/index",
+      "docname": "log/26.339-074500/index",
+      "type": "log",
+      "title": "The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.339-074500/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "How a single bounded studio brief became a live demonstration of the architect as orchestrator—tracing eight prompt-driven stages from PDF brief to solid 4-sided CNC connectors on a phone at the review, and opening the hood on code…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/phone/02_notched_node_exploded.png",
+      "image_alt": "Solid 4-sided corner-slotted polygon connector and notched straight struts developed through human-AI architectural dialogue",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.339-074500",
+        "tags": [
+          "timber-tectonics-2026",
+          "dialogue",
+          "behind-the-scenes",
+          "code-generation",
+          "mcp",
+          "visual-review",
+          "phyllo-notch-node",
+          "arborea-90"
+        ],
+        "categories": [
+          "process",
+          "augmented-architect",
+          "design-experiment"
+        ]
+      },
+      "labels": [
+        "timber-tectonics-2026-dialogue-story"
+      ]
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -458,6 +493,7 @@
     "timber-tectonics-2026-iter34-log": "log/26.338-032500/index",
     "timber-tectonics-2026-iter56-log": "log/26.338-043000/index",
     "timber-tectonics-2026-iter7-log": "log/26.338-083500/index",
-    "timber-tectonics-2026-iter8-log": "log/26.338-090000/index"
+    "timber-tectonics-2026-iter8-log": "log/26.338-090000/index",
+    "timber-tectonics-2026-dialogue-story": "log/26.339-074500/index"
   }
 }
