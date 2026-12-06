@@ -1,0 +1,54 @@
+src.phiarchitect.fabrica.webscene
+=================================
+
+.. py:module:: src.phiarchitect.fabrica.webscene
+
+.. autoapi-nested-parse::
+
+   Generic manifest-driven WebGL2 3D Site Planner exporter for ``phiarchitect.fabrica``.
+
+   Exports any georeferenced site (1 m LiDAR terrain + UV-mapped orthophoto, pitched
+   buildings, parcel ribbons, and Hybrid C + B + D instanced botanical trees with
+   optional hazard/lean arrows and property camera bookmarks) into a zero-dependency
+   interactive WebGL2 HTML/JSON bundle plus ``trees_meta.json`` for Blender Cycles.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.webscene.export_site_web_viewer
+
+
+Module Contents
+---------------
+
+.. py:function:: export_site_web_viewer(out_dir: pathlib.Path | str, *, title: str, subtitle: str, datum: src.phiarchitect.fabrica.vocabulary.SiteDatum, dtm_m: object, utm_e0: float, utm_n1: float, pixel_size_m: float, ortho_png_path: pathlib.Path | str, parcels: collections.abc.Sequence[dict[str, Any]], buildings: collections.abc.Sequence[dict[str, Any]], trees: collections.abc.Sequence[src.phiarchitect.fabrica.botany.TreeSpec], cameras: collections.abc.Sequence[dict[str, Any]], ground_z_fn: collections.abc.Callable[[float, float], float], terrain_stride: int = 3, yurts: collections.abc.Sequence[dict[str, Any]] = (), site_overlays: collections.abc.Sequence[dict[str, Any]] = ()) -> pathlib.Path
+
+   Export a complete, self-contained WebGL2 3D Site Planner bundle and ``trees_meta.json``.
+
+   :param out_dir: Destination directory where ``index.html``, ``scene_manifest.json``,
+                   ``scene/`` JSON layers & components, ``ortho.png``, and
+                   ``coastal_foliage_atlas.webp`` are written.
+   :param title: Site viewer display title.
+   :param subtitle: Short subtitle shown in header HUD.
+   :param datum: Georeferenced :class:`SiteDatum`.
+   :param dtm_m: 2D NumPy array of bare-earth ground elevations in SI metres.
+   :param utm_e0: Western raster edge UTM Easting (m).
+   :param utm_n1: Northern raster edge UTM Northing (m).
+   :param pixel_size_m: DTM pixel pitch in metres.
+   :param ortho_png_path: Path to aligned RGB orthophoto PNG covering the same UTM extent.
+   :param parcels: Parcel dicts with ``id``, ``name``, ``taxlot``, ``managed``, ``ring_xy_m``.
+   :param buildings: Building dicts with ``id``, ``managed``, ``ring_xy_m``, ``eave_h_m``.
+   :param trees: Sequence of :class:`TreeSpec` specimens.
+   :param cameras: Sequence of camera presets ``{id, label, target, dist, yaw, pitch, info}``.
+   :param ground_z_fn: Callback returning ground elevation (m) at local ``(x_m, y_m)``.
+   :param terrain_stride: Terrain mesh subsampling stride in pixels (``3`` -> 3 m grid).
+   :param yurts: Optional yurt dicts with ``cx_m``, ``cy_m``, ``z_base_m``, ``radius_m``.
+   :param site_overlays: Optional extra site feature ribbons (e.g. driveway, septic, drain field).
+
+   :returns: Path to the generated ``index.html`` file.
+
+

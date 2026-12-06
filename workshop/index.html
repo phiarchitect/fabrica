@@ -97,7 +97,7 @@
           <div class="book-nav-center">
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="../lessons/index.html" title="Processes &amp; Lessons Learned"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="surveyor.html" title="Surveyor Clerk"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </header>
@@ -106,63 +106,140 @@
         <h1>The Augmented Architect Staff<a class="headerlink" href="#the-augmented-architect-staff" title="Link to this heading">¶</a></h1>
         <p class="rubric">Organizing Human–Clerk Collaboration Across Five Grounded Architectural Roles</p>
         <p>In October 1962, Douglas Engelbart observed that a lone knowledge worker gets trapped juggling nine concurrent roles (<em>policy maker, planner, specialist, clerk, janitor</em> — <code class="docutils literal notranslate"><span class="pre">[2c5d1]</span></code>). Conventional CAD and BIM tools intensify that drag: the architect loses spatial flow fighting nested dialog boxes and manual sheet synchronization.</p>
-        <p><code class="docutils literal notranslate"><span class="pre">fabrica</span></code> restores the human architect to the <strong>Executive &amp; Eye-on-Truth</strong> seat by decomposing architectural production into five specialized clerk roles — each anchored to concrete verification gates and Engelbart’s 1962 loci:</p>
-        <table class="docutils align-default">
-        <colgroup>
-        <col style="width: 15.0%" />
-        <col style="width: 18.0%" />
-        <col style="width: 14.0%" />
-        <col style="width: 28.0%" />
-        <col style="width: 25.0%" />
-        </colgroup>
-        <thead>
-        <tr class="row-odd"><th class="head"><p>Role Slug</p></th>
-        <th class="head"><p>Clerk Title</p></th>
-        <th class="head"><p>1962 Loci</p></th>
-        <th class="head"><p>Responsibility</p></th>
-        <th class="head"><p>Verification Gate</p></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arch-survey</span></code></p></td>
-        <td><p><strong>Surveyor Clerk</strong></p></td>
-        <td><p><code class="docutils literal notranslate"><span class="pre">[1a12]</span></code>, <code class="docutils literal notranslate"><span class="pre">[1a13]</span></code></p></td>
-        <td><p>Ingest terrain contours, utility tie points, and existing drawings onto one 3D working-point datum.</p></td>
-        <td><p>Registration proof overlays aligned within survey tolerance.</p></td>
-        </tr>
-        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arch-model</span></code></p></td>
-        <td><p><strong>Master Builder Clerk</strong></p></td>
-        <td><p><code class="docutils literal notranslate"><span class="pre">[1a14]</span></code>, <code class="docutils literal notranslate"><span class="pre">[1a15]</span></code>, <code class="docutils literal notranslate"><span class="pre">[3b10t]</span></code></p></td>
-        <td><p>Compile parametric assemblies, IFC tags, and FreeCAD fabrication hardware from Python specs.</p></td>
-        <td><p>Watertight 2-manifold solids (<code class="docutils literal notranslate"><span class="pre">unpaired</span> <span class="pre">==</span> <span class="pre">0</span></code>) and valid IFC tagging.</p></td>
-        </tr>
-        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arch-code</span></code></p></td>
-        <td><p><strong>Codes &amp; Quantities Clerk</strong></p></td>
-        <td><p><code class="docutils literal notranslate"><span class="pre">[1a14]</span></code>, <code class="docutils literal notranslate"><span class="pre">[1a17]</span></code></p></td>
-        <td><p>Audit assemblies against building codes, egress, clearances, trade splits, and quantity takeoffs.</p></td>
-        <td><p>Zero uncovered requirements; deterministic trade schedules.</p></td>
-        </tr>
-        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arch-render</span></code></p></td>
-        <td><p><strong>Lighting &amp; Photography Clerk</strong></p></td>
-        <td><p><code class="docutils literal notranslate"><span class="pre">[1a16]</span></code>, <code class="docutils literal notranslate"><span class="pre">[3b10t]</span></code></p></td>
-        <td><p>Run heliodon solar/glare studies, Red Poché section cuts, and locked QHD camera suites.</p></td>
-        <td><p>Visual clash review across locked orthographic, section, and sun POVs.</p></td>
-        </tr>
-        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arch-docent</span></code></p></td>
-        <td><p><strong>Docent &amp; Manual Clerk</strong></p></td>
-        <td><p><code class="docutils literal notranslate"><span class="pre">[1a18]</span></code>, <code class="docutils literal notranslate"><span class="pre">[3b10u]</span></code></p></td>
-        <td><p>Publish the living Design Manual uniting WebGL2 3D, specs, print sheets, and rationale.</p></td>
-        <td><p>Zero-error Sphinx build and reproducible walkthroughs.</p></td>
-        </tr>
-        </tbody>
-        </table>
-        <section class="level-2" id="toolchain-spine">
+        <p><strong>Fabrica</strong> restores the human architect to the <strong>Executive &amp; Eye-on-Truth</strong> seat by decomposing architectural production into five specialized clerk roles — each anchored to concrete verification gates and Engelbart’s 1962 loci.</p>
+            <section class="collection  ">
+        <article class="card excerpt"
+                 data-card-id="workshop/surveyor"
+                 data-card-type="role"
+                 data-title="Surveyor Clerk"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Surveyor Clerk Ingests terrain contours, utility tie points, and existing drawings onto a single 3D working-point datum with registration proof overlays.">
+          <div class="content card-inner">
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="surveyor.html">Surveyor Clerk</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Ingests terrain contours, utility tie points, and existing drawings onto a single 3D working-point datum with registration proof overlays.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="workshop/master-builder"
+                 data-card-type="role"
+                 data-title="Master Builder Clerk"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Master Builder Clerk Compiles parametric assemblies, IFC tags, and FreeCAD fabrication hardware from executable Python specs with watertight manifold verification.">
+          <div class="content card-inner">
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="master-builder.html">Master Builder Clerk</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Compiles parametric assemblies, IFC tags, and FreeCAD fabrication hardware from executable Python specs with watertight manifold verification.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="workshop/codes-quantities"
+                 data-card-type="role"
+                 data-title="Codes &amp; Quantities Clerk"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Codes &amp; Quantities Clerk Audits assemblies against building codes, egress, clearances, trade splits, and deterministic quantity takeoffs.">
+          <div class="content card-inner">
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="codes-quantities.html">Codes & Quantities Clerk</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Audits assemblies against building codes, egress, clearances, trade splits, and deterministic quantity takeoffs.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="workshop/lighting-photography"
+                 data-card-type="role"
+                 data-title="Lighting &amp; Photography Clerk"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Lighting &amp; Photography Clerk Runs heliodon solar and glare studies, Red Poché section cuts, and locked QHD camera suites for visual clash verification.">
+          <div class="content card-inner">
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="lighting-photography.html">Lighting & Photography Clerk</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Runs heliodon solar and glare studies, Red Poché section cuts, and locked QHD camera suites for visual clash verification.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="workshop/docent-manual"
+                 data-card-type="role"
+                 data-title="Docent &amp; Manual Clerk"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Docent &amp; Manual Clerk Publishes the living Design Manual uniting interactive WebGL2 3D models, specifications, print sheets, and design rationale.">
+          <div class="content card-inner">
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="docent-manual.html">Docent & Manual Clerk</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Publishes the living Design Manual uniting interactive WebGL2 3D models, specifications, print sheets, and design rationale.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+            </section><section class="level-2" id="toolchain-spine">
         <h2>Toolchain Spine<a class="headerlink" href="#toolchain-spine" title="Link to this heading">¶</a></h2>
-        <p>Every workshop role plugs into existing, proven <strong>phi ARCHITECT</strong> tools rather than reinventing them:</p>
+        <p>Every workshop role plugs into proven <strong>phi ARCHITECT</strong> tools rather than reinventing them:</p>
         <ul class="simple">
-        <li><p><strong>IngeTrazo</strong> (<code class="docutils literal notranslate"><span class="pre">phi-WORKS/ingetrazo</span></code>) — Push/pull 3D solid modeling, BIM/IFC tagging, live MCP bridge, section cuts, heliodon shadows, and honest quantity takeoffs.</p></li>
-        <li><p><strong>Maker / FreeCAD</strong> (<code class="docutils literal notranslate"><span class="pre">phi-WORKS/maker</span></code>) — Parametric fabrication components (<cite>.FCStd</cite>), project-native <cite>.FCMat</cite> material cards, mass and center-of-gravity verification.</p></li>
-        <li><p><strong>PHOTON Publish &amp; Studio</strong> (<code class="docutils literal notranslate"><span class="pre">photon-platform/publish</span></code>, <code class="docutils literal notranslate"><span class="pre">photon-platform/studio</span></code>) — Living Design Manuals, interactive web viewers, and 2560×1440 QHD architectural reviews.</p></li>
+        <li><p><strong>IngeTrazo</strong> (<a class="reference external" href="https://github.com/phi-WORKS/ingetrazo">phi-WORKS/ingetrazo</a>) — Push/pull 3D solid modeling, BIM/IFC tagging, live MCP bridge, section cuts, heliodon shadows, and honest quantity takeoffs.</p></li>
+        <li><p><strong>Maker / FreeCAD</strong> (<a class="reference external" href="https://github.com/phi-WORKS/maker">phi-WORKS/maker</a>) — Parametric fabrication components, project-native material cards, mass and center-of-gravity verification.</p></li>
+        <li><p><strong>PHOTON Publish &amp; Studio</strong> (<a class="reference external" href="https://github.com/photon-platform/publish">photon-platform/publish</a>, <a class="reference external" href="https://github.com/photon-platform/studio">photon-platform/studio</a>) — Living Design Manuals, interactive web viewers, and QHD architectural reviews.</p></li>
         </ul>
         </section>
         </section>
@@ -178,7 +255,7 @@
             <a class="book-toc-link" href="../index.html">Fabrica</a>
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="../lessons/index.html" title="Processes &amp; Lessons Learned"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="surveyor.html" title="Surveyor Clerk"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </footer>
@@ -206,11 +283,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../log/26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
         <li><a href="../log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
         <li><a href="../log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
         <li><a href="../log/26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
         <li><a href="../log/26.338-043000/index.html">Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)</a></li>
-        <li><a href="../log/26.338-032500/index.html">Pure 90° Corner Polygons & the 8-Sheet 13 × 21 Interlocking Phyllotactic Web</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -222,6 +299,7 @@
         <li><a href="../tags/arborea-90.html">arborea-90</a></li>
         <li><a href="../tags/architecture.html">architecture</a></li>
         <li><a href="../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../tags/botany.html">botany</a></li>
         <li><a href="../tags/code-generation.html">code-generation</a></li>
         <li><a href="../tags/corner-90.html">corner-90</a></li>
         <li><a href="../tags/crossing-hubs.html">crossing-hubs</a></li>
@@ -229,10 +307,13 @@
         <li><a href="../tags/fabrica.html">fabrica</a></li>
         <li><a href="../tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../tags/init.html">init</a></li>
+        <li><a href="../tags/lidar.html">lidar</a></li>
         <li><a href="../tags/lima.html">lima</a></li>
         <li><a href="../tags/mcp.html">mcp</a></li>
         <li><a href="../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../tags/mount-angel.html">mount-angel</a></li>
         <li><a href="../tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="../tags/philomath.html">philomath</a></li>
         <li><a href="../tags/phyllo-bend.html">phyllo-bend</a></li>
@@ -241,10 +322,13 @@
         <li><a href="../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
         <li><a href="../tags/phyllotaxis.html">phyllotaxis</a></li>
         <li><a href="../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../tags/site-planning.html">site-planning</a></li>
         <li><a href="../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="../tags/tree-columns.html">tree-columns</a></li>
         <li><a href="../tags/vertex-90.html">vertex-90</a></li>
         <li><a href="../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../tags/yachats.html">yachats</a></li>
         <li><a href="../tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="../tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -252,19 +336,25 @@
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="../categories/architecture.html">architecture</a></li>
         <li><a href="../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../categories/botany.html">botany</a></li>
         <li><a href="../categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="../categories/design-experiment.html">design-experiment</a></li>
         <li><a href="../categories/geometry.html">geometry</a></li>
+        <li><a href="../categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../categories/initialization.html">initialization</a></li>
         <li><a href="../categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="../categories/process.html">process</a></li>
+        <li><a href="../categories/site-planning.html">site-planning</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../types/lesson.html">lesson</a></li>
         <li><a href="../types/log.html">log</a></li>
+        <li><a href="../types/role.html">role</a></li>
       </ul>
     </aside>
   </div>
@@ -289,7 +379,7 @@
 
   <script src="../_static/jquery.js?v=5d32c60e"></script>
   <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../_static/documentation_options.js?v=01f34227"></script>
+  <script src="../_static/documentation_options.js?v=938c9ccc"></script>
   <script src="../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../_static/js/collection_controls.js?v=aec22690"></script>

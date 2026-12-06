@@ -99,6 +99,16 @@
         <section class="level-1" id="module-src.phiarchitect.fabrica.vocabulary">
         <span id="src-phiarchitect-fabrica-vocabulary"></span><h1>src.phiarchitect.fabrica.vocabulary<a class="headerlink" href="#module-src.phiarchitect.fabrica.vocabulary" title="Link to this heading">¶</a></h1>
         <p>Core domain vocabulary for grounded AI-augmented architectural practice.</p>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.CANONICAL_ACTIVITY_LAYERS" title="src.phiarchitect.fabrica.vocabulary.CANONICAL_ACTIVITY_LAYERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CANONICAL_ACTIVITY_LAYERS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
         <section class="level-2" id="classes">
         <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
@@ -106,17 +116,36 @@
         <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision" title="src.phiarchitect.fabrica.vocabulary.TradeDivision"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TradeDivision</span></code></a></p></td>
         <td><p>Standard construction trade divisions aligned with real-world building delivery.</p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget" title="src.phiarchitect.fabrica.vocabulary.ToolchainTarget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ToolchainTarget</span></code></a></p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain" title="src.phiarchitect.fabrica.vocabulary.ActivityDomain"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ActivityDomain</span></code></a></p></td>
+        <td><p>Eight canonical architectural and site-modeling activities bridging Orders to BIM.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget" title="src.phiarchitect.fabrica.vocabulary.ToolchainTarget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ToolchainTarget</span></code></a></p></td>
         <td><p>Downstream buildable CAD, BIM, fabrication, and publication targets.</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.DesignRequirement" title="src.phiarchitect.fabrica.vocabulary.DesignRequirement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DesignRequirement</span></code></a></p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum" title="src.phiarchitect.fabrica.vocabulary.SiteDatum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SiteDatum</span></code></a></p></td>
+        <td><p>Georeferenced site working point anchoring 2D sheets, 3D BIM, and GIS layers.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code></a></p></td>
+        <td><p>Canonical layer specification mapping an architectural activity to Orders and IngeTrazo.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.DesignRequirement" title="src.phiarchitect.fabrica.vocabulary.DesignRequirement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DesignRequirement</span></code></a></p></td>
         <td><p>Traceable code, site, or program requirement linked to a project brief.</p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.AssemblySpec" title="src.phiarchitect.fabrica.vocabulary.AssemblySpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AssemblySpec</span></code></a></p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.AssemblySpec" title="src.phiarchitect.fabrica.vocabulary.AssemblySpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AssemblySpec</span></code></a></p></td>
         <td><p>Buildable architectural assembly tagged for BIM/IFC and quantity takeoff.</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ProjectBrief" title="src.phiarchitect.fabrica.vocabulary.ProjectBrief"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectBrief</span></code></a></p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ProjectBrief" title="src.phiarchitect.fabrica.vocabulary.ProjectBrief"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectBrief</span></code></a></p></td>
         <td><p>Executable thought structure for a buildable architectural commission.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.get_activity_layer" title="src.phiarchitect.fabrica.vocabulary.get_activity_layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_activity_layer</span></code></a>(activity) → ActivityLayerSpec</p></td>
+        <td><p>Return the canonical <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code></a> for an activity domain or slug.</p></td>
         </tr>
         </tbody>
         </table>
@@ -131,6 +160,11 @@
         <dl class="py attribute">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.TradeDivision.SITEWORK">
         <span class="sig-name descname"><span class="pre">SITEWORK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'sitework'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision.SITEWORK" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.TradeDivision.LANDSCAPE">
+        <span class="sig-name descname"><span class="pre">LANDSCAPE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'landscape'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision.LANDSCAPE" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py attribute">
@@ -169,6 +203,11 @@
         <dd></dd></dl>
 
         <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.TradeDivision.FURNISHINGS">
+        <span class="sig-name descname"><span class="pre">FURNISHINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'furnishings'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision.FURNISHINGS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.TradeDivision.MECHANICAL_HVAC">
         <span class="sig-name descname"><span class="pre">MECHANICAL_HVAC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mechanical-hvac'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision.MECHANICAL_HVAC" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
@@ -186,6 +225,53 @@
         </dd></dl>
 
         <dl class="py class">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">ActivityDomain</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain" title="Link to this definition">¶</a></dt>
+        <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">enum.StrEnum</span></code></p>
+        <p>Eight canonical architectural and site-modeling activities bridging Orders to BIM.</p>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.SURVEY_DATUM">
+        <span class="sig-name descname"><span class="pre">SURVEY_DATUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'survey-datum'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.SURVEY_DATUM" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.SITE_PLAN">
+        <span class="sig-name descname"><span class="pre">SITE_PLAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'site-plan'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.SITE_PLAN" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.LANDSCAPE_TREES">
+        <span class="sig-name descname"><span class="pre">LANDSCAPE_TREES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'landscape-trees'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.LANDSCAPE_TREES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.SUBSTRUCTURE">
+        <span class="sig-name descname"><span class="pre">SUBSTRUCTURE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'substructure'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.SUBSTRUCTURE" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.STRUCTURE">
+        <span class="sig-name descname"><span class="pre">STRUCTURE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'structure'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.STRUCTURE" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.ENVELOPE_ROOF">
+        <span class="sig-name descname"><span class="pre">ENVELOPE_ROOF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'envelope-roof'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.ENVELOPE_ROOF" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.INTERIORS_FURNISHINGS">
+        <span class="sig-name descname"><span class="pre">INTERIORS_FURNISHINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'interiors-furnishings'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.INTERIORS_FURNISHINGS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityDomain.SERVICES_DOCENT">
+        <span class="sig-name descname"><span class="pre">SERVICES_DOCENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'services-docent'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain.SERVICES_DOCENT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ToolchainTarget">
         <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">ToolchainTarget</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget" title="Link to this definition">¶</a></dt>
         <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">enum.StrEnum</span></code></p>
@@ -193,6 +279,11 @@
         <dl class="py attribute">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ToolchainTarget.INGETRAZO_BIM">
         <span class="sig-name descname"><span class="pre">INGETRAZO_BIM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ingetrazo-bim'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget.INGETRAZO_BIM" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ToolchainTarget.INGETRAZO_EXTENSION">
+        <span class="sig-name descname"><span class="pre">INGETRAZO_EXTENSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ingetrazo-extension'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget.INGETRAZO_EXTENSION" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py attribute">
@@ -211,10 +302,211 @@
         <dd></dd></dl>
 
         <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ToolchainTarget.BLENDER_CYCLES">
+        <span class="sig-name descname"><span class="pre">BLENDER_CYCLES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'blender-cycles'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget.BLENDER_CYCLES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ToolchainTarget.STUDIO_QHD">
         <span class="sig-name descname"><span class="pre">STUDIO_QHD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'studio-qhd'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ToolchainTarget.STUDIO_QHD" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">SiteDatum</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum" title="Link to this definition">¶</a></dt>
+        <dd><p>Georeferenced site working point anchoring 2D sheets, 3D BIM, and GIS layers.</p>
+        <p>All internal geometry derived from a <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum" title="src.phiarchitect.fabrica.vocabulary.SiteDatum"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiteDatum</span></code></a> uses SI metres
+        (<code class="docutils literal notranslate"><span class="pre">+X</span> <span class="pre">=</span> <span class="pre">Plan</span> <span class="pre">East</span></code>, <code class="docutils literal notranslate"><span class="pre">+Y</span> <span class="pre">=</span> <span class="pre">Plan</span> <span class="pre">North</span></code>, <code class="docutils literal notranslate"><span class="pre">+Z</span> <span class="pre">=</span> <span class="pre">Up</span></code>).</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>name</strong> – Human-readable working point label (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;Yachats</span> <span class="pre">North</span> <span class="pre">WP</span> <span class="pre">#1&quot;</span></code>).</p></li>
+        <li><p><strong>lat_deg</strong> – Origin latitude in WGS84 decimal degrees.</p></li>
+        <li><p><strong>lon_deg</strong> – Origin longitude in WGS84 decimal degrees.</p></li>
+        <li><p><strong>utm_zone</strong> – UTM zone identifier (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;10N&quot;</span></code>).</p></li>
+        <li><p><strong>utm_easting</strong> – Origin UTM easting in metres.</p></li>
+        <li><p><strong>utm_northing</strong> – Origin UTM northing in metres.</p></li>
+        <li><p><strong>elevation_m</strong> – Reference datum elevation in metres above sea level (NAVD88).</p></li>
+        <li><p><strong>north_offset_deg</strong> – Clockwise rotation of Plan North from True North in degrees.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.name">
+        <span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.name" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.lat_deg">
+        <span class="sig-name descname"><span class="pre">lat_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.lat_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.lon_deg">
+        <span class="sig-name descname"><span class="pre">lon_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.lon_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_zone">
+        <span class="sig-name descname"><span class="pre">utm_zone</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'10N'</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_zone" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_easting">
+        <span class="sig-name descname"><span class="pre">utm_easting</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_easting" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_northing">
+        <span class="sig-name descname"><span class="pre">utm_northing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.utm_northing" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.elevation_m">
+        <span class="sig-name descname"><span class="pre">elevation_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.elevation_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.north_offset_deg">
+        <span class="sig-name descname"><span class="pre">north_offset_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.north_offset_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.SiteDatum.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize the site datum to a JSON-safe dictionary.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Returns<span class="colon">:</span></dt>
+        <dd class="field-odd"><p>Dictionary representation of the datum parameters.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">ActivityLayerSpec</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="Link to this definition">¶</a></dt>
+        <dd><p>Canonical layer specification mapping an architectural activity to Orders and IngeTrazo.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>activity</strong> – High-level architectural activity domain.</p></li>
+        <li><p><strong>layer_name</strong> – Canonical IngeTrazo <code class="docutils literal notranslate"><span class="pre">Capas</span> <span class="pre">2.0</span></code> layer/folder name.</p></li>
+        <li><p><strong>role</strong> – Machine-readable semantic role for generic viewers and exporters.</p></li>
+        <li><p><strong>clerk_role</strong> – Primary Engelbart atelier clerk slug owning this layer.</p></li>
+        <li><p><strong>yeomans_ranks</strong> – Related Yeomans Scale of Permanence layer names.</p></li>
+        <li><p><strong>brand_6s</strong> – Corresponding Stewart Brand 6S shearing layer.</p></li>
+        <li><p><strong>uniformat</strong> – ASTM UniFormat II classification code(s).</p></li>
+        <li><p><strong>ifc_classes</strong> – Primary buildingSMART IFC entity class names.</p></li>
+        <li><p><strong>trade</strong> – Default construction trade division.</p></li>
+        <li><p><strong>line_weight_mm</strong> – Standard architectural sheet cut/projection pen weight (mm).</p></li>
+        <li><p><strong>cut_hatch</strong> – Native IngeTrazo section cut hatch identifier (<code class="docutils literal notranslate"><span class="pre">core/hatches.py</span></code>).</p></li>
+        <li><p><strong>color_rgb</strong> – Display accent color as <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>printable</strong> – Whether this layer prints on Sheet Composer PDF drawings by default.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.activity">
+        <span class="sig-name descname"><span class="pre">activity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain" title="src.phiarchitect.fabrica.vocabulary.ActivityDomain"><span class="pre">ActivityDomain</span></a></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.activity" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.layer_name">
+        <span class="sig-name descname"><span class="pre">layer_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.layer_name" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.role">
+        <span class="sig-name descname"><span class="pre">role</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.role" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.clerk_role">
+        <span class="sig-name descname"><span class="pre">clerk_role</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.clerk_role" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.yeomans_ranks">
+        <span class="sig-name descname"><span class="pre">yeomans_ranks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.yeomans_ranks" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.brand_6s">
+        <span class="sig-name descname"><span class="pre">brand_6s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.brand_6s" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.uniformat">
+        <span class="sig-name descname"><span class="pre">uniformat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.uniformat" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.ifc_classes">
+        <span class="sig-name descname"><span class="pre">ifc_classes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.ifc_classes" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.trade">
+        <span class="sig-name descname"><span class="pre">trade</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.TradeDivision" title="src.phiarchitect.fabrica.vocabulary.TradeDivision"><span class="pre">TradeDivision</span></a></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.trade" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.line_weight_mm">
+        <span class="sig-name descname"><span class="pre">line_weight_mm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.line_weight_mm" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.cut_hatch">
+        <span class="sig-name descname"><span class="pre">cut_hatch</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.cut_hatch" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.color_rgb">
+        <span class="sig-name descname"><span class="pre">color_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.color_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.printable">
+        <span class="sig-name descname"><span class="pre">printable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.printable" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize the activity layer specification to a JSON-safe dictionary.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Returns<span class="colon">:</span></dt>
+        <dd class="field-odd"><p>Dictionary containing taxonomy, BIM, and IngeTrazo layer attributes.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.CANONICAL_ACTIVITY_LAYERS">
+        <span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">CANONICAL_ACTIVITY_LAYERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><span class="pre">ActivityLayerSpec</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.CANONICAL_ACTIVITY_LAYERS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.get_activity_layer">
+        <span class="sig-prename descclassname"><span class="pre">src.phiarchitect.fabrica.vocabulary.</span></span><span class="sig-name descname"><span class="pre">get_activity_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain" title="src.phiarchitect.fabrica.vocabulary.ActivityDomain"><span class="pre">ActivityDomain</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><span class="pre">ActivityLayerSpec</span></a></span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.get_activity_layer" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the canonical <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code></a> for an activity domain or slug.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>activity</strong> – <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityDomain" title="src.phiarchitect.fabrica.vocabulary.ActivityDomain"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityDomain</span></code></a> member or matching slug/role string.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Matching <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec" title="src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code></a>.</p>
+        </dd>
+        <dt class="field-odd">Raises<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>KeyError</strong> – If no canonical activity layer matches <code class="docutils literal notranslate"><span class="pre">activity</span></code>.</p>
+        </dd>
+        </dl>
         </dd></dl>
 
         <dl class="py class">
@@ -331,6 +623,7 @@
         <li><p><strong>jurisdiction</strong> – Applicable building code or planning jurisdiction.</p></li>
         <li><p><strong>requirements</strong> – Traceable program, site, and code requirements.</p></li>
         <li><p><strong>assemblies</strong> – Buildable BIM/fabrication assemblies comprising the work.</p></li>
+        <li><p><strong>site_datum</strong> – Optional georeferenced <a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum" title="src.phiarchitect.fabrica.vocabulary.SiteDatum"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiteDatum</span></code></a> for site-aware commissions.</p></li>
         </ul>
         </dd>
         </dl>
@@ -357,6 +650,11 @@
         <dl class="py attribute">
         <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ProjectBrief.assemblies">
         <span class="sig-name descname"><span class="pre">assemblies</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.AssemblySpec" title="src.phiarchitect.fabrica.vocabulary.AssemblySpec"><span class="pre">AssemblySpec</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ProjectBrief.assemblies" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="src.phiarchitect.fabrica.vocabulary.ProjectBrief.site_datum">
+        <span class="sig-name descname"><span class="pre">site_datum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.phiarchitect.fabrica.vocabulary.SiteDatum" title="src.phiarchitect.fabrica.vocabulary.SiteDatum"><span class="pre">SiteDatum</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#src.phiarchitect.fabrica.vocabulary.ProjectBrief.site_datum" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py method">
@@ -434,11 +732,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../../log/26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
         <li><a href="../../../../../../log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
         <li><a href="../../../../../../log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
         <li><a href="../../../../../../log/26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
         <li><a href="../../../../../../log/26.338-043000/index.html">Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)</a></li>
-        <li><a href="../../../../../../log/26.338-032500/index.html">Pure 90° Corner Polygons & the 8-Sheet 13 × 21 Interlocking Phyllotactic Web</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -450,6 +748,7 @@
         <li><a href="../../../../../../tags/arborea-90.html">arborea-90</a></li>
         <li><a href="../../../../../../tags/architecture.html">architecture</a></li>
         <li><a href="../../../../../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../../../../../../tags/botany.html">botany</a></li>
         <li><a href="../../../../../../tags/code-generation.html">code-generation</a></li>
         <li><a href="../../../../../../tags/corner-90.html">corner-90</a></li>
         <li><a href="../../../../../../tags/crossing-hubs.html">crossing-hubs</a></li>
@@ -457,10 +756,13 @@
         <li><a href="../../../../../../tags/fabrica.html">fabrica</a></li>
         <li><a href="../../../../../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="../../../../../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../../../../../tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../../tags/lidar.html">lidar</a></li>
         <li><a href="../../../../../../tags/lima.html">lima</a></li>
         <li><a href="../../../../../../tags/mcp.html">mcp</a></li>
         <li><a href="../../../../../../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../../../../../../tags/mount-angel.html">mount-angel</a></li>
         <li><a href="../../../../../../tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="../../../../../../tags/philomath.html">philomath</a></li>
         <li><a href="../../../../../../tags/phyllo-bend.html">phyllo-bend</a></li>
@@ -469,10 +771,13 @@
         <li><a href="../../../../../../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
         <li><a href="../../../../../../tags/phyllotaxis.html">phyllotaxis</a></li>
         <li><a href="../../../../../../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../../../../../../tags/site-planning.html">site-planning</a></li>
         <li><a href="../../../../../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="../../../../../../tags/tree-columns.html">tree-columns</a></li>
         <li><a href="../../../../../../tags/vertex-90.html">vertex-90</a></li>
         <li><a href="../../../../../../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../../tags/yachats.html">yachats</a></li>
         <li><a href="../../../../../../tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="../../../../../../tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -480,19 +785,25 @@
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="../../../../../../categories/architecture.html">architecture</a></li>
         <li><a href="../../../../../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../../../../../categories/botany.html">botany</a></li>
         <li><a href="../../../../../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="../../../../../../categories/design-experiment.html">design-experiment</a></li>
         <li><a href="../../../../../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../../../../../categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../../../../../categories/initialization.html">initialization</a></li>
         <li><a href="../../../../../../categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="../../../../../../categories/process.html">process</a></li>
+        <li><a href="../../../../../../categories/site-planning.html">site-planning</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../../../../../../types/lesson.html">lesson</a></li>
         <li><a href="../../../../../../types/log.html">log</a></li>
+        <li><a href="../../../../../../types/role.html">role</a></li>
       </ul>
     </aside>
   </div>
@@ -517,7 +828,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=01f34227"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=938c9ccc"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://phiarchitect.github.io/fabrica/changelog.html" />
-  <meta name="description" content="Initialized phiarchitect/fabrica as the grounded AI-augmented architecture sibling to phiarchitect/holonica." />
+  <meta name="description" content="Added canonical 8-Activity architectural taxonomy (ActivityDomain, SiteDatum, ActivityLayerSpec, CANONICAL_ACTIVITY_LAYERS, get_activity_layer) aligned to phiarchitect/orders and…" />
   <meta property="og:site_name" content="phi ARCHITECT" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Changelog — Fabrica • phi ARCHITECT" />
-  <meta property="og:description" content="Initialized phiarchitect/fabrica as the grounded AI-augmented architecture sibling to phiarchitect/holonica." />
+  <meta property="og:description" content="Added canonical 8-Activity architectural taxonomy (ActivityDomain, SiteDatum, ActivityLayerSpec, CANONICAL_ACTIVITY_LAYERS, get_activity_layer) aligned to phiarchitect/orders and…" />
   <meta property="og:url" content="https://phiarchitect.github.io/fabrica/changelog.html" />
   <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Fabrica • phi ARCHITECT" />
-  <meta name="twitter:description" content="Initialized phiarchitect/fabrica as the grounded AI-augmented architecture sibling to phiarchitect/holonica." />
+  <meta name="twitter:description" content="Added canonical 8-Activity architectural taxonomy (ActivityDomain, SiteDatum, ActivityLayerSpec, CANONICAL_ACTIVITY_LAYERS, get_activity_layer) aligned to phiarchitect/orders and…" />
   <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -105,7 +105,25 @@
         <section class="level-1" id="changelog">
         <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
         <section class="level-2" id="id1">
-        <h2>0.1.0 (2026-12-03)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <h2>0.2.0 (2026-12-06)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <p><strong>added</strong></p>
+        <ul class="simple">
+        <li><p>Added canonical 8-Activity architectural taxonomy (<code class="docutils literal notranslate"><span class="pre">ActivityDomain</span></code>, <code class="docutils literal notranslate"><span class="pre">SiteDatum</span></code>, <code class="docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">CANONICAL_ACTIVITY_LAYERS</span></code>, <code class="docutils literal notranslate"><span class="pre">get_activity_layer</span></code>) aligned to <code class="docutils literal notranslate"><span class="pre">phiarchitect/orders</span></code> and <code class="docutils literal notranslate"><span class="pre">phi-WORKS/orders</span></code> (Yeomans Scale 1–8 and Permaculture Zones 0–5), plus <code class="docutils literal notranslate"><span class="pre">TradeDivision.LANDSCAPE</span></code>/<code class="docutils literal notranslate"><span class="pre">FURNISHINGS</span></code> and <code class="docutils literal notranslate"><span class="pre">ToolchainTarget.BLENDER_CYCLES</span></code>/<code class="docutils literal notranslate"><span class="pre">INGETRAZO_EXTENSION</span></code> in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.vocabulary</span></code>.</p></li>
+        <li><p>Expanded <code class="docutils literal notranslate"><span class="pre">LESSONS_LEDGER</span></code> from 7 to 14 instrumental process lessons distilled from Mount Angel Library (v0.5–v0.11) and IngeTrazo v0.6.4.2+ (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.lessons</span></code>), closing <code class="docutils literal notranslate"><span class="pre">arch-code</span></code> role coverage.</p></li>
+        <li><p>Added pure-SI-metre Hybrid <code class="docutils literal notranslate"><span class="pre">C+B+D</span></code> Botanical Engine (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.botany</span></code>) with 6 Coastal Oregon and 4 Willamette Valley species profiles, 2× supersampled alpha-dilated 3×2 WebP foliage atlas generation, and pure-NumPy 1 m LiDAR CHM tree-peak detection (<code class="docutils literal notranslate"><span class="pre">detect_trees_from_chm</span></code>).</p></li>
+        <li><p>Added IngeTrazo BIM/CAD assembly kit (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.ingetrazo_kit</span></code>) with watertight pitched buildings, yurts, draped LiDAR terrain plinths, <code class="docutils literal notranslate"><span class="pre">Capas</span> <span class="pre">2.0</span></code> activity layer scaffolding, native <code class="docutils literal notranslate"><span class="pre">Group.xform</span></code> + <code class="docutils literal notranslate"><span class="pre">group.ext</span></code> tree instancing, <code class="docutils literal notranslate"><span class="pre">core.solids</span></code> audit gate, and <code class="docutils literal notranslate"><span class="pre">build_personal_component_library()</span></code>.</p></li>
+        <li><p>Added manifest-driven WebGL2 3D Site Planner exporter and standalone interactive viewer (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.webscene</span></code> and <code class="docutils literal notranslate"><span class="pre">assets/site_viewer.html</span></code>) with Mount Angel-aligned orbit/pan controls and 8-activity layer toggles.</p></li>
+        <li><p>Added two IngeTrazo API 2 extensions (<code class="docutils literal notranslate"><span class="pre">extensions/fabrica_trees.py</span></code>, <code class="docutils literal notranslate"><span class="pre">extensions/fabrica_site.py</span></code>, <code class="docutils literal notranslate"><span class="pre">extensions/catalog.json</span></code>) and 12 watertight <code class="docutils literal notranslate"><span class="pre">.igz</span></code> personal components under <code class="docutils literal notranslate"><span class="pre">library/</span></code>.</p></li>
+        <li><p>Added <code class="docutils literal notranslate"><span class="pre">activities</span></code> and <code class="docutils literal notranslate"><span class="pre">species</span></code> subcommands to the <code class="docutils literal notranslate"><span class="pre">fabrica</span></code> CLI and 21 new unit tests in <code class="docutils literal notranslate"><span class="pre">tests/test_botany_and_activities.py</span></code>.</p></li>
+        </ul>
+        <p><strong>changed</strong></p>
+        <ul class="simple">
+        <li><p>Refactored Sphinx workshop and lessons indexes (<code class="docutils literal notranslate"><span class="pre">docsrc/workshop/</span></code>, <code class="docutils literal notranslate"><span class="pre">docsrc/lessons/</span></code>) into structured collection cards with dedicated per-role and per-lesson reference pages.</p></li>
+        <li><p>Added package-data declaration in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> so <code class="docutils literal notranslate"><span class="pre">assets/site_viewer.html</span></code> ships cleanly in distributions.</p></li>
+        </ul>
+        </section>
+        <section class="level-2" id="id2">
+        <h2>0.1.0 (2026-12-03)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Initialized <code class="docutils literal notranslate"><span class="pre">phiarchitect/fabrica</span></code> as the grounded AI-augmented architecture sibling to <code class="docutils literal notranslate"><span class="pre">phiarchitect/holonica</span></code>.</p></li>
         <li><p>Added grounded domain vocabulary (<code class="docutils literal notranslate"><span class="pre">TradeDivision</span></code>, <code class="docutils literal notranslate"><span class="pre">ToolchainTarget</span></code>, <code class="docutils literal notranslate"><span class="pre">DesignRequirement</span></code>, <code class="docutils literal notranslate"><span class="pre">AssemblySpec</span></code>, <code class="docutils literal notranslate"><span class="pre">ProjectBrief</span></code>) in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.vocabulary</span></code>.</p></li>
@@ -154,11 +172,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="log/26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
         <li><a href="log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
         <li><a href="log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
         <li><a href="log/26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
         <li><a href="log/26.338-043000/index.html">Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)</a></li>
-        <li><a href="log/26.338-032500/index.html">Pure 90° Corner Polygons & the 8-Sheet 13 × 21 Interlocking Phyllotactic Web</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -170,6 +188,7 @@
         <li><a href="tags/arborea-90.html">arborea-90</a></li>
         <li><a href="tags/architecture.html">architecture</a></li>
         <li><a href="tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="tags/botany.html">botany</a></li>
         <li><a href="tags/code-generation.html">code-generation</a></li>
         <li><a href="tags/corner-90.html">corner-90</a></li>
         <li><a href="tags/crossing-hubs.html">crossing-hubs</a></li>
@@ -177,10 +196,13 @@
         <li><a href="tags/fabrica.html">fabrica</a></li>
         <li><a href="tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="tags/half-lap.html">half-lap</a></li>
+        <li><a href="tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="tags/init.html">init</a></li>
+        <li><a href="tags/lidar.html">lidar</a></li>
         <li><a href="tags/lima.html">lima</a></li>
         <li><a href="tags/mcp.html">mcp</a></li>
         <li><a href="tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="tags/mount-angel.html">mount-angel</a></li>
         <li><a href="tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="tags/philomath.html">philomath</a></li>
         <li><a href="tags/phyllo-bend.html">phyllo-bend</a></li>
@@ -189,10 +211,13 @@
         <li><a href="tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
         <li><a href="tags/phyllotaxis.html">phyllotaxis</a></li>
         <li><a href="tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="tags/site-planning.html">site-planning</a></li>
         <li><a href="tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="tags/tree-columns.html">tree-columns</a></li>
         <li><a href="tags/vertex-90.html">vertex-90</a></li>
         <li><a href="tags/visual-review.html">visual-review</a></li>
+        <li><a href="tags/webgl2.html">webgl2</a></li>
+        <li><a href="tags/yachats.html">yachats</a></li>
         <li><a href="tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -200,19 +225,25 @@
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="categories/architecture.html">architecture</a></li>
         <li><a href="categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="categories/botany.html">botany</a></li>
         <li><a href="categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="categories/design-experiment.html">design-experiment</a></li>
         <li><a href="categories/geometry.html">geometry</a></li>
+        <li><a href="categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="categories/initialization.html">initialization</a></li>
         <li><a href="categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="categories/process.html">process</a></li>
+        <li><a href="categories/site-planning.html">site-planning</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="types/lesson.html">lesson</a></li>
         <li><a href="types/log.html">log</a></li>
+        <li><a href="types/role.html">role</a></li>
       </ul>
     </aside>
   </div>
@@ -237,7 +268,7 @@
 
   <script src="_static/jquery.js?v=5d32c60e"></script>
   <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="_static/documentation_options.js?v=01f34227"></script>
+  <script src="_static/documentation_options.js?v=938c9ccc"></script>
   <script src="_static/doctools.js?v=fd6eb6e6"></script>
   <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="_static/js/collection_controls.js?v=aec22690"></script>

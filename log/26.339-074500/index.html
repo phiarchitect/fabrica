@@ -97,7 +97,7 @@
         </div>
         <div class="book-header-nav">
           <div class="book-nav-prev">
-            <a class="book-nav-btn" href="../index.html" title="Log">&larr; <span class="nav-label">Prev</span></a>
+            <a class="book-nav-btn" href="../26.340-154000/index.html" title="From Mount Angel to North Yachats: 8-Activity Site Architecture &amp; Botanical Engine">&larr; <span class="nav-label">Prev</span></a>
           </div>
           <div class="book-nav-center">
           </div>
@@ -122,14 +122,16 @@
         <section class="level-2" id="what-actually-runs-behind-the-scenes">
         <h2>What Actually Runs Behind the Scenes<a class="headerlink" href="#what-actually-runs-behind-the-scenes" title="Link to this heading">¶</a></h2>
         <p>Before walking through the eight stages, it helps to open the hood. <strong>Not a single architectural render in this project came from a diffusion or text-to-image AI model.</strong> Every picture is a deterministic 3D projection computed straight from exact Python geometry and verified against physical fabrication constraints:</p>
-        <div class="mermaid-wrap" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto;">
-        <pre class="mermaid" style="margin: 0; text-align: center; background: transparent; border: none;">
-        flowchart TD
+        <div id="tectonica-workflow" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto; text-align: center;"></div>
+        <script type="module">
+          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+          mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+          const graphDef = `flowchart TD
             A["Architect as Orchestrator<br/>PDF Brief, Geometric Intuition &amp; Boxed Visual Critique"]:::human
             B["Executable Code Generation (Python 3.13)<br/>9-Gate Constraint Engine (tectonics.py + pytest)<br/>12 Parametric 3D Builders + geometor Libraries"]:::code
-            C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9'-0&quot; Datum)"]:::render
+            C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9 ft Datum)"]:::render
             D["Stage 1 Review: Agent Multimodal Vision<br/>Reads Back PNGs - Catches Floating Parts &amp; Clipped Text"]:::check
-            E["Stage 2 Review: Architect's Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
+            E["Stage 2 Review: Architect Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
             F["MCP &amp; Live Publishing Pipeline<br/>clerk + publish (Sphinx) + GitHub Actions<br/>Live HTTPS Phone Deck &amp; Log (~45s)"]:::mcp
             G["Fabrica BIM / Fabrication Graduation<br/>IngeTrazo MCP (BIM/IFC) &amp; FreeCAD maker"]:::cad
 
@@ -148,11 +150,9 @@
             classDef check fill:#352c26,stroke:#d9a066,stroke-width:1.5px,color:#f5efe4
             classDef mcp fill:#1f332c,stroke:#4cc38a,stroke-width:2px,color:#e9f7f0
             classDef cad fill:#24262c,stroke:#7e8594,stroke-dasharray:5 5,color:#cfc9bd
-        </pre>
-        </div>
-        <script type="module">
-          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-          mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+          `;
+          const { svg } = await mermaid.render('tectonica-workflow-svg', graphDef);
+          document.getElementById('tectonica-workflow').innerHTML = svg;
         </script><table class="docutils align-default">
         <colgroup>
         <col style="width: 22.0%" />
@@ -341,7 +341,7 @@
         <div class="book-footer-ornament">&#10086;</div>
         <div class="book-footer-nav">
           <div class="book-nav-prev">
-            <a class="book-nav-btn" href="../index.html" title="Log">&larr; <span class="nav-label">Prev</span></a>
+            <a class="book-nav-btn" href="../26.340-154000/index.html" title="From Mount Angel to North Yachats: 8-Activity Site Architecture &amp; Botanical Engine">&larr; <span class="nav-label">Prev</span></a>
           </div>
           <div class="book-nav-center">
             <a class="book-toc-link" href="../index.html">Log</a>
@@ -375,11 +375,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
         <li><a href="#" class="is-active" aria-current="page" aria-selected="true">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
         <li><a href="../26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
         <li><a href="../26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
         <li><a href="../26.338-043000/index.html">Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)</a></li>
-        <li><a href="../26.338-032500/index.html">Pure 90° Corner Polygons & the 8-Sheet 13 × 21 Interlocking Phyllotactic Web</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -391,6 +391,7 @@
         <li><a href="../../tags/arborea-90.html">arborea-90</a></li>
         <li><a href="../../tags/architecture.html">architecture</a></li>
         <li><a href="../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../../tags/botany.html">botany</a></li>
         <li><a href="../../tags/code-generation.html">code-generation</a></li>
         <li><a href="../../tags/corner-90.html">corner-90</a></li>
         <li><a href="../../tags/crossing-hubs.html">crossing-hubs</a></li>
@@ -398,10 +399,13 @@
         <li><a href="../../tags/fabrica.html">fabrica</a></li>
         <li><a href="../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../tags/init.html">init</a></li>
+        <li><a href="../../tags/lidar.html">lidar</a></li>
         <li><a href="../../tags/lima.html">lima</a></li>
         <li><a href="../../tags/mcp.html">mcp</a></li>
         <li><a href="../../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../../tags/mount-angel.html">mount-angel</a></li>
         <li><a href="../../tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="../../tags/philomath.html">philomath</a></li>
         <li><a href="../../tags/phyllo-bend.html">phyllo-bend</a></li>
@@ -410,10 +414,13 @@
         <li><a href="../../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
         <li><a href="../../tags/phyllotaxis.html">phyllotaxis</a></li>
         <li><a href="../../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../../tags/site-planning.html">site-planning</a></li>
         <li><a href="../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="../../tags/tree-columns.html">tree-columns</a></li>
         <li><a href="../../tags/vertex-90.html">vertex-90</a></li>
         <li><a href="../../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../tags/yachats.html">yachats</a></li>
         <li><a href="../../tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="../../tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -421,19 +428,25 @@
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="../../categories/architecture.html">architecture</a></li>
         <li><a href="../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../categories/botany.html">botany</a></li>
         <li><a href="../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="../../categories/design-experiment.html">design-experiment</a></li>
         <li><a href="../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../categories/initialization.html">initialization</a></li>
         <li><a href="../../categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="../../categories/process.html">process</a></li>
+        <li><a href="../../categories/site-planning.html">site-planning</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../../types/lesson.html">lesson</a></li>
         <li><a href="../../types/log.html">log</a></li>
+        <li><a href="../../types/role.html">role</a></li>
       </ul>
     </aside>
   </div>
@@ -458,7 +471,7 @@
 
   <script src="../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../_static/documentation_options.js?v=01f34227"></script>
+  <script src="../../_static/documentation_options.js?v=938c9ccc"></script>
   <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../_static/js/collection_controls.js?v=aec22690"></script>

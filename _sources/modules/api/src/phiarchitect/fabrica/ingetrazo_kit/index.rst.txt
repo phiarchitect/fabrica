@@ -1,0 +1,189 @@
+src.phiarchitect.fabrica.ingetrazo_kit
+======================================
+
+.. py:module:: src.phiarchitect.fabrica.ingetrazo_kit
+
+.. autoapi-nested-parse::
+
+   SI-metre IngeTrazo ``v0.6.4+`` scene builder and component-library kit for ``fabrica``.
+
+   Uses IngeTrazo's native ``Capas 2.0`` layers, ``Group.xform`` component instancing,
+   ``group.ext`` parametric metadata, ``core.bim`` IFC4.3 tagging, ``core.materials``
+   named material registry, and ``core.solids.solid_report`` manifold verification.
+
+   All geometric coordinates and dimensions are strictly in SI metres
+   (``+X = East``, ``+Y = North``, ``+Z = Up``).
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.ingetrazo_kit.ensure_ingetrazo_on_path
+   src.phiarchitect.fabrica.ingetrazo_kit.ensure_offscreen_qt
+   src.phiarchitect.fabrica.ingetrazo_kit.scaffold_activity_layers
+   src.phiarchitect.fabrica.ingetrazo_kit.register_fabrica_materials
+   src.phiarchitect.fabrica.ingetrazo_kit.add_extruded_polygon_m
+   src.phiarchitect.fabrica.ingetrazo_kit.add_pitched_building_m
+   src.phiarchitect.fabrica.ingetrazo_kit.add_yurt_m
+   src.phiarchitect.fabrica.ingetrazo_kit.add_parcel_ribbon_m
+   src.phiarchitect.fabrica.ingetrazo_kit.add_draped_terrain_m
+   src.phiarchitect.fabrica.ingetrazo_kit.stamp_tree_group_m
+   src.phiarchitect.fabrica.ingetrazo_kit.audit_scene_solids
+   src.phiarchitect.fabrica.ingetrazo_kit.build_personal_component_library
+
+
+Module Contents
+---------------
+
+.. py:data:: FAB_MATERIALS
+   :type:  dict[str, dict[str, Any]]
+
+.. py:function:: ensure_ingetrazo_on_path(ingetrazo_root: pathlib.Path | str | None = None) -> pathlib.Path
+
+   Add IngeTrazo's repository root to ``sys.path`` if not already importable.
+
+   :param ingetrazo_root: Explicit path to the IngeTrazo repository root. Falls back to
+                          ``$INGETRAZO_ROOT`` or :data:`DEFAULT_INGETRAZO_ROOT`.
+
+   :returns: Resolved IngeTrazo root :class:`Path`.
+
+
+.. py:function:: ensure_offscreen_qt() -> object
+
+   Initialize a headless ``QApplication`` when none exists yet.
+
+
+.. py:function:: scaffold_activity_layers(scene: object, layers: collections.abc.Sequence[src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec] = CANONICAL_ACTIVITY_LAYERS) -> list[str]
+
+   Ensure all canonical ``fabrica`` activity layers exist in an IngeTrazo ``Scene``.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene`` instance.
+   :param layers: Ordered activity layer specifications to register.
+
+   :returns: List of registered layer names in canonical order.
+
+
+.. py:function:: register_fabrica_materials(scene: object, materials: dict[str, dict[str, Any]] | None = None) -> dict[str, dict[str, Any]]
+
+   Register named PBR materials into ``scene.materials`` and return face-attr dicts.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene`` instance.
+   :param materials: Optional custom material table (defaults to :data:`FAB_MATERIALS`).
+
+   :returns: Mapping from material name to face-attribute dict containing ``mat``, ``color``,
+             and ``opacity``.
+
+
+.. py:function:: add_extruded_polygon_m(mesh: object, poly_xy_m: collections.abc.Sequence[tuple[float, float]], z0_m: float, z1_m: float, attrs: dict[str, Any], *, top_attrs: dict[str, Any] | None = None) -> None
+
+   Emit a strictly watertight vertical prism from a 2D polygon in SI metres.
+
+   :param mesh: Target IngeTrazo ``core.mesh.Mesh``.
+   :param poly_xy_m: 2D polygon vertices in SI metres (automatically normalized CCW).
+   :param z0_m: Base Z elevation in metres.
+   :param z1_m: Top Z elevation in metres (must exceed ``z0_m``).
+   :param attrs: Side & bottom face attributes.
+   :param top_attrs: Optional override attributes for the top cap.
+
+
+.. py:function:: add_pitched_building_m(mesh: object, poly_xy_m: collections.abc.Sequence[tuple[float, float]], z_base_m: float, eave_h_m: float, ridge_h_m: float, wall_attrs: dict[str, Any], roof_attrs: dict[str, Any]) -> None
+
+   Emit a watertight building shell with a pitched hip/gable roof in SI metres.
+
+   Constructs a watertight wall shell up to ``z_base_m + eave_h_m`` topped by a
+   watertight hipped roof pyramid/prism rising to ``z_base_m + ridge_h_m`` along
+   the polygon's principal axis (falls back to clean flat roof when ``ridge_h_m``
+   is within 0.35 m of ``eave_h_m``).
+
+   :param mesh: Target IngeTrazo ``core.mesh.Mesh``.
+   :param poly_xy_m: Building footprint polygon vertices in SI metres.
+   :param z_base_m: Foundation base elevation (embedded slightly below grade for slopes).
+   :param eave_h_m: Wall height from ``z_base_m`` to eave line in metres.
+   :param ridge_h_m: Total height from ``z_base_m`` to roof ridge in metres.
+   :param wall_attrs: Face attributes for vertical walls.
+   :param roof_attrs: Face attributes for roof slopes.
+
+
+.. py:function:: add_yurt_m(mesh: object, cx_m: float, cy_m: float, z_base_m: float, radius_m: float, wall_h_m: float, roof_rise_m: float, wall_attrs: dict[str, Any], roof_attrs: dict[str, Any], dome_attrs: dict[str, Any], *, sides: int = 24) -> None
+
+   Emit a strictly watertight architectural yurt (cylinder + conical roof + skylight dome).
+
+
+.. py:function:: add_parcel_ribbon_m(mesh: object, ring_xy_m: collections.abc.Sequence[tuple[float, float]], ground_z_fn: collections.abc.Callable[[float, float], float], attrs: dict[str, Any], *, width_m: float = 0.28, height_m: float = 0.22, step_m: float = 4.0) -> None
+
+   Emit a terrain-following parcel boundary curb ribbon in SI metres.
+
+
+.. py:function:: add_draped_terrain_m(scene: object, dtm_m: object, utm_e0: float, utm_n1: float, origin_e: float, origin_n: float, *, pixel_size_m: float = 1.0, stride: int = 4, ortho_rgb: object | None = None, group_name: str = 'Terrain_1m_LiDAR', layer_name: str = '01_Site_Terrain_Access', plinth_depth_m: float = 4.0) -> object
+
+   Create a watertight bare-earth terrain plinth group sampled from 1 m DTM.
+
+   :param scene: Target IngeTrazo ``core.scene.Scene``.
+   :param dtm_m: 2D NumPy elevation grid in SI metres (row 0 = northmost ``utm_n1``).
+   :param utm_e0: Western raster edge UTM Easting (m).
+   :param utm_n1: Northern raster edge UTM Northing (m).
+   :param origin_e: Local datum origin UTM Easting (m).
+   :param origin_n: Local datum origin UTM Northing (m).
+   :param pixel_size_m: DTM pixel pitch in metres.
+   :param stride: Subsampling stride in pixels (``4`` -> 4 m mesh in CAD, fast & crisp).
+   :param ortho_rgb: Optional RGB NumPy array of aligned orthophoto for per-cell face color.
+   :param group_name: Name for the created ``Group``.
+   :param layer_name: Target ``Capas 2.0`` layer name.
+   :param plinth_depth_m: Solid earth plinth thickness below minimum terrain elevation.
+
+   :returns: Created IngeTrazo ``core.group.Group`` appended to ``scene.groups``.
+
+
+.. py:function:: stamp_tree_group_m(scene: object, spec: src.phiarchitect.fabrica.botany.TreeSpec, ground_z_fn: collections.abc.Callable[[float, float], float] | None = None, *, mode: str = 'maquette', proto_cache: dict[tuple[str, str, str], Any] | None = None, layer_name: str = '02_Landscape_Trees') -> object
+
+   Place a tree in an IngeTrazo ``Scene`` using native ``Group.xform`` instancing.
+
+   Shares one canonical prototype ``Mesh`` across all instances of the same
+   ``(mode, species, status)`` and persists full :class:`TreeSpec` parameters in
+   ``group.ext["fabrica_trees"]``.
+
+   :param scene: Target IngeTrazo ``core.scene.Scene``.
+   :param spec: Specimen specification in SI metres.
+   :param ground_z_fn: Optional callback returning ground Z (m) at ``(x_m, y_m)``.
+   :param mode: ``"maquette"`` (watertight Approach B) or ``"sprigs"`` (Approach C).
+   :param proto_cache: Optional shared cache mapping ``(mode, species, status) -> Mesh``.
+   :param layer_name: Target ``Capas 2.0`` layer name.
+
+   :returns: Created IngeTrazo ``core.group.Group`` appended to ``scene.groups``.
+
+
+.. py:function:: audit_scene_solids(scene: object) -> dict[str, Any]
+
+   Run IngeTrazo's native ``core.solids.solid_report`` across all groups in ``scene``.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene``.
+
+   :returns: Dictionary summarizing total groups, solid counts, non-solid names, and total volume.
+
+
+.. py:function:: build_personal_component_library(library_root: pathlib.Path | str, ingetrazo_root: pathlib.Path | str | None = None) -> list[pathlib.Path]
+
+   Generate a Git-tracked IngeTrazo Personal Component Library (``$INGETRAZO_USER_LIBRARY``).
+
+   Writes standalone watertight ``.igz`` component files organized into category subfolders:
+     * ``Trees_Coastal_Oregon/`` (6 Pacific NW species)
+     * ``Trees_Willamette/`` (4 Willamette Valley species)
+     * ``Site_Structures/`` (``yurt_30ft.igz``, ``garden_shed_8x10.igz``)
+
+   :param library_root: Target library root directory.
+   :param ingetrazo_root: Optional path to IngeTrazo repo root.
+
+   :returns: List of generated ``.igz`` component :class:`Path` objects.
+
+

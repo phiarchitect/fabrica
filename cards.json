@@ -30,7 +30,7 @@
       "title": "Changelog",
       "url": "https://phiarchitect.github.io/fabrica/changelog.html",
       "kicker": "phi ARCHITECT • fabrica",
-      "description": "Initialized phiarchitect/fabrica as the grounded AI-augmented architecture sibling to phiarchitect/holonica.",
+      "description": "Added canonical 8-Activity architectural taxonomy (ActivityDomain, SiteDatum, ActivityLayerSpec, CANONICAL_ACTIVITY_LAYERS, get_activity_layer) aligned to phiarchitect/orders and phi-WORKS/orders (Yeomans Scale 1–8 and Permaculture Zones…",
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "Changelog"
@@ -107,6 +107,45 @@
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_32_phyllo_notchnode_diptych.png",
       "image_alt": "Iteration 8 PHYLLO-NOTCH-NODE pavilion perspective and single-plate 90-degree notched star connector macro"
     },
+    "lessons/active-bent-geodesic-ribbons": {
+      "id": "lessons/active-bent-geodesic-ribbons",
+      "docname": "lessons/active-bent-geodesic-ribbons",
+      "type": "lesson",
+      "title": "Active-Bent Geodesic Ribbons & Rib-Formed Portals",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/active-bent-geodesic-ribbons.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Timber Tectonics · Master Builder Clerk",
+      "description": "Unroll exact geodesic curvature into flat 1/2” plywood boomerang strips nested spoon-to-spoon on 4×8 ft sheets, forming ADA portals directly from crossing ribs.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Active-Bent Geodesic Ribbons & Rib-Formed Portals"
+    },
+    "lessons/cut-and-try-convergence": {
+      "id": "lessons/cut-and-try-convergence",
+      "docname": "lessons/cut-and-try-convergence",
+      "type": "lesson",
+      "title": "Cut-and-Try Overlay Convergence",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/cut-and-try-convergence.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Mount Angel · Master Builder Clerk",
+      "description": "Resolve illegible or irregular existing geometry via multi-pass parametric test polygons over rotated grids rather than one-off coordinate guesses.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Cut-and-Try Overlay Convergence"
+    },
+    "lessons/hermeticity-locked-cameras": {
+      "id": "lessons/hermeticity-locked-cameras",
+      "docname": "lessons/hermeticity-locked-cameras",
+      "type": "lesson",
+      "title": "Hermeticity & Locked Cameras",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/hermeticity-locked-cameras.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Mount Angel · Lighting & Photography Clerk",
+      "description": "Pair topological unpaired == 0 manifold checks with locked QHD camera suites, Red Poché sections, and heliodon sun studies to catch visual clashes.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Hermeticity & Locked Cameras"
+    },
     "lessons/index": {
       "id": "lessons/index",
       "docname": "lessons/index",
@@ -114,10 +153,62 @@
       "title": "Processes & Lessons Learned",
       "url": "https://phiarchitect.github.io/fabrica/lessons/",
       "kicker": "phi ARCHITECT • fabrica",
-      "description": "phiarchitect/fabrica serves as the instrumental anchor for all new design and analysis projects under phi ARCHITECT. Following Douglas Engelbart’s C-Activity discipline ([3b10u] — distilling working sessions into reusable methods and…",
+      "description": "Fabrica serves as the instrumental anchor for all new design and analysis projects under phi ARCHITECT. Following Douglas Engelbart’s C-Activity discipline ([3b10u] — distilling working sessions into reusable methods and improved…",
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "Processes & Lessons Learned"
+    },
+    "lessons/modular-components-materials": {
+      "id": "lessons/modular-components-materials",
+      "docname": "lessons/modular-components-materials",
+      "type": "lesson",
+      "title": "Modular Components & Materials",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/modular-components-materials.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Maker · Master Builder Clerk",
+      "description": "Isolate reusable hardware modules and project-native material cards from project scripts to derive mass, center of gravity, and cut lists parametrically.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Modular Components & Materials"
+    },
+    "lessons/shear-web-tessellation": {
+      "id": "lessons/shear-web-tessellation",
+      "docname": "lessons/shear-web-tessellation",
+      "type": "lesson",
+      "title": "Small 90° Webs Over Hollow Cutouts",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/shear-web-tessellation.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Timber Tectonics · Master Builder Clerk",
+      "description": "Decompose spatial shells into small tessellating triangles, squares, golden triangles, and deep 90° shear webs for >90% CNC yield and ~100× bending stiffness.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Small 90° Webs Over Hollow Cutouts"
+    },
+    "lessons/single-graph-dual-output": {
+      "id": "lessons/single-graph-dual-output",
+      "docname": "lessons/single-graph-dual-output",
+      "type": "lesson",
+      "title": "Single-Graph Dual Output",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/single-graph-dual-output.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "GOR-9 · Docent & Manual Clerk",
+      "description": "Compile native CAD/BIM models, live viewport updates, and zero-install WebGL2 inspection bundles from one authoritative Python scene graph.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Single-Graph Dual Output"
+    },
+    "lessons/working-point-datum": {
+      "id": "lessons/working-point-datum",
+      "docname": "lessons/working-point-datum",
+      "type": "lesson",
+      "title": "Single Working-Point Datum",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/working-point-datum.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Mount Angel · Surveyor Clerk",
+      "description": "Register all survey data, measured drawings, and parametric builders onto one unifying 3D working point with 2D SVG overlay proofs before extruding 3D faces.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Single Working-Point Datum"
     },
     "log/26.337-000000/index": {
       "id": "log/26.337-000000/index",
@@ -343,6 +434,41 @@
         "timber-tectonics-2026-dialogue-story"
       ]
     },
+    "log/26.340-154000/index": {
+      "id": "log/26.340-154000/index",
+      "docname": "log/26.340-154000/index",
+      "type": "log",
+      "title": "From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.340-154000/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Distilling Mount Angel’s Hybrid C+B+D tree engine and 3D model composition into Fabrica v0.2.0 — 8 canonical architectural activities, 14 lessons, Coastal Oregon botany, IngeTrazo API 2 extensions, and a manifest-driven WebGL2 Site…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.340-154000",
+        "tags": [
+          "fabrica",
+          "mount-angel",
+          "ingetrazo",
+          "botany",
+          "lidar",
+          "webgl2",
+          "yachats",
+          "site-planning"
+        ],
+        "categories": [
+          "architecture",
+          "site-planning",
+          "ingetrazo",
+          "botany"
+        ]
+      },
+      "labels": [
+        "fabrica-v020-site-botany-ingetrazo"
+      ]
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -392,6 +518,18 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "src.phiarchitect.fabrica.atelier"
     },
+    "modules/api/src/phiarchitect/fabrica/botany/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/botany/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/botany/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.botany",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/botany/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Site-agnostic Hybrid C + B + D Botanical Tree Engine for phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.botany"
+    },
     "modules/api/src/phiarchitect/fabrica/index": {
       "id": "modules/api/src/phiarchitect/fabrica/index",
       "docname": "modules/api/src/phiarchitect/fabrica/index",
@@ -403,6 +541,18 @@
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "src.phiarchitect.fabrica"
+    },
+    "modules/api/src/phiarchitect/fabrica/ingetrazo_kit/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/ingetrazo_kit/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/ingetrazo_kit/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.ingetrazo_kit",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/ingetrazo_kit/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "SI-metre IngeTrazo v0.6.4+ scene builder and component-library kit for fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.ingetrazo_kit"
     },
     "modules/api/src/phiarchitect/fabrica/lessons/index": {
       "id": "modules/api/src/phiarchitect/fabrica/lessons/index",
@@ -440,6 +590,18 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "src.phiarchitect.fabrica.vocabulary"
     },
+    "modules/api/src/phiarchitect/fabrica/webscene/index": {
+      "id": "modules/api/src/phiarchitect/fabrica/webscene/index",
+      "docname": "modules/api/src/phiarchitect/fabrica/webscene/index",
+      "type": "article",
+      "title": "src.phiarchitect.fabrica.webscene",
+      "url": "https://phiarchitect.github.io/fabrica/modules/api/src/phiarchitect/fabrica/webscene/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Generic manifest-driven WebGL2 3D Site Planner exporter for phiarchitect.fabrica.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "src.phiarchitect.fabrica.webscene"
+    },
     "modules/index": {
       "id": "modules/index",
       "docname": "modules/index",
@@ -475,6 +637,32 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "Usage"
     },
+    "workshop/codes-quantities": {
+      "id": "workshop/codes-quantities",
+      "docname": "workshop/codes-quantities",
+      "type": "role",
+      "title": "Codes & Quantities Clerk",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/codes-quantities.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Clerk Role III · Loci [1a14], [1a17]",
+      "description": "Audits assemblies against building codes, egress, clearances, trade splits, and deterministic quantity takeoffs.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Codes & Quantities Clerk"
+    },
+    "workshop/docent-manual": {
+      "id": "workshop/docent-manual",
+      "docname": "workshop/docent-manual",
+      "type": "role",
+      "title": "Docent & Manual Clerk",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/docent-manual.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Clerk Role V · Loci [1a18], [3b10u]",
+      "description": "Publishes the living Design Manual uniting interactive WebGL2 3D models, specifications, print sheets, and design rationale.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Docent & Manual Clerk"
+    },
     "workshop/index": {
       "id": "workshop/index",
       "docname": "workshop/index",
@@ -486,6 +674,45 @@
       "description_source": "fallback",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
       "image_alt": "The Augmented Architect Staff"
+    },
+    "workshop/lighting-photography": {
+      "id": "workshop/lighting-photography",
+      "docname": "workshop/lighting-photography",
+      "type": "role",
+      "title": "Lighting & Photography Clerk",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/lighting-photography.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Clerk Role IV · Loci [1a16], [3b10t]",
+      "description": "Runs heliodon solar and glare studies, Red Poché section cuts, and locked QHD camera suites for visual clash verification.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Lighting & Photography Clerk"
+    },
+    "workshop/master-builder": {
+      "id": "workshop/master-builder",
+      "docname": "workshop/master-builder",
+      "type": "role",
+      "title": "Master Builder Clerk",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/master-builder.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Clerk Role II · Loci [1a14], [1a15], [3b10t]",
+      "description": "Compiles parametric assemblies, IFC tags, and FreeCAD fabrication hardware from executable Python specs with watertight manifold verification.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Master Builder Clerk"
+    },
+    "workshop/surveyor": {
+      "id": "workshop/surveyor",
+      "docname": "workshop/surveyor",
+      "type": "role",
+      "title": "Surveyor Clerk",
+      "url": "https://phiarchitect.github.io/fabrica/workshop/surveyor.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Clerk Role I · Loci [1a12], [1a13]",
+      "description": "Ingests terrain contours, utility tie points, and existing drawings onto a single 3D working-point datum with registration proof overlays.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/logo.png",
+      "image_alt": "Surveyor Clerk"
     }
   },
   "labels": {
@@ -494,6 +721,7 @@
     "timber-tectonics-2026-iter56-log": "log/26.338-043000/index",
     "timber-tectonics-2026-iter7-log": "log/26.338-083500/index",
     "timber-tectonics-2026-iter8-log": "log/26.338-090000/index",
-    "timber-tectonics-2026-dialogue-story": "log/26.339-074500/index"
+    "timber-tectonics-2026-dialogue-story": "log/26.339-074500/index",
+    "fabrica-v020-site-botany-ingetrazo": "log/26.340-154000/index"
   }
 }

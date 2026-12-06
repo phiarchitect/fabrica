@@ -42,10 +42,3 @@ The Twin-Venture Split
    * - **Exchange**
      - Receives proven algorithms & assemblies via the **Graduation Bridge**.
      - Explores freely from first principles without conventional trade constraints.
-
-Repository Architecture
------------------------
-
-- **Python Package**: ``src/phiarchitect/fabrica/`` (Python 3.13)
-- **Workshop Charter & Docs**: ``docsrc/`` compiled by ``photon-platform/publish``
-- **Verification**: ``tests/`` (``pytest`` + ``ruff``) and ``demos/demo.py``

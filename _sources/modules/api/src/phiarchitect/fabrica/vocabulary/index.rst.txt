@@ -9,16 +9,35 @@ src.phiarchitect.fabrica.vocabulary
 
 
 
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.vocabulary.CANONICAL_ACTIVITY_LAYERS
+
+
 Classes
 -------
 
 .. autoapisummary::
 
    src.phiarchitect.fabrica.vocabulary.TradeDivision
+   src.phiarchitect.fabrica.vocabulary.ActivityDomain
    src.phiarchitect.fabrica.vocabulary.ToolchainTarget
+   src.phiarchitect.fabrica.vocabulary.SiteDatum
+   src.phiarchitect.fabrica.vocabulary.ActivityLayerSpec
    src.phiarchitect.fabrica.vocabulary.DesignRequirement
    src.phiarchitect.fabrica.vocabulary.AssemblySpec
    src.phiarchitect.fabrica.vocabulary.ProjectBrief
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.phiarchitect.fabrica.vocabulary.get_activity_layer
 
 
 Module Contents
@@ -34,6 +53,11 @@ Module Contents
 
    .. py:attribute:: SITEWORK
       :value: 'sitework'
+
+
+
+   .. py:attribute:: LANDSCAPE
+      :value: 'landscape'
 
 
 
@@ -72,6 +96,11 @@ Module Contents
 
 
 
+   .. py:attribute:: FURNISHINGS
+      :value: 'furnishings'
+
+
+
    .. py:attribute:: MECHANICAL_HVAC
       :value: 'mechanical-hvac'
 
@@ -87,6 +116,54 @@ Module Contents
 
 
 
+.. py:class:: ActivityDomain
+
+   Bases: :py:obj:`enum.StrEnum`
+
+
+   Eight canonical architectural and site-modeling activities bridging Orders to BIM.
+
+
+   .. py:attribute:: SURVEY_DATUM
+      :value: 'survey-datum'
+
+
+
+   .. py:attribute:: SITE_PLAN
+      :value: 'site-plan'
+
+
+
+   .. py:attribute:: LANDSCAPE_TREES
+      :value: 'landscape-trees'
+
+
+
+   .. py:attribute:: SUBSTRUCTURE
+      :value: 'substructure'
+
+
+
+   .. py:attribute:: STRUCTURE
+      :value: 'structure'
+
+
+
+   .. py:attribute:: ENVELOPE_ROOF
+      :value: 'envelope-roof'
+
+
+
+   .. py:attribute:: INTERIORS_FURNISHINGS
+      :value: 'interiors-furnishings'
+
+
+
+   .. py:attribute:: SERVICES_DOCENT
+      :value: 'services-docent'
+
+
+
 .. py:class:: ToolchainTarget
 
    Bases: :py:obj:`enum.StrEnum`
@@ -97,6 +174,11 @@ Module Contents
 
    .. py:attribute:: INGETRAZO_BIM
       :value: 'ingetrazo-bim'
+
+
+
+   .. py:attribute:: INGETRAZO_EXTENSION
+      :value: 'ingetrazo-extension'
 
 
 
@@ -115,9 +197,178 @@ Module Contents
 
 
 
+   .. py:attribute:: BLENDER_CYCLES
+      :value: 'blender-cycles'
+
+
+
    .. py:attribute:: STUDIO_QHD
       :value: 'studio-qhd'
 
+
+
+.. py:class:: SiteDatum
+
+   Georeferenced site working point anchoring 2D sheets, 3D BIM, and GIS layers.
+
+   All internal geometry derived from a :class:`SiteDatum` uses SI metres
+   (``+X = Plan East``, ``+Y = Plan North``, ``+Z = Up``).
+
+   :ivar name: Human-readable working point label (e.g. ``"Yachats North WP #1"``).
+   :ivar lat_deg: Origin latitude in WGS84 decimal degrees.
+   :ivar lon_deg: Origin longitude in WGS84 decimal degrees.
+   :ivar utm_zone: UTM zone identifier (e.g. ``"10N"``).
+   :ivar utm_easting: Origin UTM easting in metres.
+   :ivar utm_northing: Origin UTM northing in metres.
+   :ivar elevation_m: Reference datum elevation in metres above sea level (NAVD88).
+   :ivar north_offset_deg: Clockwise rotation of Plan North from True North in degrees.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: lat_deg
+      :type:  float
+
+
+   .. py:attribute:: lon_deg
+      :type:  float
+
+
+   .. py:attribute:: utm_zone
+      :type:  str
+      :value: '10N'
+
+
+
+   .. py:attribute:: utm_easting
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: utm_northing
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: elevation_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: north_offset_deg
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the site datum to a JSON-safe dictionary.
+
+      :returns: Dictionary representation of the datum parameters.
+
+
+
+.. py:class:: ActivityLayerSpec
+
+   Canonical layer specification mapping an architectural activity to Orders and IngeTrazo.
+
+   :ivar activity: High-level architectural activity domain.
+   :ivar layer_name: Canonical IngeTrazo ``Capas 2.0`` layer/folder name.
+   :ivar role: Machine-readable semantic role for generic viewers and exporters.
+   :ivar clerk_role: Primary Engelbart atelier clerk slug owning this layer.
+   :ivar yeomans_ranks: Related Yeomans Scale of Permanence layer names.
+   :ivar brand_6s: Corresponding Stewart Brand 6S shearing layer.
+   :ivar uniformat: ASTM UniFormat II classification code(s).
+   :ivar ifc_classes: Primary buildingSMART IFC entity class names.
+   :ivar trade: Default construction trade division.
+   :ivar line_weight_mm: Standard architectural sheet cut/projection pen weight (mm).
+   :ivar cut_hatch: Native IngeTrazo section cut hatch identifier (``core/hatches.py``).
+   :ivar color_rgb: Display accent color as ``(r, g, b)`` floats in ``0..1``.
+   :ivar printable: Whether this layer prints on Sheet Composer PDF drawings by default.
+
+
+
+   .. py:attribute:: activity
+      :type:  ActivityDomain
+
+
+   .. py:attribute:: layer_name
+      :type:  str
+
+
+   .. py:attribute:: role
+      :type:  str
+
+
+   .. py:attribute:: clerk_role
+      :type:  str
+
+
+   .. py:attribute:: yeomans_ranks
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: brand_6s
+      :type:  str
+
+
+   .. py:attribute:: uniformat
+      :type:  str
+
+
+   .. py:attribute:: ifc_classes
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: trade
+      :type:  TradeDivision
+
+
+   .. py:attribute:: line_weight_mm
+      :type:  float
+
+
+   .. py:attribute:: cut_hatch
+      :type:  str
+
+
+   .. py:attribute:: color_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: printable
+      :type:  bool
+      :value: True
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the activity layer specification to a JSON-safe dictionary.
+
+      :returns: Dictionary containing taxonomy, BIM, and IngeTrazo layer attributes.
+
+
+
+.. py:data:: CANONICAL_ACTIVITY_LAYERS
+   :type:  tuple[ActivityLayerSpec, ...]
+
+.. py:function:: get_activity_layer(activity: ActivityDomain | str) -> ActivityLayerSpec
+
+   Return the canonical :class:`ActivityLayerSpec` for an activity domain or slug.
+
+   :param activity: :class:`ActivityDomain` member or matching slug/role string.
+
+   :returns: Matching :class:`ActivityLayerSpec`.
+
+   :raises KeyError: If no canonical activity layer matches ``activity``.
 
 
 .. py:class:: DesignRequirement
@@ -218,6 +469,7 @@ Module Contents
    :ivar jurisdiction: Applicable building code or planning jurisdiction.
    :ivar requirements: Traceable program, site, and code requirements.
    :ivar assemblies: Buildable BIM/fabrication assemblies comprising the work.
+   :ivar site_datum: Optional georeferenced :class:`SiteDatum` for site-aware commissions.
 
 
 
@@ -242,6 +494,12 @@ Module Contents
    .. py:attribute:: assemblies
       :type:  tuple[AssemblySpec, ...]
       :value: ()
+
+
+
+   .. py:attribute:: site_datum
+      :type:  SiteDatum | None
+      :value: None
 
 
 
