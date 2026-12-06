@@ -37,14 +37,16 @@ Before walking through the eight stages, it helps to open the hood. **Not a sing
 
 .. raw:: html
 
-   <div class="mermaid-wrap" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto;">
-   <pre class="mermaid" style="margin: 0; text-align: center; background: transparent; border: none;">
-   flowchart TD
+   <div id="tectonica-workflow" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto; text-align: center;"></div>
+   <script type="module">
+     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+     mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+     const graphDef = `flowchart TD
        A["Architect as Orchestrator<br/>PDF Brief, Geometric Intuition &amp; Boxed Visual Critique"]:::human
        B["Executable Code Generation (Python 3.13)<br/>9-Gate Constraint Engine (tectonics.py + pytest)<br/>12 Parametric 3D Builders + geometor Libraries"]:::code
-       C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9'-0&quot; Datum)"]:::render
+       C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9 ft Datum)"]:::render
        D["Stage 1 Review: Agent Multimodal Vision<br/>Reads Back PNGs - Catches Floating Parts &amp; Clipped Text"]:::check
-       E["Stage 2 Review: Architect's Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
+       E["Stage 2 Review: Architect Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
        F["MCP &amp; Live Publishing Pipeline<br/>clerk + publish (Sphinx) + GitHub Actions<br/>Live HTTPS Phone Deck &amp; Log (~45s)"]:::mcp
        G["Fabrica BIM / Fabrication Graduation<br/>IngeTrazo MCP (BIM/IFC) &amp; FreeCAD maker"]:::cad
 
@@ -63,11 +65,9 @@ Before walking through the eight stages, it helps to open the hood. **Not a sing
        classDef check fill:#352c26,stroke:#d9a066,stroke-width:1.5px,color:#f5efe4
        classDef mcp fill:#1f332c,stroke:#4cc38a,stroke-width:2px,color:#e9f7f0
        classDef cad fill:#24262c,stroke:#7e8594,stroke-dasharray:5 5,color:#cfc9bd
-   </pre>
-   </div>
-   <script type="module">
-     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-     mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+     `;
+     const { svg } = await mermaid.render('tectonica-workflow-svg', graphDef);
+     document.getElementById('tectonica-workflow').innerHTML = svg;
    </script>
 
 .. list-table::
