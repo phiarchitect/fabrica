@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "extensions": [
+    {
+      "id": "fabrica_trees",
+      "version": "0.1.0",
+      "author": "phi ARCHITECT (fabrica)",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/phiarchitect/fabrica",
+      "download": "fabrica_trees.py",
+      "sha256": "737b198480cafdc9c3215aa1a055b051ff9ec589c89c5ef2c76ba58ac8992b4d",
+      "ingetrazo": "0.6.0",
+      "name": {
+        "en": "Fabrica Trees (PNW Hybrid C+B+D)"
+      },
+      "summary": {
+        "en": "Coastal Oregon & Willamette Valley isotropic Hybrid C+B+D botanical tree kit with terrain seating, felling overlays, and LiDAR JSON import."
+      },
+      "tags": [
+        "architecture",
+        "terrain",
+        "rendering"
+      ]
+    },
+    {
+      "id": "fabrica_site",
+      "version": "0.1.0",
+      "author": "phi ARCHITECT (fabrica)",
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/phiarchitect/fabrica",
+      "download": "fabrica_site.py",
+      "sha256": "1b6622056a77d7dcfa793a657a61accc3c0bc973e7f7f196ac5d40592b2a7cbe",
+      "ingetrazo": "0.6.0",
+      "name": {
+        "en": "Fabrica Site & Activity Layers"
+      },
+      "summary": {
+        "en": "8-Activity Capas 2.0 layer scaffolder, parcel/building catalog importer, solid manifold audit, and stewardship takeoffs."
+      },
+      "tags": [
+        "architecture",
+        "terrain",
+        "bim",
+        "analysis"
+      ]
+    }
+  ]
+}

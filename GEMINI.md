@@ -16,10 +16,15 @@
 
 ## 2. Key Modules & Paths
 
-- `src/phiarchitect/fabrica/vocabulary.py` — Grounded domain types (`TradeDivision`, `ToolchainTarget`, `DesignRequirement`, `AssemblySpec`, `ProjectBrief`).
+- `src/phiarchitect/fabrica/vocabulary.py` — Grounded domain types (`ActivityDomain`, `SiteDatum`, `ActivityLayerSpec`, `CANONICAL_ACTIVITY_LAYERS`, `TradeDivision`, `ToolchainTarget`, `DesignRequirement`, `AssemblySpec`, `ProjectBrief`).
 - `src/phiarchitect/fabrica/atelier.py` — Canonical Augmented Architect Workshop roles (`ATELIER_ROLES`: `arch-survey`, `arch-model`, `arch-code`, `arch-render`, `arch-docent`) linked to Engelbart's 1962 *Augmenting Human Intellect* loci (`[1a12]`–`[1a18]`, `[3b10t]`).
-- `src/phiarchitect/fabrica/lessons.py` — Queryable instrumental lessons ledger (`LESSONS_LEDGER`, `ProcessLesson`) capturing durable workflows and terms from real projects.
-- `src/phiarchitect/fabrica/app.py` — `fabrica` CLI (`summary`, `roles`, `trades`, `lessons`, `--json`).
+- `src/phiarchitect/fabrica/lessons.py` — Queryable instrumental lessons ledger (`LESSONS_LEDGER`, `ProcessLesson`, 14 distilled lessons) capturing durable workflows and terms from real projects.
+- `src/phiarchitect/fabrica/botany.py` — Pure-SI-metre Hybrid `C+B+D` Botanical Engine (6 Coastal Oregon & 4 Willamette Valley species, 2× supersampled WebP foliage atlas, pure-NumPy 1 m LiDAR CHM peak detector).
+- `src/phiarchitect/fabrica/ingetrazo_kit.py` — Watertight SI-metre IngeTrazo builders (buildings, yurts, draped terrain plinths, `Capas 2.0` activity scaffolding, instanced `Group.xform` trees, `core.solids` audit gate, and personal component library generator).
+- `src/phiarchitect/fabrica/webscene.py` & `src/phiarchitect/fabrica/assets/site_viewer.html` — Manifest-driven WebGL2 3D Site Planner exporter and standalone interactive viewer.
+- `src/phiarchitect/fabrica/app.py` — `fabrica` CLI (`summary`, `roles`, `trades`, `activities`, `species`, `lessons`, `--json`).
+- `extensions/` — IngeTrazo API 2 plugins (`fabrica_trees.py`, `fabrica_site.py`, `catalog.json`).
+- `library/` — 12 watertight `.igz` personal components (`Trees_Coastal_Oregon/`, `Trees_Willamette/`, `Site_Structures/`).
 - `docsrc/` — Sphinx Foundation documentation site, workshop charter (`docsrc/workshop/`), processes & lessons learned (`docsrc/lessons/`), glossary, demos, and project log.
 - `demos/demo.py` — Sample hillside studio `ProjectBrief` bridging Engelbart `[1a12]`–`[1a16]` to IngeTrazo BIM and FreeCAD Maker assemblies.
 

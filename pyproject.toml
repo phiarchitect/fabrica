@@ -28,6 +28,9 @@ where = ["src"]
 include = ["phiarchitect*"]
 namespaces = true
 
+[tool.setuptools.package-data]
+"phiarchitect.fabrica" = ["assets/*.html"]
+
 [tool.setuptools.dynamic]
 version = { attr = "phiarchitect.fabrica.__version__" }
 

@@ -7,8 +7,9 @@ import json
 from collections.abc import Sequence
 
 from .atelier import ATELIER_ROLES
+from .botany import SPECIES_CATALOG
 from .lessons import LESSONS_LEDGER
-from .vocabulary import TradeDivision
+from .vocabulary import CANONICAL_ACTIVITY_LAYERS, TradeDivision
 
 __all__ = [
     "build_parser",
@@ -28,14 +29,14 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Instrumental anchor for grounded AI-augmented architectural practice — "
             "processes, lessons learned, Engelbart's Augmented Architect workshop, "
-            "trades, codes, IngeTrazo BIM/IFC, and FreeCAD fabrication."
+            "activities, botanical species, trades, codes, IngeTrazo BIM/IFC, and FreeCAD."
         ),
     )
     parser.add_argument(
         "command",
         nargs="?",
         default="summary",
-        choices=("summary", "roles", "trades", "lessons"),
+        choices=("summary", "roles", "trades", "lessons", "activities", "species"),
         help="Inspection command to run (default: summary).",
     )
     parser.add_argument(
@@ -87,6 +88,40 @@ def run(argv: Sequence[str] | None = None) -> int:
                 print(trade)
         return 0
 
+    if args.command == "activities":
+        payload = [spec.to_dict() for spec in CANONICAL_ACTIVITY_LAYERS]
+        if args.as_json:
+            print(json.dumps(payload, indent=2))
+        else:
+            for spec in CANONICAL_ACTIVITY_LAYERS:
+                print(
+                    f"{spec.layer_name:30s}  [{spec.role:12s}]  {spec.uniformat:34s}  "
+                    f"({', '.join(spec.ifc_classes)})"
+                )
+        return 0
+
+    if args.command == "species":
+        payload = [
+            {
+                "slug": prof.slug,
+                "common_name": prof.common_name,
+                "botanical_name": prof.botanical_name,
+                "region": prof.region,
+                "habit": prof.habit,
+                "canonical_hr": prof.canonical_hr,
+            }
+            for prof in SPECIES_CATALOG.values()
+        ]
+        if args.as_json:
+            print(json.dumps(payload, indent=2))
+        else:
+            for prof in SPECIES_CATALOG.values():
+                print(
+                    f"{prof.slug:22s}  {prof.common_name:22s}  "
+                    f"[{prof.region:17s}]  H/R={prof.canonical_hr:.2f}"
+                )
+        return 0
+
     if args.command == "lessons":
         payload = [
             {
@@ -103,7 +138,7 @@ def run(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(payload, indent=2))
         else:
             for lesson in LESSONS_LEDGER:
-                print(f"{lesson.slug:32s}  [{lesson.source_project}] {lesson.title}")
+                print(f"{lesson.slug:36s}  [{lesson.source_project}] {lesson.title}")
         return 0
 
     summary = {
@@ -115,6 +150,8 @@ def run(argv: Sequence[str] | None = None) -> int:
         ),
         "sibling": "phiarchitect.holonica",
         "role_count": len(ATELIER_ROLES),
+        "activity_count": len(CANONICAL_ACTIVITY_LAYERS),
+        "species_count": len(SPECIES_CATALOG),
         "trade_count": len(TradeDivision),
         "lesson_count": len(LESSONS_LEDGER),
     }
@@ -124,6 +161,8 @@ def run(argv: Sequence[str] | None = None) -> int:
         print(f"Fabrica — {summary['mission']}")
         print(
             f"Atelier roles: {summary['role_count']} | "
+            f"Activities: {summary['activity_count']} | "
+            f"Species: {summary['species_count']} | "
             f"Trades: {summary['trade_count']} | "
             f"Lessons: {summary['lesson_count']}"
         )

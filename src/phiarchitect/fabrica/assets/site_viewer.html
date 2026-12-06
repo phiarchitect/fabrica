@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fabrica 3D Site Planner</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: rgba(16, 22, 28, 0.86); --border: rgba(255,255,255,0.12);
+    --text: #e8eef4; --muted: #93a3b5; --accent: #3ddc84; --warn: #ff5d47;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #hud-top { position: fixed; top: 14px; left: 14px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; backdrop-filter: blur(10px); max-width: 420px; z-index: 10; }
+  #hud-top h1 { font-size: 15px; font-weight: 650; letter-spacing: 0.02em; }
+  #hud-top p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  #stats { font-size: 11px; color: var(--accent); margin-top: 6px; font-family: ui-monospace, monospace; }
+  #panel-right { position: fixed; top: 14px; right: 14px; width: 256px; max-height: calc(100vh - 28px); overflow-y: auto; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; backdrop-filter: blur(10px); z-index: 10; font-size: 12px; }
+  .sec { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .sec h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 7px; }
+  .cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  button.cam, button.tog { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 11px; cursor: pointer; text-align: left; transition: 0.15s; }
+  button.cam:hover, button.tog:hover { background: rgba(61,220,132,0.16); border-color: var(--accent); }
+  button.cam.active, button.tog.active { background: rgba(61,220,132,0.24); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .tog-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  label.slider { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin-top: 3px; }
+  #cam-info { position: fixed; bottom: 14px; left: 14px; padding: 9px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--text); max-width: 520px; z-index: 10; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+  .lbl { position: absolute; transform: translate(-50%, -100%); background: rgba(12,18,24,0.82); border: 1px solid rgba(61,220,132,0.6); color: #eafff2; padding: 2px 6px; border-radius: 4px; font-size: 10px; white-space: nowrap; }
+  .lbl.target { border-color: var(--warn); color: #ffe3de; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<div id="hud-top">
+  <h1 id="title">Loading Fabrica 3D Site…</h1>
+  <p id="subtitle"></p>
+  <div id="stats"></div>
+</div>
+<div id="panel-right">
+  <div class="sec">
+    <h2>Display Modes</h2>
+    <div class="tog-row">
+      <button id="btn-trees" class="tog active">Trees: Solid [T]</button>
+      <button id="btn-parcels" class="tog active">Parcels [P]</button>
+      <button id="btn-bldgs" class="tog active">Buildings [B]</button>
+      <button id="btn-labels" class="tog active">Labels [L]</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Solar Study</h2>
+    <label class="slider">Month: <span id="lbl-month">Jun (Solstice)</span>
+      <input id="sl-month" type="range" min="1" max="12" step="1" value="6" />
+    </label>
+    <label class="slider">Hour (Solar): <span id="lbl-hour">14:30</span>
+      <input id="sl-hour" type="range" min="7" max="20" step="0.25" value="14.5" />
+    </label>
+  </div>
+  <div class="sec">
+    <h2>Properties & Views</h2>
+    <div id="cams" class="cam-grid"></div>
+  </div>
+</div>
+<div id="cam-info">Orbit: left-drag · Pan: right-drag or Shift+drag · Zoom: wheel · Keys: [T] Trees, [P] Parcels, [B] Buildings, [L] Labels</div>
+
+<script>
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
+if (!gl) { document.getElementById('title').textContent = 'WebGL2 unavailable'; throw new Error('No WebGL2'); }
+
+const MONTHS = ['Jan','Feb','Mar (Equinox)','Apr','May','Jun (Solstice)','Jul','Aug','Sep (Equinox)','Oct','Nov','Dec (Solstice)'];
+const STATE = {
+  treeMode: 'solid', // 'solid' | 'ghost' | 'off'
+  showParcels: true, showBuildings: true, showLabels: true,
+  month: 6, hour: 14.5,
+  target: [0, 0, 20], dist: 380, yaw: -0.62, pitch: 0.62, fov: 42,
+  manifest: null, layers: {}, comps: {}, treeInst: null,
+  texOrtho: null, texFoliage: null, ready: false,
+};
+
+// Minimal Mat4 helpers (column-major WebGL)
+function m4Perspective(fovDeg, aspect, near, far) {
+  const f = 1 / Math.tan(fovDeg * Math.PI / 360), nf = 1 / (near - far);
+  return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+}
+function m4Ortho(l,r,b,t,n,f) {
+  return new Float32Array([2/(r-l),0,0,0, 0,2/(t-b),0,0, 0,0,-2/(f-n),0, -(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1]);
+}
+function v3Sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function v3Cross(a,b){return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];}
+function v3Norm(a){const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l];}
+function v3Dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function m4LookAt(eye, tgt, up=[0,0,1]) {
+  const z = v3Norm(v3Sub(eye, tgt)), x = v3Norm(v3Cross(up, z)), y = v3Cross(z, x);
+  return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -v3Dot(x,eye),-v3Dot(y,eye),-v3Dot(z,eye),1]);
+}
+function m4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c=0;c<4;c++) for (let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+  return o;
+}
+
+function compile(type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function makeProg(vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+// --- Static Shader (Terrain w/ Ortho + Buildings + Overlays) ---
+const P_STATIC = makeProg(`#version 300 es
+  layout(location=0) in vec3 aPos;
+  layout(location=1) in vec3 aNrm;
+  layout(location=2) in vec4 aCol;
+  layout(location=3) in vec2 aUv;
+  uniform mat4 uVP, uLightVP;
+  out vec3 vNrm, vWorld; out vec4 vCol, vLightPos; out vec2 vUv;
+  void main() {
+    vWorld = aPos; vNrm = aNrm; vCol = aCol; vUv = aUv;
+    vLightPos = uLightVP * vec4(aPos, 1.0);
+    gl_Position = uVP * vec4(aPos, 1.0);
+  }`, `#version 300 es
+  precision highp float;
+  in vec3 vNrm, vWorld; in vec4 vCol, vLightPos; in vec2 vUv;
+  uniform sampler2D uOrtho, uShadow;
+  uniform int uUseOrtho, uUnlit;
+  uniform vec3 uSunDir;
+  out vec4 oCol;
+  float shadowFactor(vec4 lp, float ndl) {
+    vec3 p = lp.xyz / lp.w * 0.5 + 0.5;
+    if (p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0||p.z>1.0) return 1.0;
+    float bias = max(0.0018 * (1.0 - ndl), 0.0005);
+    float s = 0.0; vec2 ts = 1.0 / vec2(textureSize(uShadow, 0));
+    for (int dx=-1; dx<=1; dx++) for (int dy=-1; dy<=1; dy++) {
+      s += (p.z - bias <= texture(uShadow, p.xy + vec2(dx,dy)*ts).r) ? 1.0 : 0.0;
+    }
+    return s / 9.0;
+  }
+  void main() {
+    vec3 base = (uUseOrtho == 1) ? texture(uOrtho, vUv).rgb : vCol.rgb;
+    if (uUnlit == 1) { oCol = vec4(base, 0.94); return; }
+    vec3 n = normalize(vNrm);
+    float ndl = max(dot(n, uSunDir), 0.0);
+    float sh = shadowFactor(vLightPos, ndl);
+    vec3 sky = mix(vec3(0.32, 0.36, 0.40), vec3(0.56, 0.66, 0.78), n.z * 0.5 + 0.5);
+    vec3 sun = vec3(1.05, 0.99, 0.88) * ndl * (0.32 + 0.68 * sh);
+    vec3 lit = base * (sky * 0.55 + sun * 0.78);
+    oCol = vec4(lit, 1.0);
+  }`);
+
+// --- Instanced Tree Shader (Approach C Alpha Sprig Cards + Approach B Ghost Maquettes) ---
+const P_TREE = makeProg(`#version 300 es
+  layout(location=0) in vec3 aPos;
+  layout(location=1) in vec3 aNrm;
+  layout(location=2) in vec4 aCol;
+  layout(location=3) in vec2 aUv;
+  layout(location=4) in vec4 aInstPosRot;
+  layout(location=5) in vec4 aInstScaleStat;
+  uniform mat4 uVP, uLightVP;
+  out vec3 vNrm; out vec4 vCol, vLightPos; out vec2 vUv; out float vRand, vStat;
+  void main() {
+    float c = cos(aInstPosRot.w), s = sin(aInstPosRot.w);
+    vec3 sc = aPos * aInstScaleStat.xyz;
+    vec3 wp = aInstPosRot.xyz + vec3(sc.x*c - sc.y*s, sc.x*s + sc.y*c, sc.z);
+    vec3 wn = normalize(vec3(aNrm.x*c - aNrm.y*s, aNrm.x*s + aNrm.y*c, aNrm.z));
+    vNrm = wn; vCol = aCol; vUv = aUv;
+    vRand = fract(sin(dot(aInstPosRot.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    vStat = aInstScaleStat.w;
+    vLightPos = uLightVP * vec4(wp, 1.0);
+    gl_Position = uVP * vec4(wp, 1.0);
+  }`, `#version 300 es
+  precision highp float;
+  in vec3 vNrm; in vec4 vCol, vLightPos; in vec2 vUv; in float vRand, vStat;
+  uniform sampler2D uAtlas, uShadow;
+  uniform int uIsCard;
+  uniform float uAlphaScale;
+  uniform vec3 uSunDir;
+  out vec4 oCol;
+  void main() {
+    vec3 base = vCol.rgb;
+    float alpha = uAlphaScale;
+    if (uIsCard == 1 && vUv.x > 0.001) {
+      vec4 t = texture(uAtlas, vUv);
+      if (t.a < 0.40) discard;
+      base = t.rgb * vCol.rgb * (0.86 + 0.28 * vRand);
+      alpha = 1.0;
+    }
+    if (vStat > 0.5 && vStat < 1.5) base = mix(base, vec3(0.95, 0.26, 0.20), 0.45);
+    else if (vStat > 1.5) base = mix(base, vec3(0.32, 0.88, 0.48), 0.35);
+    vec3 n = normalize(vNrm);
+    float ndl = max(dot(n, uSunDir) * 0.72 + 0.28, 0.0);
+    float trans = (uIsCard == 1 && vUv.x > 0.001) ? max(dot(-n, uSunDir), 0.0) * 0.25 : 0.0;
+    vec3 p = vLightPos.xyz / vLightPos.w * 0.5 + 0.5;
+    float sh = 1.0;
+    if (p.x>=0.0&&p.x<=1.0&&p.y>=0.0&&p.y<=1.0&&p.z<=1.0) {
+      sh = (p.z - 0.002 <= texture(uShadow, p.xy).r) ? 1.0 : 0.45;
+    }
+    vec3 lit = base * (vec3(0.34, 0.40, 0.44) + vec3(0.98, 0.94, 0.84) * (ndl * sh + trans));
+    oCol = vec4(lit, alpha);
+  }`);
+
+// --- Shadow Map Shaders ---
+const P_SHAD_STATIC = makeProg(`#version 300 es
+  layout(location=0) in vec3 aPos;
+  uniform mat4 uLightVP;
+  void main(){ gl_Position = uLightVP * vec4(aPos, 1.0); }`,
+  `#version 300 es
+  precision highp float; void main(){}`);
+
+const P_SHAD_TREE = makeProg(`#version 300 es
+  layout(location=0) in vec3 aPos;
+  layout(location=3) in vec2 aUv;
+  layout(location=4) in vec4 aInstPosRot;
+  layout(location=5) in vec4 aInstScaleStat;
+  uniform mat4 uLightVP;
+  out vec2 vUv;
+  void main() {
+    float c = cos(aInstPosRot.w), s = sin(aInstPosRot.w);
+    vec3 sc = aPos * aInstScaleStat.xyz;
+    vec3 wp = aInstPosRot.xyz + vec3(sc.x*c - sc.y*s, sc.x*s + sc.y*c, sc.z);
+    vUv = aUv;
+    gl_Position = uLightVP * vec4(wp, 1.0);
+  }`, `#version 300 es
+  precision highp float;
+  in vec2 vUv; uniform sampler2D uAtlas;
+  void main() { if (vUv.x > 0.001 && texture(uAtlas, vUv).a < 0.40) discard; }`);
+
+// --- Architectural Ink Edge Shader ---
+const P_EDGE = makeProg(`#version 300 es
+  layout(location=0) in vec3 aPos;
+  uniform mat4 uVP;
+  void main(){ gl_Position = uVP * vec4(aPos, 1.0); }`,
+  `#version 300 es
+  precision highp float; uniform vec4 uColor; out vec4 oCol;
+  void main(){ oCol = uColor; }`);
+
+// Shadow FBO (2048x2048 depth texture)
+const SHAD_RES = 2048;
+const shadTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, shadTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHAD_RES, SHAD_RES, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const shadFbo = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, shadFbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadTex, 0);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+function loadTexture(url, mipmap=true) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      if (mipmap) {
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      } else {
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      }
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      resolve(tex);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function uploadStatic(d) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const mk = (arr, loc, sz) => {
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0);
+  };
+  mk(d.pos, 0, 3); mk(d.nrm, 1, 3); mk(d.col, 2, 4);
+  if (d.uv && d.uv.length) mk(d.uv, 3, 2);
+  else { gl.disableVertexAttribArray(3); gl.vertexAttrib2f(3, 0, 0); }
+  let edgeVao = null, edgeCount = 0;
+  if (d.edge && d.edge.length) {
+    edgeVao = gl.createVertexArray(); gl.bindVertexArray(edgeVao);
+    mk(d.edge, 0, 3); edgeCount = d.edge.length / 3;
+  }
+  gl.bindVertexArray(null);
+  return { vao, count: d.pos.length / 3, edgeVao, edgeCount };
+}
+
+function buildTreeBatch(compData, instances) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const mk = (arr, loc, sz, div=0) => {
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0);
+    if (div) gl.vertexAttribDivisor(loc, div);
+  };
+  mk(compData.opaque_pos, 0, 3);
+  mk(compData.opaque_nrm, 1, 3);
+  mk(compData.opaque_col, 2, 4);
+  if (compData.opaque_uv && compData.opaque_uv.length) mk(compData.opaque_uv, 3, 2);
+  else { gl.disableVertexAttribArray(3); gl.vertexAttrib2f(3, 0, 0); }
+  const pr = [], sc = [];
+  for (const e of instances) { pr.push(e[0], e[1], e[2], e[3]); sc.push(e[4], e[5], e[6], e[7] || 0); }
+  mk(pr, 4, 4, 1); mk(sc, 5, 4, 1);
+  gl.bindVertexArray(null);
+  return { vao, count: compData.opaque_pos.length / 3, instances: instances.length };
+}
+
+function solarDir(latDeg, month, hour) {
+  const doy = (month - 1) * 30.4 + 21;
+  const decl = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365);
+  const lat = latDeg * Math.PI / 180;
+  const ha = (hour - 12.0) * 15.0 * Math.PI / 180;
+  const sinAlt = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha);
+  const alt = Math.max(0.10, Math.asin(Math.max(-1, Math.min(1, sinAlt))));
+  const cosAz = (Math.sin(decl) - Math.sin(alt) * Math.sin(lat)) / (Math.cos(alt) * Math.cos(lat) + 1e-6);
+  let az = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+  if (ha > 0) az = 2 * Math.PI - az;
+  // +X = East, +Y = North, +Z = Up
+  return v3Norm([Math.cos(alt) * Math.sin(az), Math.cos(alt) * Math.cos(az), Math.sin(alt)]);
+}
+
+let batchesB = [], batchesC = [];
+let labelEls = [];
+
+function render() {
+  if (!STATE.ready) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+
+  const sun = solarDir(STATE.manifest.datum.lat_deg, STATE.month, STATE.hour);
+  const tgt = STATE.target;
+  const eye = [
+    tgt[0] + STATE.dist * Math.cos(STATE.pitch) * Math.sin(STATE.yaw),
+    tgt[1] - STATE.dist * Math.cos(STATE.pitch) * Math.cos(STATE.yaw),
+    tgt[2] + STATE.dist * Math.sin(STATE.pitch),
+  ];
+  const vp = m4Mul(m4Perspective(STATE.fov, w / Math.max(1, h), 1.0, 2600.0), m4LookAt(eye, tgt));
+
+  // Shadow pass centered on site bounds
+  const b = STATE.manifest.bounds_m;
+  const cx = (b.x_min + b.x_max) * 0.5, cy = (b.y_min + b.y_max) * 0.5, cz = (b.z_min + b.z_max) * 0.5;
+  const rad = Math.max(b.x_max - b.x_min, b.y_max - b.y_min) * 0.62;
+  const lEye = [cx + sun[0] * 450, cy + sun[1] * 450, cz + sun[2] * 450];
+  const lightVP = m4Mul(m4Ortho(-rad, rad, -rad, rad, 40, 1100), m4LookAt(lEye, [cx, cy, cz]));
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadFbo);
+  gl.viewport(0, 0, SHAD_RES, SHAD_RES);
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+
+  gl.useProgram(P_SHAD_STATIC);
+  gl.uniformMatrix4fv(gl.getUniformLocation(P_SHAD_STATIC, 'uLightVP'), false, lightVP);
+  if (STATE.showBuildings) {
+    for (const k of ['buildings_managed', 'buildings_context']) {
+      const l = STATE.layers[k];
+      if (l && l.count) { gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.count); }
+    }
+  }
+  if (STATE.treeMode === 'solid') {
+    gl.useProgram(P_SHAD_TREE);
+    gl.uniformMatrix4fv(gl.getUniformLocation(P_SHAD_TREE, 'uLightVP'), false, lightVP);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, STATE.texFoliage);
+    gl.uniform1i(gl.getUniformLocation(P_SHAD_TREE, 'uAtlas'), 0);
+    for (const bt of batchesC) { gl.bindVertexArray(bt.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, bt.count, bt.instances); }
+  }
+
+  // Main pass
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0.68, 0.78, 0.88, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  gl.useProgram(P_STATIC);
+  gl.uniformMatrix4fv(gl.getUniformLocation(P_STATIC, 'uVP'), false, vp);
+  gl.uniformMatrix4fv(gl.getUniformLocation(P_STATIC, 'uLightVP'), false, lightVP);
+  gl.uniform3fv(gl.getUniformLocation(P_STATIC, 'uSunDir'), sun);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, STATE.texOrtho);
+  gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uOrtho'), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shadTex);
+  gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uShadow'), 1);
+
+  // Terrain (UV ortho) + Plinth
+  gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUnlit'), 0);
+  gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUseOrtho'), 1);
+  gl.bindVertexArray(STATE.layers.terrain.vao);
+  gl.drawArrays(gl.TRIANGLES, 0, STATE.layers.terrain.count);
+
+  gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUseOrtho'), 0);
+  gl.bindVertexArray(STATE.layers.plinth.vao);
+  gl.drawArrays(gl.TRIANGLES, 0, STATE.layers.plinth.count);
+
+  if (STATE.showBuildings) {
+    for (const k of ['buildings_managed', 'buildings_context']) {
+      const l = STATE.layers[k];
+      if (l && l.count) { gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.count); }
+    }
+    gl.useProgram(P_EDGE);
+    gl.uniformMatrix4fv(gl.getUniformLocation(P_EDGE, 'uVP'), false, vp);
+    gl.uniform4f(gl.getUniformLocation(P_EDGE, 'uColor'), 0.14, 0.17, 0.20, 0.72);
+    for (const k of ['buildings_managed', 'buildings_context']) {
+      const l = STATE.layers[k];
+      if (l && l.edgeVao) { gl.bindVertexArray(l.edgeVao); gl.drawArrays(gl.LINES, 0, l.edgeCount); }
+    }
+  }
+
+  if (STATE.showParcels && STATE.layers.overlays && STATE.layers.overlays.count) {
+    gl.useProgram(P_STATIC);
+    gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUseOrtho'), 0);
+    gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUnlit'), 1);
+    gl.bindVertexArray(STATE.layers.overlays.vao);
+    gl.drawArrays(gl.TRIANGLES, 0, STATE.layers.overlays.count);
+  }
+
+  // Trees
+  if (STATE.treeMode !== 'off') {
+    gl.useProgram(P_TREE);
+    gl.uniformMatrix4fv(gl.getUniformLocation(P_TREE, 'uVP'), false, vp);
+    gl.uniformMatrix4fv(gl.getUniformLocation(P_TREE, 'uLightVP'), false, lightVP);
+    gl.uniform3fv(gl.getUniformLocation(P_TREE, 'uSunDir'), sun);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, STATE.texFoliage);
+    gl.uniform1i(gl.getUniformLocation(P_TREE, 'uAtlas'), 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shadTex);
+    gl.uniform1i(gl.getUniformLocation(P_TREE, 'uShadow'), 1);
+    if (STATE.treeMode === 'solid') {
+      gl.uniform1i(gl.getUniformLocation(P_TREE, 'uIsCard'), 1);
+      gl.uniform1f(gl.getUniformLocation(P_TREE, 'uAlphaScale'), 1.0);
+      for (const bt of batchesC) { gl.bindVertexArray(bt.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, bt.count, bt.instances); }
+    } else {
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      gl.uniform1i(gl.getUniformLocation(P_TREE, 'uIsCard'), 0);
+      gl.uniform1f(gl.getUniformLocation(P_TREE, 'uAlphaScale'), 0.62);
+      for (const bt of batchesB) { gl.bindVertexArray(bt.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, bt.count, bt.instances); }
+      gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    }
+  }
+
+  // Project floating property & target-tree labels
+  const cw = canvas.clientWidth, ch = canvas.clientHeight;
+  for (const item of labelEls) {
+    if (!STATE.showLabels) { item.el.style.display = 'none'; continue; }
+    const [x, y, z] = item.pos;
+    const cxp = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+    const cyp = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+    const cwp = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+    if (cwp <= 0.5) { item.el.style.display = 'none'; continue; }
+    const sx = (cxp / cwp * 0.5 + 0.5) * cw, sy = (0.5 - cyp / cwp * 0.5) * ch;
+    if (sx < -40 || sx > cw + 40 || sy < -20 || sy > ch + 20) { item.el.style.display = 'none'; continue; }
+    item.el.style.display = 'block';
+    item.el.style.left = sx + 'px';
+    item.el.style.top = sy + 'px';
+  }
+}
+
+function applyCamera(cam) {
+  STATE.target = [...cam.target]; STATE.dist = cam.dist; STATE.yaw = cam.yaw; STATE.pitch = cam.pitch;
+  if (cam.info) document.getElementById('cam-info').textContent = cam.info;
+  document.querySelectorAll('button.cam').forEach(b => b.classList.toggle('active', b.dataset.id === cam.id));
+  render();
+}
+
+async function init() {
+  const manifest = await (await fetch('scene_manifest.json')).json();
+  STATE.manifest = manifest;
+  document.title = manifest.title;
+  document.getElementById('title').textContent = manifest.title;
+  document.getElementById('subtitle').textContent = manifest.subtitle;
+  const st = manifest.stats;
+  document.getElementById('stats').textContent = `${st.managed_parcels} managed parcels · ${st.buildings} buildings · ${st.trees} trees (${st.species.length} coastal species)`;
+
+  const [texOrtho, texFoliage, terrain, plinth, bm, bc, ov, ti] = await Promise.all([
+    loadTexture(manifest.textures.ortho, true),
+    loadTexture(manifest.textures.foliage_atlas, true),
+    fetch(manifest.layers.terrain).then(r=>r.json()),
+    fetch(manifest.layers.plinth).then(r=>r.json()),
+    fetch(manifest.layers.buildings_managed).then(r=>r.json()),
+    fetch(manifest.layers.buildings_context).then(r=>r.json()),
+    fetch(manifest.layers.overlays).then(r=>r.json()),
+    fetch(manifest.layers.trees_instances).then(r=>r.json()),
+  ]);
+  STATE.texOrtho = texOrtho; STATE.texFoliage = texFoliage;
+  STATE.layers = {
+    terrain: uploadStatic(terrain), plinth: uploadStatic(plinth),
+    buildings_managed: uploadStatic(bm), buildings_context: uploadStatic(bc),
+    overlays: uploadStatic(ov),
+  };
+
+  const compEntries = await Promise.all(
+    Object.entries(manifest.components).map(async ([k, u]) => [k, await (await fetch(u)).json()])
+  );
+  const compMap = Object.fromEntries(compEntries);
+  batchesB = Object.entries(ti.approach_b).map(([k, inst]) => buildTreeBatch(compMap[k], inst));
+  batchesC = Object.entries(ti.approach_c).map(([k, inst]) => buildTreeBatch(compMap[k], inst));
+
+  const lblBox = document.getElementById('labels');
+  for (const l of manifest.labels) {
+    const el = document.createElement('div');
+    el.className = 'lbl' + (l.kind === 'tree_target' ? ' target' : '');
+    el.textContent = l.text;
+    lblBox.appendChild(el);
+    labelEls.push({ el, pos: l.pos });
+  }
+
+  const camBox = document.getElementById('cams');
+  for (const cam of manifest.cameras) {
+    const btn = document.createElement('button');
+    btn.className = 'cam'; btn.dataset.id = cam.id; btn.textContent = cam.label;
+    btn.onclick = () => applyCamera(cam);
+    camBox.appendChild(btn);
+  }
+
+  // URL parameter camera/mode support for locked QHD studio verification!
+  const params = new URLSearchParams(location.search);
+  const modeP = params.get('trees');
+  if (modeP === 'ghost' || modeP === 'off' || modeP === 'solid') STATE.treeMode = modeP;
+  if (params.get('labels') === '0') STATE.showLabels = false;
+  if (params.get('parcels') === '0') STATE.showParcels = false;
+  if (params.get('month')) STATE.month = parseInt(params.get('month'), 10);
+  if (params.get('hour')) STATE.hour = parseFloat(params.get('hour'));
+
+  STATE.ready = true;
+  const reqCam = params.get('cam');
+  const startCam = manifest.cameras.find(c => c.id === reqCam) || manifest.cameras[0];
+  if (startCam) applyCamera(startCam);
+  else render();
+}
+
+// Mouse Orbit / Pan / Zoom (matches Mount Angel viewer orientation)
+let drag = null;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.pan) {
+    const sc = STATE.dist * 0.0014;
+    const cp = Math.cos(STATE.pitch), sp = Math.sin(STATE.pitch);
+    const cy = Math.cos(STATE.yaw), sy = Math.sin(STATE.yaw);
+    // Camera orthonormal right (rx, ry, 0) and screen-up (ux, uy, uz)
+    const rx = cy, ry = sy;
+    const ux = -sp * sy, uy = sp * cy, uz = cp;
+    STATE.target[0] += (-rx * dx + ux * dy) * sc;
+    STATE.target[1] += (-ry * dx + uy * dy) * sc;
+    STATE.target[2] += (uz * dy) * sc;
+  } else {
+    STATE.yaw -= dx * 0.0065;
+    STATE.pitch = Math.max(0.08, Math.min(1.48, STATE.pitch + dy * 0.0065));
+  }
+  render();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  STATE.dist = Math.max(14, Math.min(1200, STATE.dist * Math.exp(e.deltaY * 0.0012)));
+  render();
+}, { passive: false });
+
+function cycleTrees() {
+  STATE.treeMode = STATE.treeMode === 'solid' ? 'ghost' : (STATE.treeMode === 'ghost' ? 'off' : 'solid');
+  const b = document.getElementById('btn-trees');
+  b.textContent = 'Trees: ' + STATE.treeMode[0].toUpperCase() + STATE.treeMode.slice(1) + ' [T]';
+  b.classList.toggle('active', STATE.treeMode !== 'off');
+  render();
+}
+document.getElementById('btn-trees').onclick = cycleTrees;
+document.getElementById('btn-parcels').onclick = e => { STATE.showParcels = !STATE.showParcels; e.target.classList.toggle('active', STATE.showParcels); render(); };
+document.getElementById('btn-bldgs').onclick = e => { STATE.showBuildings = !STATE.showBuildings; e.target.classList.toggle('active', STATE.showBuildings); render(); };
+document.getElementById('btn-labels').onclick = e => { STATE.showLabels = !STATE.showLabels; e.target.classList.toggle('active', STATE.showLabels); render(); };
+document.getElementById('sl-month').oninput = e => { STATE.month = +e.target.value; document.getElementById('lbl-month').textContent = MONTHS[STATE.month - 1]; render(); };
+document.getElementById('sl-hour').oninput = e => {
+  STATE.hour = +e.target.value;
+  const hh = Math.floor(STATE.hour), mm = Math.round((STATE.hour - hh) * 60);
+  document.getElementById('lbl-hour').textContent = String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+  render();
+};
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 't') cycleTrees();
+  else if (k === 'p') document.getElementById('btn-parcels').click();
+  else if (k === 'b') document.getElementById('btn-bldgs').click();
+  else if (k === 'l') document.getElementById('btn-labels').click();
+});
+window.addEventListener('resize', render);
+init();
+</script>
+</body>
+</html>

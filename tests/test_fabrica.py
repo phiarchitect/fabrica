@@ -23,7 +23,7 @@ from phiarchitect.fabrica import (
 def test_version_and_cli_summary(capsys: pytest.CaptureFixture[str]) -> None:
     """Package exposes a semantic version and JSON summary CLI."""
     assert isinstance(pkg.__version__, str)
-    assert pkg.__version__ == "0.1.0"
+    assert pkg.__version__ == "0.2.0"
     assert pkg.run(["summary", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["package"] == "phiarchitect.fabrica"

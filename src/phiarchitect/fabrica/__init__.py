@@ -4,6 +4,20 @@ from __future__ import annotations
 
 from .app import main, run
 from .atelier import ATELIER_ROLES, AtelierRole, get_role
+from .botany import (
+    COASTAL_OREGON_SPECIES,
+    SPECIES_CATALOG,
+    WILLAMETTE_VALLEY_SPECIES,
+    SpeciesProfile,
+    TreeMeshData,
+    TreeSpec,
+    build_approach_b_maquette,
+    build_approach_c_sprigs,
+    build_approach_d_hero,
+    detect_trees_from_chm,
+    generate_coastal_foliage_atlas,
+    tree_instance_transform,
+)
 from .lessons import LESSONS_LEDGER, ProcessLesson, lessons_for_project
 from .tectonics import (
     FORD_TRANSIT_2025_MR,
@@ -22,23 +36,34 @@ from .tectonics import (
     evaluate_kit_constraints,
 )
 from .vocabulary import (
+    CANONICAL_ACTIVITY_LAYERS,
+    ActivityDomain,
+    ActivityLayerSpec,
     AssemblySpec,
     DesignRequirement,
     ProjectBrief,
+    SiteDatum,
     ToolchainTarget,
     TradeDivision,
+    get_activity_layer,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ATELIER_ROLES",
+    "CANONICAL_ACTIVITY_LAYERS",
+    "COASTAL_OREGON_SPECIES",
     "FORD_TRANSIT_2025_MR",
     "LESSONS_LEDGER",
     "LIMA_LIMINAL_SITE",
     "LIMA_PLY_18MM",
     "PHILOMATH_CHAMBERS_SITE",
+    "SPECIES_CATALOG",
     "US_PLY_3_4",
+    "WILLAMETTE_VALLEY_SPECIES",
+    "ActivityDomain",
+    "ActivityLayerSpec",
     "AssemblySpec",
     "AtelierRole",
     "ConstraintCheck",
@@ -50,14 +75,25 @@ __all__ = [
     "ProcessLesson",
     "ProjectBrief",
     "SheetStock",
+    "SiteDatum",
     "SiteEnvelope",
+    "SpeciesProfile",
     "ToolchainTarget",
     "TradeDivision",
     "TransportEnvelope",
+    "TreeMeshData",
+    "TreeSpec",
     "__version__",
+    "build_approach_b_maquette",
+    "build_approach_c_sprigs",
+    "build_approach_d_hero",
+    "detect_trees_from_chm",
     "evaluate_kit_constraints",
+    "generate_coastal_foliage_atlas",
+    "get_activity_layer",
     "get_role",
     "lessons_for_project",
     "main",
     "run",
+    "tree_instance_transform",
 ]

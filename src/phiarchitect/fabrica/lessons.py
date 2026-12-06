@@ -44,7 +44,8 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
         clerk_role="arch-survey",
         process_rule=(
             "Register survey contours, archival sheets, and parametric builders onto one shared "
-            "3D datum (e.g. WP #4) and emit 2D SVG overlay proofs before extruding 3D geometry."
+            "3D datum (or polycentric WP family with explicit Reference North) and emit 2D SVG "
+            "overlay proofs before extruding 3D geometry."
         ),
         anti_pattern=(
             "Tracing individual drawings in isolated local origins and eyeballing alignment "
@@ -107,8 +108,8 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
         clerk_role="arch-model",
         process_rule=(
             "Model commercial hardware and custom fixtures as standalone component modules with "
-            "project-native .FCMat material cards, importing them into assemblies and computing "
-            "parametric mass, center of gravity, and cut lists directly from model parameters."
+            "project-native .FCMat/.igmat material cards, importing them into assemblies and "
+            "computing parametric mass, center of gravity, and cut lists directly from parameters."
         ),
         anti_pattern=(
             "Hardcoding RGB display colors, copying geometry inline across projects, or "
@@ -166,6 +167,181 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
         verification_gate=(
             "Analytical R_min >= 150*t check, 2D unrolled nesting sheet proof, and zero chopped "
             "rib ends at the ADA portal threshold."
+        ),
+    ),
+    ProcessLesson(
+        slug="georeferenced-lidar-site-datum",
+        title=(
+            "Fuse official taxlots, 1m bare-earth DTM/DSM LiDAR, and orthoimagery onto one datum"
+        ),
+        source_project="phiarchitect/mountangel+phi-WORKS/manager",
+        clerk_role="arch-survey",
+        process_rule=(
+            "Project authoritative cadastral taxlot polygons, 1 m bare-earth DTM, highest-hit "
+            "DSM (for CHM = DSM - DTM roof and canopy heights), and orthophotos onto one shared "
+            "SI-metre UTM local datum with explicit pre-construction ground state before modeling."
+        ),
+        anti_pattern=(
+            "Relying on flat z=0 KML sketches, 30 m global DEMs for small residential lots, or "
+            "mixing imperial XY feet with metric Z elevations inside geometry builders."
+        ),
+        vocabulary_terms=(
+            "UTM Local Datum",
+            "Canopy Height Model (CHM)",
+            "Pre-Construction Bare Terrain",
+        ),
+        verification_gate=(
+            "Sub-metre alignment diagnostic overlay of official parcels, buildings, and LiDAR CHM "
+            "over orthophoto."
+        ),
+    ),
+    ProcessLesson(
+        slug="field-photo-survey-reconciliation",
+        title="Reconcile archival drawings against EXIF camera-station maps and photo-match wipes",
+        source_project="phiarchitect/mountangel",
+        clerk_role="arch-survey",
+        process_rule=(
+            "Catalog site photography by architectural zone on a datum-anchored station plan, "
+            "then run exact-aspect photo-vs-model wipe/onion-skin checks (or IngeTrazo Camera from "
+            "Photo) to catch as-built deviations from permit or archival drawings."
+        ),
+        anti_pattern=(
+            "Assuming archival or permit drawings match as-built field conditions without "
+            "calibrated photographic verification."
+        ),
+        vocabulary_terms=(
+            "Camera Station Map",
+            "Photo-Match Calibration",
+            "As-Built Reconciliation",
+        ),
+        verification_gate=(
+            "Station-referenced photo-vs-model overlay audit signed off before release."
+        ),
+    ),
+    ProcessLesson(
+        slug="hybrid-c-b-d-botanical-trees",
+        title=(
+            "Drive watertight maquettes, GPU sprig cards, and Cycles heroes from one tree manifest"
+        ),
+        source_project="phiarchitect/mountangel",
+        clerk_role="arch-render",
+        process_rule=(
+            "Author canonical tree species at isotropic aspect ratio R=1, H=HR so scaling never "
+            "distorts branches or foliage, and emit three synchronized views from one TreeSpec "
+            "manifest: Approach B watertight contour maquettes (CAD/Ghost), Approach C instanced "
+            "dilated-atlas sprig cards (WebGL2 dappled shadows), and Approach D Cycles heroes."
+        ),
+        anti_pattern=(
+            "Baking high-poly triangle soup into CAD/WebGL layers or scaling one generic sphere "
+            "non-uniformly across varied species heights."
+        ),
+        vocabulary_terms=(
+            "Hybrid C+B+D Trees",
+            "Canonical Isotropic Aspect Ratio (HR)",
+            "Alpha-Dilated Foliage Atlas",
+        ),
+        verification_gate=(
+            "unpaired == 0 on all Approach B maquettes, <20 KB tree instance layer JSON, and "
+            "zero dark mipmap halos on Approach C foliage cards."
+        ),
+    ),
+    ProcessLesson(
+        slug="native-component-instancing-and-materials",
+        title="Use native IngeTrazo Group.xform instancing, named materials, and USD/GLB export",
+        source_project="phiarchitect/mountangel+phi-WORKS/ingetrazo",
+        clerk_role="arch-model",
+        process_rule=(
+            "Represent repeated architectural elements as shared-mesh IngeTrazo components with "
+            "Group.xform transforms, named core.materials PBR definitions (.igmat), and "
+            "group.ext parametric metadata so .igz, glTF/GLB, USD, WebGL2, and Blender Cycles "
+            "share one honest instanced scene graph."
+        ),
+        anti_pattern=(
+            "Monkey-patching custom instance attributes onto meshes, duplicating world geometry "
+            "in CAD exports, or reverse-guessing Cycles PBR materials from quantized vertex RGB."
+        ),
+        vocabulary_terms=(
+            "Native Component Instancing",
+            "Named PBR Registry",
+            "group.ext Metadata",
+        ),
+        verification_gate=(
+            "Zero quantized-RGB material heuristics; instanced counts verified across .igz, GLB, "
+            "and WebGL2 manifest."
+        ),
+    ),
+    ProcessLesson(
+        slug="cross-layer-structural-isolation",
+        title=(
+            "Separate primary structure across all levels via explicit BIM tags and activity layers"
+        ),
+        source_project="phiarchitect/mountangel",
+        clerk_role="arch-model",
+        process_rule=(
+            "Assign every model group to one of the 8 canonical Capas 2.0 activity layers while "
+            "tagging primary structural members consistently across floors so structure isolates "
+            "cleanly without overloading unrelated site or furniture vertex buckets."
+        ),
+        anti_pattern=(
+            "Hardcoding numeric layer-name prefix checks inside viewers or overloading furniture "
+            "and post-construction sitework into a single shader slice."
+        ),
+        vocabulary_terms=("Activity Layer Role", "Cross-Layer Structural Isolation", "Capas 2.0"),
+        verification_gate=(
+            "Manifest-driven viewer toggles structure, envelope, terrain, and trees purely by "
+            "declared layer role and IFC tag."
+        ),
+    ),
+    ProcessLesson(
+        slug="layer0-honest-bim-takeoff",
+        title="Enforce IngeTrazo Layer 0, IFC4.3 status tags, and volume-verified BIM takeoffs",
+        source_project="phi-WORKS/ingetrazo",
+        clerk_role="arch-code",
+        process_rule=(
+            "Keep loose faces/edges on Layer 0 and assign semantic Capas 2.0 layers, core.bim "
+            "IFC4.3 classes, and PEnum_ElementStatus (EXISTING/DEMOLISH/NEW) strictly to closed "
+            "container groups so IngeTrazo core.bim_shape and get_takeoff emit authoritative, "
+            "volume-verified quantities matching IFC export and Git-diffable JSON .igz files."
+        ),
+        anti_pattern=(
+            "Putting loose geometry on semantic layers, exporting unverified solid volumes, or "
+            "hardcoding flat building heights and ad-hoc area estimates outside the BIM graph."
+        ),
+        vocabulary_terms=(
+            "IngeTrazo Layer 0 Rule",
+            "Honest BIM Takeoff",
+            "Element Status (EXISTING/DEMOLISH/NEW)",
+        ),
+        verification_gate=(
+            "core.solids.solid_report passes unpaired == 0 and core.takeoff.get_takeoff matches "
+            "IFC4X3_ADD2 quantities."
+        ),
+    ),
+    ProcessLesson(
+        slug="ingetrazo-extensions-over-core-forks",
+        title=(
+            "Deliver custom studio tools as IngeTrazo Extension API 2 plugins and local libraries"
+        ),
+        source_project="phi-WORKS/ingetrazo+phiarchitect/fabrica",
+        clerk_role="arch-docent",
+        process_rule=(
+            "Package custom site, botanical, and activity workflows as pure-Python Extension API 2 "
+            "(setup(app)) plugins using SnapshotImport undo, group.ext persistence, add_overlay, "
+            "add_sheet_annotations, and Git-tracked $INGETRAZO_USER_LIBRARY component trees while "
+            "keeping upstream IngeTrazo cleanly upgradeable."
+        ),
+        anti_pattern=(
+            "Forking core CAD internals for domain workflows or rebuilding features already "
+            "solved by upstream headless PDF/video export and community catalog extensions."
+        ),
+        vocabulary_terms=(
+            "Extension API 2 (setup(app))",
+            "Personal Component Library",
+            "Sheet Vector Annotations",
+        ),
+        verification_gate=(
+            "Plugins load cleanly via local Extension Manager source with 1-step undo/redo, "
+            "multi-tab safety, and save/reopen persistence."
         ),
     ),
 )
