@@ -33,29 +33,42 @@ Rather than describing that collaboration in the abstract, this log traces **the
 What Actually Runs Behind the Scenes
 ------------------------------------
 
-Before walking through the eight stages, it helps to open the hood. **Not a single architectural render in this project came from a diffusion or text-to-image AI model.** Every picture is a deterministic 3D projection computed straight from exact Python geometry and verified against physical fabrication constraints::
+Before walking through the eight stages, it helps to open the hood. **Not a single architectural render in this project came from a diffusion or text-to-image AI model.** Every picture is a deterministic 3D projection computed straight from exact Python geometry and verified against physical fabrication constraints:
 
-   Architect's Prompt & Boxed Visual Critique
-                      │
-                      ▼
-   Executable Code Generation (Python 3.13)
-     • 9-gate competition constraint engine (tectonics.py + pytest)
-     • 12 parametric 3D builders + geometor math libraries
-                      │
-                      ▼
-   Deterministic Geometry & Rendering (Zero AI Pixel Guessing)
-     • 15 exported .obj/.mtl CAD meshes + honest JSON scorecard
-     • Custom Z-buffered sunlit rasterizer (cast shadows + 9'-0" ceiling datum)
-                      │
-                      ▼
-   Two-Stage Multimodal Visual Review
-     • Stage 1: Agent reads back its own PNGs (catches floating parts / overlap)
-     • Stage 2: Architect reviews & boxes exact regions to critique craft
-                      │
-                      ▼
-   MCP Tool Bridges & Live Delivery
-     • clerk (scaffolding/checks) + publish (Sphinx build) + Git/GitHub Pages
-     • Live HTTPS phone review deck updated in ~45 seconds
+.. raw:: html
+
+   <div class="mermaid-wrap" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto;">
+   <pre class="mermaid" style="margin: 0; text-align: center; background: transparent; border: none;">
+   flowchart TD
+       A["Architect as Orchestrator<br/>PDF Brief, Geometric Intuition &amp; Boxed Visual Critique"]:::human
+       B["Executable Code Generation (Python 3.13)<br/>9-Gate Constraint Engine (tectonics.py + pytest)<br/>12 Parametric 3D Builders + geometor Libraries"]:::code
+       C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9'-0&quot; Datum)"]:::render
+       D["Stage 1 Review: Agent Multimodal Vision<br/>Reads Back PNGs - Catches Floating Parts &amp; Clipped Text"]:::check
+       E["Stage 2 Review: Architect's Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
+       F["MCP &amp; Live Publishing Pipeline<br/>clerk + publish (Sphinx) + GitHub Actions<br/>Live HTTPS Phone Deck &amp; Log (~45s)"]:::mcp
+       G["Fabrica BIM / Fabrication Graduation<br/>IngeTrazo MCP (BIM/IFC) &amp; FreeCAD maker"]:::cad
+
+       A --> B
+       B --> C
+       C --> D
+       D -- "Fix &amp; Re-Render" --> B
+       D --> E
+       E -- "Next Cut-and-Try Turn" --> A
+       E --> F
+       C -. "Ready for Full BIM / CNC" .-> G
+
+       classDef human fill:#5b3d28,stroke:#e5b870,stroke-width:2px,color:#f5efe4
+       classDef code fill:#252a33,stroke:#88a4c8,stroke-width:1.5px,color:#ece8df
+       classDef render fill:#2d3129,stroke:#a8c686,stroke-width:1.5px,color:#ece8df
+       classDef check fill:#352c26,stroke:#d9a066,stroke-width:1.5px,color:#f5efe4
+       classDef mcp fill:#1f332c,stroke:#4cc38a,stroke-width:2px,color:#e9f7f0
+       classDef cad fill:#24262c,stroke:#7e8594,stroke-dasharray:5 5,color:#cfc9bd
+   </pre>
+   </div>
+   <script type="module">
+     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+     mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+   </script>
 
 .. list-table::
    :header-rows: 1
