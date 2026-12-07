@@ -35,8 +35,7 @@ Functions
    phiarchitect.fabrica.ingetrazo_kit.register_fabrica_materials
    phiarchitect.fabrica.ingetrazo_kit.add_extruded_polygon_m
    phiarchitect.fabrica.ingetrazo_kit.add_pitched_building_m
-   phiarchitect.fabrica.ingetrazo_kit.add_yurt_m
-   phiarchitect.fabrica.ingetrazo_kit.add_parcel_ribbon_m
+   phiarchitect.fabrica.ingetrazo_kit.add_boundary_ribbon_m
    phiarchitect.fabrica.ingetrazo_kit.add_draped_terrain_m
    phiarchitect.fabrica.ingetrazo_kit.stamp_tree_group_m
    phiarchitect.fabrica.ingetrazo_kit.audit_scene_solids
@@ -115,14 +114,9 @@ Module Contents
    :param roof_attrs: Face attributes for roof slopes.
 
 
-.. py:function:: add_yurt_m(mesh: object, cx_m: float, cy_m: float, z_base_m: float, radius_m: float, wall_h_m: float, roof_rise_m: float, wall_attrs: dict[str, Any], roof_attrs: dict[str, Any], dome_attrs: dict[str, Any], *, sides: int = 24) -> None
+.. py:function:: add_boundary_ribbon_m(mesh: object, ring_xy_m: collections.abc.Sequence[tuple[float, float]], ground_z_fn: collections.abc.Callable[[float, float], float], attrs: dict[str, Any], *, width_m: float = 0.28, height_m: float = 0.22, step_m: float = 4.0) -> None
 
-   Emit a strictly watertight architectural yurt (cylinder + conical roof + skylight dome).
-
-
-.. py:function:: add_parcel_ribbon_m(mesh: object, ring_xy_m: collections.abc.Sequence[tuple[float, float]], ground_z_fn: collections.abc.Callable[[float, float], float], attrs: dict[str, Any], *, width_m: float = 0.28, height_m: float = 0.22, step_m: float = 4.0) -> None
-
-   Emit a terrain-following parcel boundary curb ribbon in SI metres.
+   Emit a terrain-following site boundary curb ribbon in SI metres.
 
 
 .. py:function:: add_draped_terrain_m(scene: object, dtm_m: object, utm_e0: float, utm_n1: float, origin_e: float, origin_n: float, *, pixel_size_m: float = 1.0, stride: int = 4, ortho_rgb: object | None = None, group_name: str = 'Terrain_1m_LiDAR', layer_name: str = '01_Site_Terrain_Access', plinth_depth_m: float = 4.0) -> object
@@ -176,10 +170,9 @@ Module Contents
 
    Generate a Git-tracked IngeTrazo Personal Component Library (``$INGETRAZO_USER_LIBRARY``).
 
-   Writes standalone watertight ``.igz`` component files organized into category subfolders:
+   Writes standalone watertight ``.igz`` botanical component files organized into subfolders:
      * ``Trees_Coastal_Oregon/`` (6 Pacific NW species)
      * ``Trees_Willamette/`` (4 Willamette Valley species)
-     * ``Site_Structures/`` (``yurt_30ft.igz``, ``garden_shed_8x10.igz``)
 
    :param library_root: Target library root directory.
    :param ingetrazo_root: Optional path to IngeTrazo repo root.

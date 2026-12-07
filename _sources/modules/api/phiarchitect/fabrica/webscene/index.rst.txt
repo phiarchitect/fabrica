@@ -7,11 +7,19 @@ phiarchitect.fabrica.webscene
 
    Generic manifest-driven WebGL2 3D Site Planner exporter for ``phiarchitect.fabrica``.
 
-   Exports any georeferenced site (1 m LiDAR terrain + UV-mapped orthophoto, pitched
-   buildings, parcel ribbons, and Hybrid C + B + D instanced botanical trees with
-   optional hazard/lean arrows and property camera bookmarks) into a zero-dependency
-   interactive WebGL2 HTML/JSON bundle plus ``trees_meta.json`` for Blender Cycles.
+   Exports any georeferenced architectural site (1 m LiDAR terrain + UV-mapped orthophoto,
+   pitched buildings, site boundary ribbons, and Hybrid C + B + D instanced botanical trees
+   with optional directional markers and camera views) into a zero-dependency interactive
+   WebGL2 HTML/JSON bundle plus ``trees_meta.json`` for Blender Cycles.
 
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.webscene.WebMeshBuffer
 
 
 Functions
@@ -25,7 +33,60 @@ Functions
 Module Contents
 ---------------
 
-.. py:function:: export_site_web_viewer(out_dir: pathlib.Path | str, *, title: str, subtitle: str, datum: phiarchitect.fabrica.vocabulary.SiteDatum, dtm_m: object, utm_e0: float, utm_n1: float, pixel_size_m: float, ortho_png_path: pathlib.Path | str, parcels: collections.abc.Sequence[dict[str, Any]], buildings: collections.abc.Sequence[dict[str, Any]], trees: collections.abc.Sequence[phiarchitect.fabrica.botany.TreeSpec], cameras: collections.abc.Sequence[dict[str, Any]], ground_z_fn: collections.abc.Callable[[float, float], float], terrain_stride: int = 3, yurts: collections.abc.Sequence[dict[str, Any]] = (), site_overlays: collections.abc.Sequence[dict[str, Any]] = ()) -> pathlib.Path
+.. py:class:: WebMeshBuffer
+
+   Flat float buffer accumulator for WebGL2 static site geometry.
+
+
+   .. py:attribute:: pos
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: nrm
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: col
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: uv
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: edge
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:method:: add_tri(p0: tuple[float, float, float], p1: tuple[float, float, float], p2: tuple[float, float, float], rgb: tuple[float, float, float], *, uv0: tuple[float, float] = (0.0, 0.0), uv1: tuple[float, float] = (0.0, 0.0), uv2: tuple[float, float] = (0.0, 0.0), n0: tuple[float, float, float] | None = None, n1: tuple[float, float, float] | None = None, n2: tuple[float, float, float] | None = None) -> None
+
+      Append one shaded triangle with normals, RGBA colors, and optional UVs.
+
+
+
+   .. py:method:: add_edge(p0: tuple[float, float, float], p1: tuple[float, float, float]) -> None
+
+      Append one wireframe crease edge segment.
+
+
+
+   .. py:method:: to_dict(*, include_uv: bool = False) -> dict[str, object]
+
+      Serialize accumulated geometry into a JSON-ready WebGL2 buffer dictionary.
+
+
+
+.. py:function:: export_site_web_viewer(out_dir: pathlib.Path | str, *, title: str, subtitle: str, datum: phiarchitect.fabrica.vocabulary.SiteDatum, dtm_m: object, utm_e0: float, utm_n1: float, pixel_size_m: float, ortho_png_path: pathlib.Path | str, boundaries: collections.abc.Sequence[dict[str, Any]], buildings: collections.abc.Sequence[dict[str, Any]], trees: collections.abc.Sequence[phiarchitect.fabrica.botany.TreeSpec], cameras: collections.abc.Sequence[dict[str, Any]], ground_z_fn: collections.abc.Callable[[float, float], float], terrain_stride: int = 3, extra_subject_fn: collections.abc.Callable[[WebMeshBuffer], int] | None = None, site_overlays: collections.abc.Sequence[dict[str, Any]] = ()) -> pathlib.Path
 
    Export a complete, self-contained WebGL2 3D Site Planner bundle and ``trees_meta.json``.
 
@@ -40,14 +101,15 @@ Module Contents
    :param utm_n1: Northern raster edge UTM Northing (m).
    :param pixel_size_m: DTM pixel pitch in metres.
    :param ortho_png_path: Path to aligned RGB orthophoto PNG covering the same UTM extent.
-   :param parcels: Parcel dicts with ``id``, ``name``, ``taxlot``, ``managed``, ``ring_xy_m``.
-   :param buildings: Building dicts with ``id``, ``managed``, ``ring_xy_m``, ``eave_h_m``.
+   :param boundaries: Site boundary dicts with ``id``, ``name``, ``subject``, ``ring_xy_m``.
+   :param buildings: Building dicts with ``id``, ``subject``, ``ring_xy_m``, ``eave_h_m``.
    :param trees: Sequence of :class:`TreeSpec` specimens.
    :param cameras: Sequence of camera presets ``{id, label, target, dist, yaw, pitch, info}``.
    :param ground_z_fn: Callback returning ground elevation (m) at local ``(x_m, y_m)``.
    :param terrain_stride: Terrain mesh subsampling stride in pixels (``3`` -> 3 m grid).
-   :param yurts: Optional yurt dicts with ``cx_m``, ``cy_m``, ``z_base_m``, ``radius_m``.
-   :param site_overlays: Optional extra site feature ribbons (e.g. driveway, septic, drain field).
+   :param extra_subject_fn: Optional callback appending custom subject solids to
+                            :class:`WebMeshBuffer` and returning the added building count.
+   :param site_overlays: Optional extra site feature ribbons (e.g. paths, setbacks, drainage).
 
    :returns: Path to the generated ``index.html`` file.
 

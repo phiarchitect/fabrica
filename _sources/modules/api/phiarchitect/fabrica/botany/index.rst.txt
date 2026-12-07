@@ -148,8 +148,8 @@ Module Contents
    :ivar status: Planning status (``"existing"``, ``"prune"``, ``"target_remove"``, ``"proposed"``).
    :ivar lean_deg: Optional trunk lean tilt in degrees from vertical.
    :ivar lean_az_deg: Optional lean/felling azimuth in degrees CW from North (``0=+Y``, ``90=+X``).
-   :ivar zone: Optional Permaculture Zone (``"Zone 0"`` through ``"Zone 5"``) or sub-zone label.
-   :ivar property_id: Optional parcel or site slug (e.g. ``"parcel-01"``).
+   :ivar zone: Optional site or landscape zone label (e.g. ``"Zone 0"`` through ``"Zone 5"``).
+   :ivar site_id: Optional site or sector slug (e.g. ``"campus-quad"``).
    :ivar source: Provenance tag (``"survey"``, ``"lidar_chm"``, ``"aerial"``, ``"design"``).
    :ivar note: Human-readable field or design note.
 
@@ -205,7 +205,7 @@ Module Contents
 
 
 
-   .. py:attribute:: property_id
+   .. py:attribute:: site_id
       :type:  str
       :value: ''
 
