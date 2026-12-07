@@ -122,28 +122,25 @@
         </section>
         <section class="level-2" id="what-actually-runs-behind-the-scenes">
         <h2>What Actually Runs Behind the Scenes<a class="headerlink" href="#what-actually-runs-behind-the-scenes" title="Link to this heading">¶</a></h2>
-        <p>Before walking through the eight stages, it helps to open the hood. <strong>Not a single architectural render in this project came from a diffusion or text-to-image AI model.</strong> Every picture is a deterministic 3D projection computed straight from exact Python geometry and verified against physical fabrication constraints:</p>
+        <p>Before walking through the eight stages, it helps to see the big picture of how the workshop operates. <strong>Not a single architectural render in this project came from a diffusion or text-to-image AI model.</strong> Every image is projected straight from real 3D geometry built in code and checked against physical constraints:</p>
         <div id="tectonica-workflow" style="margin: 1.5rem auto; padding: 1.25rem; background: #1a1c20; border: 1px solid #32363f; border-radius: 10px; overflow-x: auto; text-align: center;"></div>
         <script type="module">
           import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
           mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
           const graphDef = `flowchart TD
-            A["Architect as Orchestrator<br/>PDF Brief, Geometric Intuition &amp; Boxed Visual Critique"]:::human
-            B["Executable Code Generation (Python 3.13)<br/>9-Gate Constraint Engine (tectonics.py + pytest)<br/>12 Parametric 3D Builders + geometor Libraries"]:::code
-            C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9 ft Datum)"]:::render
-            D["Stage 1 Review: Agent Multimodal Vision<br/>Reads Back PNGs - Catches Floating Parts &amp; Clipped Text"]:::check
-            E["Stage 2 Review: Architect Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
-            F["MCP &amp; Live Publishing Pipeline<br/>clerk + publish (Sphinx) + GitHub Actions<br/>Live HTTPS Phone Deck &amp; Log (~45s)"]:::mcp
-            G["Fabrica BIM / Fabrication Graduation<br/>IngeTrazo MCP (BIM/IFC) &amp; FreeCAD maker"]:::cad
+            A["Architect<br/>Brief, Ideas &amp; Critique"]:::human
+            B["Code &amp; Constraints<br/>Python Geometry + Real-World Rules"]:::code
+            C["3D Model &amp; Renders<br/>Exact Meshes, Shadows &amp; Takeoffs"]:::render
+            D["Visual Review<br/>Agent Self-Check &amp; Human Eye"]:::check
+            E["Live Publishing (MCP)<br/>Site, Logs &amp; Phone Deck"]:::mcp
+            F["Full BIM &amp; CNC<br/>IngeTrazo &amp; FreeCAD"]:::cad
 
             A --> B
             B --> C
             C --> D
-            D -- "Fix &amp; Re-Render" --> B
+            D -- "Refine &amp; Iterate" --> A
             D --> E
-            E -- "Next Cut-and-Try Turn" --> A
-            E --> F
-            C -. "Ready for Full BIM / CNC" .-> G
+            C -. "Graduate" .-> F
 
             classDef human fill:#5b3d28,stroke:#e5b870,stroke-width:2px,color:#f5efe4
             classDef code fill:#252a33,stroke:#88a4c8,stroke-width:1.5px,color:#ece8df
@@ -154,34 +151,9 @@
           `;
           const { svg } = await mermaid.render('tectonica-workflow-svg', graphDef);
           document.getElementById('tectonica-workflow').innerHTML = svg;
-        </script><table class="docutils align-default">
-        <colgroup>
-        <col style="width: 22.0%" />
-        <col style="width: 78.0%" />
-        </colgroup>
-        <thead>
-        <tr class="row-odd"><th class="head"><p>Layer</p></th>
-        <th class="head"><p>How It Operated Behind the Scenes</p></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr class="row-even"><td><p><strong>Code Generation</strong></p></td>
-        <td><p>Instead of dragging vertices in a GUI, every tectonic idea was written as reproducible Python 3.13 code (<code class="docutils literal notranslate"><span class="pre">12</span></code> parametric builders, <code class="docutils literal notranslate"><span class="pre">13</span></code> evaluated schemes in <code class="docutils literal notranslate"><span class="pre">scorecard.json</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code> exported <code class="docutils literal notranslate"><span class="pre">.obj</span></code> meshes), importing exact polyhedra from <code class="docutils literal notranslate"><span class="pre">geometor.polyhedra</span></code> and golden-angle spirals from <code class="docutils literal notranslate"><span class="pre">geometor.phyllotaxis</span></code>.</p></td>
-        </tr>
-        <tr class="row-odd"><td><p><strong>MCP (Model Context Protocol)</strong></p></td>
-        <td><p>MCP servers act as structured bridges so the AI works directly with workspace tools instead of living isolated in chat. During this sprint, <code class="docutils literal notranslate"><span class="pre">clerk</span></code> handled repo scaffolding and workspace health checks while <code class="docutils literal notranslate"><span class="pre">publish</span></code> compiled Sphinx documentation, chronological log collections, and GitHub Actions Pages deployments. In the broader <code class="docutils literal notranslate"><span class="pre">fabrica</span></code> workshop, the <code class="docutils literal notranslate"><span class="pre">ingetrazo</span></code> MCP server (<code class="docutils literal notranslate"><span class="pre">phi-WORKS/ingetrazo</span></code>) and FreeCAD <code class="docutils literal notranslate"><span class="pre">maker</span></code> sit right beside them for full BIM/IFC buildings - for this rapid conceptual sprint, lightweight standalone Python rendering gave 5-second iteration speed while keeping exact <code class="docutils literal notranslate"><span class="pre">.obj</span></code> geometry ready for CAD graduation.</p></td>
-        </tr>
-        <tr class="row-even"><td><p><strong>Deterministic Image Generation</strong></p></td>
-        <td><p>Every image was rasterized directly from the exact 3D triangles of the Python model (<code class="docutils literal notranslate"><span class="pre">renderer.py</span></code>) with analytical cast ground shadows, a <code class="docutils literal notranslate"><span class="pre">1.73</span> <span class="pre">m</span></code> human scale figure, and a dashed red <code class="docutils literal notranslate"><span class="pre">9'-0&quot;</span></code> Philomath ceiling datum. What appears in the image matches the sheet takeoff and 3D mesh 1-to-1.</p></td>
-        </tr>
-        <tr class="row-odd"><td><p><strong>Two-Stage Visual Review</strong></p></td>
-        <td><p>After every run, the agent inspected its own output PNGs via multimodal vision - catching floating pieces, clipped text, and misoriented joints - before presenting plates for human review, where I annotated specific image regions directly to challenge structure, material waste, and craft.</p></td>
-        </tr>
-        <tr class="row-even"><td><p><strong>Versioned Iteration</strong></p></td>
-        <td><p>Every turning point was linted, tested, committed to Git (<code class="docutils literal notranslate"><span class="pre">8</span></code> sprint commits from <code class="docutils literal notranslate"><span class="pre">b3734bc</span></code> to <code class="docutils literal notranslate"><span class="pre">382543d</span></code>), logged chronologically in <code class="docutils literal notranslate"><span class="pre">docsrc/log/</span></code>, and pushed straight to an HTTPS mobile review deck.</p></td>
-        </tr>
-        </tbody>
-        </table>
+        </script><p>Instead of dragging shapes in a GUI, each design idea is written as clean Python code - starting with the competition rules themselves so every scheme is tested honestly against sheet limits, ceiling heights, lift weights, and van space. From that code, the system exports real 3D <code class="docutils literal notranslate"><span class="pre">.obj</span></code> meshes and renders sunlit views directly from the model’s triangles, complete with cast shadows, a scale figure, and the <code class="docutils literal notranslate"><span class="pre">9'-0&quot;</span></code> ceiling line. What you see on screen matches the material takeoff 1-to-1.</p>
+        <p>Every round passes through two sets of eyes. First, the agent reads back its own rendered images to catch obvious mistakes like floating parts or clipped labels. Then I look at the pictures directly - often boxing a specific corner or joint on screen to challenge waste, structure, or craft - and the code recomputes the next version in seconds.</p>
+        <p>Behind the scenes, <strong>MCP (Model Context Protocol)</strong> bridges let the agent work directly with our workshop tools instead of staying trapped inside a chat window. Here, <code class="docutils literal notranslate"><span class="pre">clerk</span></code> handled repository checks while <code class="docutils literal notranslate"><span class="pre">publish</span></code> compiled the Sphinx site and logs, pushing each milestone through Git and GitHub Pages onto my phone in under a minute. For fast conceptual cut-and-try, lightweight Python rendering kept the loop immediate - while our heavier <strong>IngeTrazo</strong> MCP and FreeCAD <code class="docutils literal notranslate"><span class="pre">maker</span></code> stack wait right beside it whenever a design is ready to graduate into full BIM or CNC shop sheets.</p>
         <p>—</p>
         </section>
         <section class="level-2" id="stage-1-handing-over-the-brief-establishing-ground-rules">
