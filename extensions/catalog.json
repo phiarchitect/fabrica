@@ -8,7 +8,7 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/phiarchitect/fabrica",
       "download": "fabrica_trees.py",
-      "sha256": "737b198480cafdc9c3215aa1a055b051ff9ec589c89c5ef2c76ba58ac8992b4d",
+      "sha256": "221faa97f8ed93107a571a8af98db90662e61154698bf975ad218f50f8d71368",
       "ingetrazo": "0.6.0",
       "name": {
         "en": "Fabrica Trees (PNW Hybrid C+B+D)"
@@ -29,13 +29,13 @@
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/phiarchitect/fabrica",
       "download": "fabrica_site.py",
-      "sha256": "1b6622056a77d7dcfa793a657a61accc3c0bc973e7f7f196ac5d40592b2a7cbe",
+      "sha256": "1e1a3b6770c3efac0380ee8639dc1cfe6647c35d7970f88dc8a834a2ac0a75fd",
       "ingetrazo": "0.6.0",
       "name": {
         "en": "Fabrica Site & Activity Layers"
       },
       "summary": {
-        "en": "8-Activity Capas 2.0 layer scaffolder, parcel/building catalog importer, solid manifold audit, and stewardship takeoffs."
+        "en": "8-Activity Capas 2.0 layer scaffolder, site boundary/building catalog importer, solid manifold audit, and area summary."
       },
       "tags": [
         "architecture",

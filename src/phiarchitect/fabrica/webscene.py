@@ -1,9 +1,9 @@
 """Generic manifest-driven WebGL2 3D Site Planner exporter for ``phiarchitect.fabrica``.
 
-Exports any georeferenced site (1 m LiDAR terrain + UV-mapped orthophoto, pitched
-buildings, parcel ribbons, and Hybrid C + B + D instanced botanical trees with
-optional hazard/lean arrows and property camera bookmarks) into a zero-dependency
-interactive WebGL2 HTML/JSON bundle plus ``trees_meta.json`` for Blender Cycles.
+Exports any georeferenced architectural site (1 m LiDAR terrain + UV-mapped orthophoto,
+pitched buildings, site boundary ribbons, and Hybrid C + B + D instanced botanical trees
+with optional directional markers and camera views) into a zero-dependency interactive
+WebGL2 HTML/JSON bundle plus ``trees_meta.json`` for Blender Cycles.
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from .ingetrazo_kit import _clean_ring_2d, _signed_area_2d, ear_clip_2d
 from .vocabulary import SiteDatum
 
 __all__ = [
+    "WebMeshBuffer",
     "export_site_web_viewer",
 ]
 
@@ -44,10 +45,11 @@ def _tri_normal(
     return (nx / ln, ny / ln, nz / ln) if ln > 1e-12 else (0.0, 0.0, 1.0)
 
 
-class _MeshBuf:
+class WebMeshBuffer:
     """Flat float buffer accumulator for WebGL2 static site geometry."""
 
     def __init__(self) -> None:
+        """Initialize empty vertex, normal, color, UV, and edge buffers."""
         self.pos: list[float] = []
         self.nrm: list[float] = []
         self.col: list[float] = []
@@ -68,6 +70,7 @@ class _MeshBuf:
         n1: tuple[float, float, float] | None = None,
         n2: tuple[float, float, float] | None = None,
     ) -> None:
+        """Append one shaded triangle with normals, RGBA colors, and optional UVs."""
         fn = (
             _tri_normal(p0, p1, p2) if (n0 is None or n1 is None or n2 is None) else (0.0, 0.0, 1.0)
         )
@@ -78,6 +81,7 @@ class _MeshBuf:
             self.uv.extend((round(u[0], 4), round(u[1], 4)))
 
     def add_edge(self, p0: tuple[float, float, float], p1: tuple[float, float, float]) -> None:
+        """Append one wireframe crease edge segment."""
         self.edge.extend(
             (
                 round(p0[0], 3),
@@ -90,6 +94,7 @@ class _MeshBuf:
         )
 
     def to_dict(self, *, include_uv: bool = False) -> dict[str, object]:
+        """Serialize accumulated geometry into a JSON-ready WebGL2 buffer dictionary."""
         out: dict[str, object] = {
             "pos": self.pos,
             "nrm": self.nrm,
@@ -103,7 +108,7 @@ class _MeshBuf:
 
 
 def _append_pitched_building(
-    buf: _MeshBuf,
+    buf: WebMeshBuffer,
     poly_xy: Sequence[tuple[float, float]],
     z_base: float,
     eave_h: float,
@@ -199,53 +204,8 @@ def _append_pitched_building(
                 )
 
 
-def _append_yurt(
-    buf: _MeshBuf,
-    cx: float,
-    cy: float,
-    z_base: float,
-    radius_m: float,
-    wall_h: float,
-    roof_rise: float,
-) -> None:
-    sides = 24
-    z_eave = z_base + wall_h
-    z_ring = z_eave + roof_rise * 0.82
-    z_apex = z_eave + roof_rise
-    r_sky = radius_m * 0.16
-    wall_rgb = (0.93, 0.90, 0.82)
-    roof_rgb = (0.32, 0.44, 0.40)
-    dome_rgb = (0.76, 0.88, 0.96)
-    bot = [
-        (
-            cx + radius_m * math.cos(math.tau * i / sides),
-            cy + radius_m * math.sin(math.tau * i / sides),
-            z_base,
-        )
-        for i in range(sides)
-    ]
-    eave = [(p[0], p[1], z_eave) for p in bot]
-    sky = [
-        (
-            cx + r_sky * math.cos(math.tau * i / sides),
-            cy + r_sky * math.sin(math.tau * i / sides),
-            z_ring,
-        )
-        for i in range(sides)
-    ]
-    top_c = (cx, cy, z_apex)
-    for i in range(sides):
-        j = (i + 1) % sides
-        buf.add_tri(bot[i], bot[j], eave[j], wall_rgb)
-        buf.add_tri(bot[i], eave[j], eave[i], wall_rgb)
-        buf.add_tri(eave[i], eave[j], sky[j], roof_rgb)
-        buf.add_tri(eave[i], sky[j], sky[i], roof_rgb)
-        buf.add_tri(sky[i], sky[j], top_c, dome_rgb)
-        buf.add_edge(eave[i], eave[j])
-
-
 def _append_terrain_ribbon(
-    buf: _MeshBuf,
+    buf: WebMeshBuffer,
     ring_xy: Sequence[tuple[float, float]],
     ground_z_fn: Callable[[float, float], float],
     rgb: tuple[float, float, float],
@@ -283,7 +243,7 @@ def _append_terrain_ribbon(
 
 
 def _append_lean_arrow(
-    buf: _MeshBuf,
+    buf: WebMeshBuffer,
     x: float,
     y: float,
     z: float,
@@ -322,13 +282,13 @@ def export_site_web_viewer(
     utm_n1: float,
     pixel_size_m: float,
     ortho_png_path: Path | str,
-    parcels: Sequence[dict[str, Any]],
+    boundaries: Sequence[dict[str, Any]],
     buildings: Sequence[dict[str, Any]],
     trees: Sequence[TreeSpec],
     cameras: Sequence[dict[str, Any]],
     ground_z_fn: Callable[[float, float], float],
     terrain_stride: int = 3,
-    yurts: Sequence[dict[str, Any]] = (),
+    extra_subject_fn: Callable[[WebMeshBuffer], int] | None = None,
     site_overlays: Sequence[dict[str, Any]] = (),
 ) -> Path:
     """Export a complete, self-contained WebGL2 3D Site Planner bundle and ``trees_meta.json``.
@@ -345,14 +305,15 @@ def export_site_web_viewer(
         utm_n1: Northern raster edge UTM Northing (m).
         pixel_size_m: DTM pixel pitch in metres.
         ortho_png_path: Path to aligned RGB orthophoto PNG covering the same UTM extent.
-        parcels: Parcel dicts with ``id``, ``name``, ``taxlot``, ``managed``, ``ring_xy_m``.
-        buildings: Building dicts with ``id``, ``managed``, ``ring_xy_m``, ``eave_h_m``.
+        boundaries: Site boundary dicts with ``id``, ``name``, ``subject``, ``ring_xy_m``.
+        buildings: Building dicts with ``id``, ``subject``, ``ring_xy_m``, ``eave_h_m``.
         trees: Sequence of :class:`TreeSpec` specimens.
         cameras: Sequence of camera presets ``{id, label, target, dist, yaw, pitch, info}``.
         ground_z_fn: Callback returning ground elevation (m) at local ``(x_m, y_m)``.
         terrain_stride: Terrain mesh subsampling stride in pixels (``3`` -> 3 m grid).
-        yurts: Optional yurt dicts with ``cx_m``, ``cy_m``, ``z_base_m``, ``radius_m``.
-        site_overlays: Optional extra site feature ribbons (e.g. driveway, septic, drain field).
+        extra_subject_fn: Optional callback appending custom subject solids to
+            :class:`WebMeshBuffer` and returning the added building count.
+        site_overlays: Optional extra site feature ribbons (e.g. paths, setbacks, drainage).
 
     Returns:
         Path to the generated ``index.html`` file.
@@ -382,7 +343,7 @@ def export_site_web_viewer(
     # Precompute smooth terrain vertex normals
     gy, gx = np.gradient(dtm, pixel_size_m)
     # Note row increases southward (-Y), col increases eastward (+X)
-    t_buf = _MeshBuf()
+    t_buf = WebMeshBuffer()
     pts_grid = []
     nrm_grid = []
     uv_grid = []
@@ -418,7 +379,7 @@ def export_site_web_viewer(
             )
 
     # Plinth skirt (UV=0,0 so shader knows to use vertex color!)
-    plinth_buf = _MeshBuf()
+    plinth_buf = WebMeshBuffer()
     z_floor = float(np.nanmin(dtm)) - 6.0
     plinth_rgb = (0.24, 0.22, 0.20)
     for ic in range(nc - 1):
@@ -439,14 +400,14 @@ def export_site_web_viewer(
     (scene_dir / "terrain.json").write_text(json.dumps(t_buf.to_dict(include_uv=True)))
     (scene_dir / "plinth.json").write_text(json.dumps(plinth_buf.to_dict()))
 
-    # 2. Buildings (managed + proposed yurts vs context)
-    b_managed = _MeshBuf()
-    b_context = _MeshBuf()
+    # 2. Buildings (subject vs context)
+    b_subject = WebMeshBuffer()
+    b_context = WebMeshBuffer()
     for b in buildings:
-        is_m = bool(b.get("managed"))
-        target = b_managed if is_m else b_context
-        wall_rgb = (0.90, 0.85, 0.76) if is_m else (0.74, 0.73, 0.70)
-        roof_rgb = (0.34, 0.39, 0.42) if is_m else (0.48, 0.50, 0.52)
+        is_sub = bool(b.get("subject"))
+        target = b_subject if is_sub else b_context
+        wall_rgb = (0.90, 0.85, 0.76) if is_sub else (0.74, 0.73, 0.70)
+        roof_rgb = (0.34, 0.39, 0.42) if is_sub else (0.48, 0.50, 0.52)
         _append_pitched_building(
             target,
             b["ring_xy_m"],
@@ -456,40 +417,31 @@ def export_site_web_viewer(
             wall_rgb,
             roof_rgb,
         )
-    for y in yurts:
-        _append_yurt(
-            b_managed,
-            float(y["cx_m"]),
-            float(y["cy_m"]),
-            float(y["z_base_m"]),
-            float(y["radius_m"]),
-            float(y.get("wall_h_m", 2.2)),
-            float(y.get("roof_rise_m", 1.65)),
-        )
-    (scene_dir / "buildings_managed.json").write_text(json.dumps(b_managed.to_dict()))
+    extra_count = int(extra_subject_fn(b_subject)) if extra_subject_fn is not None else 0
+    (scene_dir / "buildings_subject.json").write_text(json.dumps(b_subject.to_dict()))
     (scene_dir / "buildings_context.json").write_text(json.dumps(b_context.to_dict()))
 
-    # 3. Parcels, site overlays & hazard felling arrows
-    ov_buf = _MeshBuf()
+    # 3. Site boundaries, overlays & directional tree markers
+    ov_buf = WebMeshBuffer()
     labels: list[dict[str, Any]] = []
-    for p in parcels:
-        is_m = bool(p.get("managed"))
+    for p in boundaries:
+        is_sub = bool(p.get("subject"))
         _append_terrain_ribbon(
             ov_buf,
             p["ring_xy_m"],
             ground_z_fn,
-            rgb=(0.18, 0.90, 0.44) if is_m else (0.85, 0.88, 0.90),
-            width_m=0.55 if is_m else 0.22,
-            z_lift=0.28 if is_m else 0.16,
+            rgb=(0.18, 0.90, 0.44) if is_sub else (0.85, 0.88, 0.90),
+            width_m=0.55 if is_sub else 0.22,
+            z_lift=0.28 if is_sub else 0.16,
         )
-        if is_m and p.get("centroid_xy_m"):
+        if is_sub and p.get("centroid_xy_m"):
             cx, cy = p["centroid_xy_m"]
             labels.append(
                 {
                     "text": p["name"],
-                    "sub": p.get("taxlot", ""),
+                    "sub": p.get("code", p.get("taxlot", "")),
                     "pos": [round(cx, 2), round(cy, 2), round(ground_z_fn(cx, cy) + 8.5, 2)],
-                    "kind": "property",
+                    "kind": "site_zone",
                 }
             )
     for so in site_overlays:
@@ -618,7 +570,7 @@ def export_site_web_viewer(
         "layers": {
             "terrain": "scene/terrain.json",
             "plinth": "scene/plinth.json",
-            "buildings_managed": "scene/buildings_managed.json",
+            "buildings_subject": "scene/buildings_subject.json",
             "buildings_context": "scene/buildings_context.json",
             "overlays": "scene/overlays.json",
             "trees_instances": "scene/trees_instances.json",
@@ -627,9 +579,9 @@ def export_site_web_viewer(
         "labels": labels,
         "cameras": list(cameras),
         "stats": {
-            "managed_parcels": sum(1 for p in parcels if p.get("managed")),
-            "total_parcels": len(parcels),
-            "buildings": len(buildings) + len(yurts),
+            "subject_boundaries": sum(1 for p in boundaries if p.get("subject")),
+            "total_boundaries": len(boundaries),
+            "buildings": len(buildings) + extra_count,
             "trees": len(trees_meta),
             "species": used_species,
         },

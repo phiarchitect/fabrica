@@ -294,7 +294,7 @@ def setup(app: Any) -> None:
                     lean_deg=float(it.get("lean_deg", 0.0)),
                     lean_az_deg=it.get("lean_az_deg"),
                     zone=str(it.get("zone", "")),
-                    property_id=str(it.get("property_id", "")),
+                    site_id=str(it.get("site_id", it.get("property_id", ""))),
                     source=str(it.get("source", "import")),
                     note=str(it.get("note", "")),
                 )
@@ -337,7 +337,7 @@ def setup(app: Any) -> None:
             lean_deg=float(ext.get("lean_deg", 0.0)),
             lean_az_deg=ext.get("lean_az_deg"),
             zone=str(ext.get("zone", "")),
-            property_id=str(ext.get("property_id", "")),
+            site_id=str(ext.get("site_id", ext.get("property_id", ""))),
             note=str(ext.get("note", "")),
         )
         z_m = float(ext.get("z_m", 0.0))

@@ -3,7 +3,7 @@
 Pure-Python **IngeTrazo Extension API 2 (`setup(app)`)** plugins gathered inside `phiarchitect/fabrica/extensions/`:
 
 - **`fabrica_trees.py`** — Hybrid `C + B + D` Pacific Northwest Botanical Kit (Coastal Oregon & Willamette Valley species, `group.ext["fabrica_trees"]` persistence, click/coordinate planting on `scene.terrain`, LiDAR CHM JSON batch import, viewport felling/lean arrow overlays, and Sheet Composer vector canopy annotations).
-- **`fabrica_site.py`** — 8-Activity `Capas 2.0` Layer Scaffolder (aligned to Yeomans Scale, Brand 6S, UniFormat, and IFC4.3), site catalog JSON importer (parcels, de-canopied pitched buildings, yurts), automated `unpaired == 0` solid gate, and live stewardship takeoffs.
+- **`fabrica_site.py`** — 8-Activity `Capas 2.0` Layer Scaffolder (aligned to Yeomans Scale, Brand 6S, UniFormat, and IFC4.3), georeferenced site catalog JSON importer (site boundaries and pitched buildings), automated `unpaired == 0` solid gate, and live site summaries.
 
 ## How to Use in IngeTrazo
 
@@ -16,4 +16,4 @@ Pure-Python **IngeTrazo Extension API 2 (`setup(app)`)** plugins gathered inside
    ln -sf /home/phi/PROJECTS/phiarchitect/fabrica/extensions/fabrica_site.py ~/.local/share/ingetrazo/plugins/
    ```
 3. **Personal Component Library (`My Library`)**:
-   - Point IngeTrazo's **Components ▸ My Library** (or `$INGETRAZO_USER_LIBRARY`) to `/home/phi/PROJECTS/phiarchitect/fabrica/library` for instant drag-and-drop Coastal Oregon trees, Willamette Valley trees, `yurt_30ft.igz`, and `garden_shed_8x10.igz`.
+   - Point IngeTrazo's **Components ▸ My Library** (or `$INGETRAZO_USER_LIBRARY`) to `/home/phi/PROJECTS/phiarchitect/fabrica/library` for instant drag-and-drop Coastal Oregon and Willamette Valley botanical tree components.

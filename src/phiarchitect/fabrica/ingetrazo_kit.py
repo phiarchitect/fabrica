@@ -31,11 +31,10 @@ from .vocabulary import CANONICAL_ACTIVITY_LAYERS, ActivityLayerSpec
 
 __all__ = [
     "FAB_MATERIALS",
+    "add_boundary_ribbon_m",
     "add_draped_terrain_m",
     "add_extruded_polygon_m",
-    "add_parcel_ribbon_m",
     "add_pitched_building_m",
-    "add_yurt_m",
     "audit_scene_solids",
     "build_personal_component_library",
     "ensure_ingetrazo_on_path",
@@ -47,7 +46,7 @@ __all__ = [
 
 DEFAULT_INGETRAZO_ROOT = Path("/home/phi/PROJECTS/phi-WORKS/ingetrazo")
 
-#: Canonical named PBR materials for site planning and coastal Oregon architecture.
+#: Canonical named PBR materials for architectural site planning and terrain studies.
 FAB_MATERIALS: dict[str, dict[str, Any]] = {
     "fab_terrain_earth": {"color": (0.42, 0.46, 0.34), "opacity": 1.0, "roughness": 0.92},
     "fab_terrain_plinth": {"color": (0.30, 0.27, 0.23), "opacity": 1.0, "roughness": 0.95},
@@ -56,13 +55,10 @@ FAB_MATERIALS: dict[str, dict[str, Any]] = {
     "fab_roof_comp": {"color": (0.34, 0.36, 0.38), "opacity": 1.0, "roughness": 0.75},
     "fab_roof_metal": {"color": (0.28, 0.38, 0.36), "opacity": 1.0, "roughness": 0.45},
     "fab_roof_context": {"color": (0.48, 0.49, 0.50), "opacity": 1.0, "roughness": 0.82},
-    "fab_yurt_canvas": {"color": (0.93, 0.90, 0.82), "opacity": 1.0, "roughness": 0.85},
-    "fab_yurt_dome": {"color": (0.78, 0.88, 0.94), "opacity": 0.65, "roughness": 0.15},
     "fab_wood_deck": {"color": (0.58, 0.42, 0.28), "opacity": 1.0, "roughness": 0.75},
     "fab_gravel_drive": {"color": (0.64, 0.62, 0.58), "opacity": 1.0, "roughness": 0.92},
-    "fab_parcel_managed": {"color": (0.22, 0.85, 0.44), "opacity": 1.0, "roughness": 0.60},
-    "fab_parcel_context": {"color": (0.82, 0.82, 0.82), "opacity": 0.60, "roughness": 0.70},
-    "fab_septic_zone": {"color": (0.78, 0.52, 0.22), "opacity": 0.55, "roughness": 0.80},
+    "fab_boundary_subject": {"color": (0.22, 0.85, 0.44), "opacity": 1.0, "roughness": 0.60},
+    "fab_boundary_context": {"color": (0.82, 0.82, 0.82), "opacity": 0.60, "roughness": 0.70},
     "fab_tree_target": {"color": (0.88, 0.28, 0.22), "opacity": 1.0, "roughness": 0.65},
 }
 
@@ -465,57 +461,7 @@ def _point_in_poly_2d(x: float, y: float, ring: Sequence[tuple[float, float]]) -
     return inside
 
 
-def add_yurt_m(
-    mesh: object,
-    cx_m: float,
-    cy_m: float,
-    z_base_m: float,
-    radius_m: float,
-    wall_h_m: float,
-    roof_rise_m: float,
-    wall_attrs: dict[str, Any],
-    roof_attrs: dict[str, Any],
-    dome_attrs: dict[str, Any],
-    *,
-    sides: int = 24,
-) -> None:
-    """Emit a strictly watertight architectural yurt (cylinder + conical roof + skylight dome)."""
-    z_eave = z_base_m + wall_h_m
-    z_ring = z_eave + roof_rise_m * 0.82
-    z_apex = z_eave + roof_rise_m
-    r_sky = radius_m * 0.16
-
-    bot = [
-        (
-            cx_m + radius_m * math.cos(math.tau * i / sides),
-            cy_m + radius_m * math.sin(math.tau * i / sides),
-            z_base_m,
-        )
-        for i in range(sides)
-    ]
-    eave = [(p[0], p[1], z_eave) for p in bot]
-    sky = [
-        (
-            cx_m + r_sky * math.cos(math.tau * i / sides),
-            cy_m + r_sky * math.sin(math.tau * i / sides),
-            z_ring,
-        )
-        for i in range(sides)
-    ]
-    bot_c = (cx_m, cy_m, z_base_m)
-    top_c = (cx_m, cy_m, z_apex)
-
-    for i in range(sides):
-        j = (i + 1) % sides
-        _add_face_pts(mesh, [bot_c, bot[j], bot[i]], wall_attrs)
-        _add_face_pts(mesh, [bot[i], bot[j], eave[j]], wall_attrs)
-        _add_face_pts(mesh, [bot[i], eave[j], eave[i]], wall_attrs)
-        _add_face_pts(mesh, [eave[i], eave[j], sky[j]], roof_attrs)
-        _add_face_pts(mesh, [eave[i], sky[j], sky[i]], roof_attrs)
-        _add_face_pts(mesh, [sky[i], sky[j], top_c], dome_attrs)
-
-
-def add_parcel_ribbon_m(
+def add_boundary_ribbon_m(
     mesh: object,
     ring_xy_m: Sequence[tuple[float, float]],
     ground_z_fn: Callable[[float, float], float],
@@ -525,7 +471,7 @@ def add_parcel_ribbon_m(
     height_m: float = 0.22,
     step_m: float = 4.0,
 ) -> None:
-    """Emit a terrain-following parcel boundary curb ribbon in SI metres."""
+    """Emit a terrain-following site boundary curb ribbon in SI metres."""
     ring = _clean_ring_2d(ring_xy_m)
     if len(ring) < 3:
         return
@@ -840,10 +786,9 @@ def build_personal_component_library(
 ) -> list[Path]:
     """Generate a Git-tracked IngeTrazo Personal Component Library (``$INGETRAZO_USER_LIBRARY``).
 
-    Writes standalone watertight ``.igz`` component files organized into category subfolders:
+    Writes standalone watertight ``.igz`` botanical component files organized into subfolders:
       * ``Trees_Coastal_Oregon/`` (6 Pacific NW species)
       * ``Trees_Willamette/`` (4 Willamette Valley species)
-      * ``Site_Structures/`` (``yurt_30ft.igz``, ``garden_shed_8x10.igz``)
 
     Args:
         library_root: Target library root directory.
@@ -855,9 +800,6 @@ def build_personal_component_library(
     ensure_ingetrazo_on_path(ingetrazo_root)
     ensure_offscreen_qt()
 
-    from core.bim import tag_group
-    from core.group import Group
-    from core.mesh import Mesh
     from core.scene import Scene
     from core.user_library import save_component
 
@@ -905,57 +847,5 @@ def build_personal_component_library(
     }
     for slug in WILLAMETTE_VALLEY_SPECIES:
         _write_tree_comp("Trees_Willamette", slug, valley_heights[slug])
-
-    # Site Structures: 30 ft diameter Yurt & 8x10 ft Garden Shed
-    struct_dir = root / "Site_Structures"
-    struct_dir.mkdir(parents=True, exist_ok=True)
-
-    sc_yurt = Scene()
-    scaffold_activity_layers(sc_yurt)
-    mats = register_fabrica_materials(sc_yurt)
-    m_yurt = Mesh()
-    add_yurt_m(
-        m_yurt,
-        0.0,
-        0.0,
-        0.0,
-        radius_m=4.572,  # 15 ft radius = 30 ft diameter
-        wall_h_m=2.20,
-        roof_rise_m=1.65,
-        wall_attrs=mats["fab_yurt_canvas"],
-        roof_attrs=mats["fab_roof_metal"],
-        dome_attrs=mats["fab_yurt_dome"],
-    )
-    g_yurt = Group(mesh=m_yurt, name="Yurt_30ft")
-    g_yurt.component = True
-    g_yurt.definition = "fab_yurt_30ft"
-    g_yurt.layer = "05_Envelope_And_Roof"
-    g_yurt.ext = {"fabrica_site": {"kind": "yurt", "diameter_ft": 30.0}}
-    tag_group(g_yurt, "IfcBuilding", "Yurt_30ft")
-    sc_yurt.groups.append(g_yurt)
-    written.append(Path(save_component(g_yurt, sc_yurt, struct_dir / "yurt_30ft.igz")))
-
-    sc_shed = Scene()
-    scaffold_activity_layers(sc_shed)
-    mats_s = register_fabrica_materials(sc_shed)
-    m_shed = Mesh()
-    hw, hd = 2.438 * 0.5, 3.048 * 0.5  # 8 x 10 ft
-    add_pitched_building_m(
-        m_shed,
-        [(-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)],
-        z_base_m=0.0,
-        eave_h_m=2.35,
-        ridge_h_m=3.15,
-        wall_attrs=mats_s["fab_wall_siding"],
-        roof_attrs=mats_s["fab_roof_comp"],
-    )
-    g_shed = Group(mesh=m_shed, name="Garden_Shed_8x10ft")
-    g_shed.component = True
-    g_shed.definition = "fab_shed_8x10ft"
-    g_shed.layer = "05_Envelope_And_Roof"
-    g_shed.ext = {"fabrica_site": {"kind": "shed", "width_ft": 8.0, "length_ft": 10.0}}
-    tag_group(g_shed, "IfcBuilding", "Garden_Shed_8x10ft")
-    sc_shed.groups.append(g_shed)
-    written.append(Path(save_component(g_shed, sc_shed, struct_dir / "garden_shed_8x10.igz")))
 
     return written

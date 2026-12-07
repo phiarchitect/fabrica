@@ -23,7 +23,7 @@ Repository Contents
 
 - ``src/phiarchitect/fabrica/`` — Core Python 3.13 domain vocabulary, 8-Activity taxonomy, atelier role registry, 14-lesson ledger, Hybrid ``C+B+D`` Botanical Engine, SI-metre IngeTrazo kit, WebGL2 site planner exporter, and CLI.
 - ``extensions/`` — Custom IngeTrazo API 2 plugins (``fabrica_trees.py``, ``fabrica_site.py``) and extension catalog.
-- ``library/`` — 12 watertight ``.igz`` personal components (Coastal Oregon & Willamette Valley trees, 30' yurt, garden shed).
+- ``library/`` — 10 watertight ``.igz`` botanical components (Coastal Oregon & Willamette Valley trees).
 - ``docsrc/`` — Sphinx Foundation documentation site compiled by `PHOTON publish <https://github.com/photon-platform/publish>`_.
 - ``tests/`` & ``demos/`` — Automated verification suite and runnable architectural brief examples.
 

@@ -47,7 +47,7 @@
     <h2>Display Modes</h2>
     <div class="tog-row">
       <button id="btn-trees" class="tog active">Trees: Solid [T]</button>
-      <button id="btn-parcels" class="tog active">Parcels [P]</button>
+      <button id="btn-boundaries" class="tog active">Boundaries [P]</button>
       <button id="btn-bldgs" class="tog active">Buildings [B]</button>
       <button id="btn-labels" class="tog active">Labels [L]</button>
     </div>
@@ -62,11 +62,11 @@
     </label>
   </div>
   <div class="sec">
-    <h2>Properties & Views</h2>
+    <h2>Camera Views</h2>
     <div id="cams" class="cam-grid"></div>
   </div>
 </div>
-<div id="cam-info">Orbit: left-drag · Pan: right-drag or Shift+drag · Zoom: wheel · Keys: [T] Trees, [P] Parcels, [B] Buildings, [L] Labels</div>
+<div id="cam-info">Orbit: left-drag · Pan: right-drag or Shift+drag · Zoom: wheel · Keys: [T] Trees, [P] Boundaries, [B] Buildings, [L] Labels</div>
 
 <script>
 const canvas = document.getElementById('gl');
@@ -76,7 +76,7 @@ if (!gl) { document.getElementById('title').textContent = 'WebGL2 unavailable'; 
 const MONTHS = ['Jan','Feb','Mar (Equinox)','Apr','May','Jun (Solstice)','Jul','Aug','Sep (Equinox)','Oct','Nov','Dec (Solstice)'];
 const STATE = {
   treeMode: 'solid', // 'solid' | 'ghost' | 'off'
-  showParcels: true, showBuildings: true, showLabels: true,
+  showBoundaries: true, showBuildings: true, showLabels: true,
   month: 6, hour: 14.5,
   target: [0, 0, 20], dist: 380, yaw: -0.62, pitch: 0.62, fov: 42,
   manifest: null, layers: {}, comps: {}, treeInst: null,
@@ -370,7 +370,7 @@ function render() {
   gl.useProgram(P_SHAD_STATIC);
   gl.uniformMatrix4fv(gl.getUniformLocation(P_SHAD_STATIC, 'uLightVP'), false, lightVP);
   if (STATE.showBuildings) {
-    for (const k of ['buildings_managed', 'buildings_context']) {
+    for (const k of ['buildings_subject', 'buildings_context']) {
       const l = STATE.layers[k];
       if (l && l.count) { gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.count); }
     }
@@ -409,20 +409,20 @@ function render() {
   gl.drawArrays(gl.TRIANGLES, 0, STATE.layers.plinth.count);
 
   if (STATE.showBuildings) {
-    for (const k of ['buildings_managed', 'buildings_context']) {
+    for (const k of ['buildings_subject', 'buildings_context']) {
       const l = STATE.layers[k];
       if (l && l.count) { gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.count); }
     }
     gl.useProgram(P_EDGE);
     gl.uniformMatrix4fv(gl.getUniformLocation(P_EDGE, 'uVP'), false, vp);
     gl.uniform4f(gl.getUniformLocation(P_EDGE, 'uColor'), 0.14, 0.17, 0.20, 0.72);
-    for (const k of ['buildings_managed', 'buildings_context']) {
+    for (const k of ['buildings_subject', 'buildings_context']) {
       const l = STATE.layers[k];
       if (l && l.edgeVao) { gl.bindVertexArray(l.edgeVao); gl.drawArrays(gl.LINES, 0, l.edgeCount); }
     }
   }
 
-  if (STATE.showParcels && STATE.layers.overlays && STATE.layers.overlays.count) {
+  if (STATE.showBoundaries && STATE.layers.overlays && STATE.layers.overlays.count) {
     gl.useProgram(P_STATIC);
     gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUseOrtho'), 0);
     gl.uniform1i(gl.getUniformLocation(P_STATIC, 'uUnlit'), 1);
@@ -454,7 +454,7 @@ function render() {
     }
   }
 
-  // Project floating property & target-tree labels
+  // Project floating site-zone & target-tree labels
   const cw = canvas.clientWidth, ch = canvas.clientHeight;
   for (const item of labelEls) {
     if (!STATE.showLabels) { item.el.style.display = 'none'; continue; }
@@ -485,14 +485,14 @@ async function init() {
   document.getElementById('title').textContent = manifest.title;
   document.getElementById('subtitle').textContent = manifest.subtitle;
   const st = manifest.stats;
-  document.getElementById('stats').textContent = `${st.managed_parcels} managed parcels · ${st.buildings} buildings · ${st.trees} trees (${st.species.length} coastal species)`;
+  document.getElementById('stats').textContent = `${st.subject_boundaries} site boundaries · ${st.buildings} buildings · ${st.trees} trees (${st.species.length} species)`;
 
   const [texOrtho, texFoliage, terrain, plinth, bm, bc, ov, ti] = await Promise.all([
     loadTexture(manifest.textures.ortho, true),
     loadTexture(manifest.textures.foliage_atlas, true),
     fetch(manifest.layers.terrain).then(r=>r.json()),
     fetch(manifest.layers.plinth).then(r=>r.json()),
-    fetch(manifest.layers.buildings_managed).then(r=>r.json()),
+    fetch(manifest.layers.buildings_subject).then(r=>r.json()),
     fetch(manifest.layers.buildings_context).then(r=>r.json()),
     fetch(manifest.layers.overlays).then(r=>r.json()),
     fetch(manifest.layers.trees_instances).then(r=>r.json()),
@@ -500,7 +500,7 @@ async function init() {
   STATE.texOrtho = texOrtho; STATE.texFoliage = texFoliage;
   STATE.layers = {
     terrain: uploadStatic(terrain), plinth: uploadStatic(plinth),
-    buildings_managed: uploadStatic(bm), buildings_context: uploadStatic(bc),
+    buildings_subject: uploadStatic(bm), buildings_context: uploadStatic(bc),
     overlays: uploadStatic(ov),
   };
 
@@ -533,7 +533,7 @@ async function init() {
   const modeP = params.get('trees');
   if (modeP === 'ghost' || modeP === 'off' || modeP === 'solid') STATE.treeMode = modeP;
   if (params.get('labels') === '0') STATE.showLabels = false;
-  if (params.get('parcels') === '0') STATE.showParcels = false;
+  if (params.get('boundaries') === '0' || params.get('parcels') === '0') STATE.showBoundaries = false;
   if (params.get('month')) STATE.month = parseInt(params.get('month'), 10);
   if (params.get('hour')) STATE.hour = parseFloat(params.get('hour'));
 
@@ -583,7 +583,7 @@ function cycleTrees() {
   render();
 }
 document.getElementById('btn-trees').onclick = cycleTrees;
-document.getElementById('btn-parcels').onclick = e => { STATE.showParcels = !STATE.showParcels; e.target.classList.toggle('active', STATE.showParcels); render(); };
+document.getElementById('btn-boundaries').onclick = e => { STATE.showBoundaries = !STATE.showBoundaries; e.target.classList.toggle('active', STATE.showBoundaries); render(); };
 document.getElementById('btn-bldgs').onclick = e => { STATE.showBuildings = !STATE.showBuildings; e.target.classList.toggle('active', STATE.showBuildings); render(); };
 document.getElementById('btn-labels').onclick = e => { STATE.showLabels = !STATE.showLabels; e.target.classList.toggle('active', STATE.showLabels); render(); };
 document.getElementById('sl-month').oninput = e => { STATE.month = +e.target.value; document.getElementById('lbl-month').textContent = MONTHS[STATE.month - 1]; render(); };
@@ -596,7 +596,7 @@ document.getElementById('sl-hour').oninput = e => {
 window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 't') cycleTrees();
-  else if (k === 'p') document.getElementById('btn-parcels').click();
+  else if (k === 'p') document.getElementById('btn-boundaries').click();
   else if (k === 'b') document.getElementById('btn-bldgs').click();
   else if (k === 'l') document.getElementById('btn-labels').click();
 });

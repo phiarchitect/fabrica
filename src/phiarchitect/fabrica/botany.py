@@ -239,8 +239,8 @@ class TreeSpec:
         status: Planning status (``"existing"``, ``"prune"``, ``"target_remove"``, ``"proposed"``).
         lean_deg: Optional trunk lean tilt in degrees from vertical.
         lean_az_deg: Optional lean/felling azimuth in degrees CW from North (``0=+Y``, ``90=+X``).
-        zone: Optional Permaculture Zone (``"Zone 0"`` through ``"Zone 5"``) or sub-zone label.
-        property_id: Optional parcel or site slug (e.g. ``"parcel-01"``).
+        zone: Optional site or landscape zone label (e.g. ``"Zone 0"`` through ``"Zone 5"``).
+        site_id: Optional site or sector slug (e.g. ``"campus-quad"``).
         source: Provenance tag (``"survey"``, ``"lidar_chm"``, ``"aerial"``, ``"design"``).
         note: Human-readable field or design note.
     """
@@ -255,7 +255,7 @@ class TreeSpec:
     lean_deg: float = 0.0
     lean_az_deg: float | None = None
     zone: str = ""
-    property_id: str = ""
+    site_id: str = ""
     source: str = "survey"
     note: str = ""
 
@@ -280,7 +280,7 @@ class TreeSpec:
             "lean_deg": round(self.lean_deg, 2),
             "lean_az_deg": round(self.lean_az_deg, 1) if self.lean_az_deg is not None else None,
             "zone": self.zone,
-            "property_id": self.property_id,
+            "site_id": self.site_id,
             "source": self.source,
             "note": self.note,
         }
