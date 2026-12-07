@@ -139,7 +139,7 @@ Module Contents
 
    Metric specification for one tree or shrub specimen on a site.
 
-   :ivar tree_id: Stable specimen identifier (e.g. ``"hideaway-01"``, ``"lidar-042"``).
+   :ivar tree_id: Stable specimen identifier (e.g. ``"specimen-01"``, ``"lidar-042"``).
    :ivar x_m: Local site datum Easting in SI metres.
    :ivar y_m: Local site datum Northing in SI metres.
    :ivar height_m: Total specimen height from root collar to apex in SI metres.
@@ -149,7 +149,7 @@ Module Contents
    :ivar lean_deg: Optional trunk lean tilt in degrees from vertical.
    :ivar lean_az_deg: Optional lean/felling azimuth in degrees CW from North (``0=+Y``, ``90=+X``).
    :ivar zone: Optional Permaculture Zone (``"Zone 0"`` through ``"Zone 5"``) or sub-zone label.
-   :ivar property_id: Optional managed property slug (e.g. ``"hideaway"``).
+   :ivar property_id: Optional parcel or site slug (e.g. ``"parcel-01"``).
    :ivar source: Provenance tag (``"survey"``, ``"lidar_chm"``, ``"aerial"``, ``"design"``).
    :ivar note: Human-readable field or design note.
 

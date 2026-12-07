@@ -214,7 +214,7 @@ Module Contents
    All internal geometry derived from a :class:`SiteDatum` uses SI metres
    (``+X = Plan East``, ``+Y = Plan North``, ``+Z = Up``).
 
-   :ivar name: Human-readable working point label (e.g. ``"Yachats North WP #1"``).
+   :ivar name: Human-readable working point label (e.g. ``"Site Datum WP #1"``).
    :ivar lat_deg: Origin latitude in WGS84 decimal degrees.
    :ivar lon_deg: Origin longitude in WGS84 decimal degrees.
    :ivar utm_zone: UTM zone identifier (e.g. ``"10N"``).

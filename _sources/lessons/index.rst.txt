@@ -1,7 +1,7 @@
 :navigation: header
 :order: 20
 :nav_title: Lessons
-:excerpt: Fourteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, Timber Tectonics, and Yachats.
+:excerpt: Fourteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, and Timber Tectonics.
 :card_image: _static/timber-tectonics-2026/render_09_zero_waste_nesting.png
 
 ===========================

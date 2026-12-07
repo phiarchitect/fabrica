@@ -100,7 +100,7 @@ Inspecting the live 3D render exposes four concrete weaknesses inherent to raw G
 The Fabrica Progressive Site Refinement Process (``LOD 1.5 → 2.5 → 3.0``)
 -------------------------------------------------------------------------
 
-To turn any coarse GIS reconnaissance baseline (Mount Angel Butte, Yachats properties, or future commissions) into an architectural-grade 3D site model without losing parametric discipline, we standardize a **five-stage refinement loop**:
+To turn any coarse GIS reconnaissance baseline (Mount Angel Butte or future commissions) into an architectural-grade 3D site model without losing parametric discipline, we standardize a **five-stage refinement loop**:
 
 Stage 1 — Reconnaissance Baseline (``LOD 1.5``, Automated)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
