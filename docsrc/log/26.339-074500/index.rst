@@ -33,7 +33,7 @@ Rather than describing that collaboration in the abstract, this log traces **the
 What Actually Runs Behind the Scenes
 ------------------------------------
 
-Before walking through the eight stages, it helps to open the hood. **Not a single architectural render in this project came from a diffusion or text-to-image AI model.** Every picture is a deterministic 3D projection computed straight from exact Python geometry and verified against physical fabrication constraints:
+Before walking through the eight stages, it helps to see the big picture of how the workshop operates. **Not a single architectural render in this project came from a diffusion or text-to-image AI model.** Every image is projected straight from real 3D geometry built in code and checked against physical constraints:
 
 .. raw:: html
 
@@ -42,22 +42,19 @@ Before walking through the eight stages, it helps to open the hood. **Not a sing
      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
      const graphDef = `flowchart TD
-       A["Architect as Orchestrator<br/>PDF Brief, Geometric Intuition &amp; Boxed Visual Critique"]:::human
-       B["Executable Code Generation (Python 3.13)<br/>9-Gate Constraint Engine (tectonics.py + pytest)<br/>12 Parametric 3D Builders + geometor Libraries"]:::code
-       C["Deterministic 3D Output (Zero AI Pixel Guessing)<br/>15 Exported .obj/.mtl Meshes + JSON Scorecard<br/>Sunlit Z-Buffered PNGs (Cast Shadows + 9 ft Datum)"]:::render
-       D["Stage 1 Review: Agent Multimodal Vision<br/>Reads Back PNGs - Catches Floating Parts &amp; Clipped Text"]:::check
-       E["Stage 2 Review: Architect Eye-on-Truth<br/>Zooms In &amp; Annotates Exact Regions on Renders"]:::human
-       F["MCP &amp; Live Publishing Pipeline<br/>clerk + publish (Sphinx) + GitHub Actions<br/>Live HTTPS Phone Deck &amp; Log (~45s)"]:::mcp
-       G["Fabrica BIM / Fabrication Graduation<br/>IngeTrazo MCP (BIM/IFC) &amp; FreeCAD maker"]:::cad
+       A["Architect<br/>Brief, Ideas &amp; Critique"]:::human
+       B["Code &amp; Constraints<br/>Python Geometry + Real-World Rules"]:::code
+       C["3D Model &amp; Renders<br/>Exact Meshes, Shadows &amp; Takeoffs"]:::render
+       D["Visual Review<br/>Agent Self-Check &amp; Human Eye"]:::check
+       E["Live Publishing (MCP)<br/>Site, Logs &amp; Phone Deck"]:::mcp
+       F["Full BIM &amp; CNC<br/>IngeTrazo &amp; FreeCAD"]:::cad
 
        A --> B
        B --> C
        C --> D
-       D -- "Fix &amp; Re-Render" --> B
+       D -- "Refine &amp; Iterate" --> A
        D --> E
-       E -- "Next Cut-and-Try Turn" --> A
-       E --> F
-       C -. "Ready for Full BIM / CNC" .-> G
+       C -. "Graduate" .-> F
 
        classDef human fill:#5b3d28,stroke:#e5b870,stroke-width:2px,color:#f5efe4
        classDef code fill:#252a33,stroke:#88a4c8,stroke-width:1.5px,color:#ece8df
@@ -70,22 +67,11 @@ Before walking through the eight stages, it helps to open the hood. **Not a sing
      document.getElementById('tectonica-workflow').innerHTML = svg;
    </script>
 
-.. list-table::
-   :header-rows: 1
-   :widths: 22 78
+Instead of dragging shapes in a GUI, each design idea is written as clean Python code - starting with the competition rules themselves so every scheme is tested honestly against sheet limits, ceiling heights, lift weights, and van space. From that code, the system exports real 3D ``.obj`` meshes and renders sunlit views directly from the model's triangles, complete with cast shadows, a scale figure, and the ``9'-0"`` ceiling line. What you see on screen matches the material takeoff 1-to-1.
 
-   * - Layer
-     - How It Operated Behind the Scenes
-   * - **Code Generation**
-     - Instead of dragging vertices in a GUI, every tectonic idea was written as reproducible Python 3.13 code (``12`` parametric builders, ``13`` evaluated schemes in ``scorecard.json``, ``15`` exported ``.obj`` meshes), importing exact polyhedra from ``geometor.polyhedra`` and golden-angle spirals from ``geometor.phyllotaxis``.
-   * - **MCP (Model Context Protocol)**
-     - MCP servers act as structured bridges so the AI works directly with workspace tools instead of living isolated in chat. During this sprint, ``clerk`` handled repo scaffolding and workspace health checks while ``publish`` compiled Sphinx documentation, chronological log collections, and GitHub Actions Pages deployments. In the broader ``fabrica`` workshop, the ``ingetrazo`` MCP server (``phi-WORKS/ingetrazo``) and FreeCAD ``maker`` sit right beside them for full BIM/IFC buildings - for this rapid conceptual sprint, lightweight standalone Python rendering gave 5-second iteration speed while keeping exact ``.obj`` geometry ready for CAD graduation.
-   * - **Deterministic Image Generation**
-     - Every image was rasterized directly from the exact 3D triangles of the Python model (``renderer.py``) with analytical cast ground shadows, a ``1.73 m`` human scale figure, and a dashed red ``9'-0"`` Philomath ceiling datum. What appears in the image matches the sheet takeoff and 3D mesh 1-to-1.
-   * - **Two-Stage Visual Review**
-     - After every run, the agent inspected its own output PNGs via multimodal vision - catching floating pieces, clipped text, and misoriented joints - before presenting plates for human review, where I annotated specific image regions directly to challenge structure, material waste, and craft.
-   * - **Versioned Iteration**
-     - Every turning point was linted, tested, committed to Git (``8`` sprint commits from ``b3734bc`` to ``382543d``), logged chronologically in ``docsrc/log/``, and pushed straight to an HTTPS mobile review deck.
+Every round passes through two sets of eyes. First, the agent reads back its own rendered images to catch obvious mistakes like floating parts or clipped labels. Then I look at the pictures directly - often boxing a specific corner or joint on screen to challenge waste, structure, or craft - and the code recomputes the next version in seconds.
+
+Behind the scenes, **MCP (Model Context Protocol)** bridges let the agent work directly with our workshop tools instead of staying trapped inside a chat window. Here, ``clerk`` handled repository checks while ``publish`` compiled the Sphinx site and logs, pushing each milestone through Git and GitHub Pages onto my phone in under a minute. For fast conceptual cut-and-try, lightweight Python rendering kept the loop immediate - while our heavier **IngeTrazo** MCP and FreeCAD ``maker`` stack wait right beside it whenever a design is ready to graduate into full BIM or CNC shop sheets.
 
 ---
 
