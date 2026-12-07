@@ -1,0 +1,515 @@
+phiarchitect.fabrica.tectonics
+==============================
+
+.. py:module:: phiarchitect.fabrica.tectonics
+
+.. autoapi-nested-parse::
+
+   Grounded CNC sheet-goods, logistics, and dual-site constraint verifier for ``fabrica``.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.tectonics.US_PLY_3_4
+   phiarchitect.fabrica.tectonics.LIMA_PLY_18MM
+   phiarchitect.fabrica.tectonics.FORD_TRANSIT_2025_MR
+   phiarchitect.fabrica.tectonics.PHILOMATH_CHAMBERS_SITE
+   phiarchitect.fabrica.tectonics.LIMA_LIMINAL_SITE
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.tectonics.SheetStock
+   phiarchitect.fabrica.tectonics.TransportEnvelope
+   phiarchitect.fabrica.tectonics.SiteEnvelope
+   phiarchitect.fabrica.tectonics.PanelPart
+   phiarchitect.fabrica.tectonics.PrefabModule
+   phiarchitect.fabrica.tectonics.KitDesign
+   phiarchitect.fabrica.tectonics.ConstraintCheck
+   phiarchitect.fabrica.tectonics.ConstraintReport
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.tectonics.evaluate_kit_constraints
+
+
+Module Contents
+---------------
+
+.. py:class:: SheetStock
+
+   Standard planar CNC plywood sheet specification.
+
+   :ivar label: Human-readable stock identifier (e.g. ``"US 23/32 in. Birch/Fir Ply"``).
+   :ivar width_mm: Sheet short dimension in millimeters (standard 4 ft = 1219.2 mm / 1220 mm).
+   :ivar length_mm: Sheet long dimension in millimeters (standard 8 ft = 2438.4 mm / 2440 mm).
+   :ivar thickness_mm: Actual measured caliper thickness driving parametric CNC slot widths.
+   :ivar density_kg_m3: Nominal structural plywood density in kg/m^3.
+   :ivar kerf_mm: CNC router bit kerf diameter in millimeters (typical 1/4 in. = 6.35 mm).
+
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: width_mm
+      :type:  float
+
+
+   .. py:attribute:: length_mm
+      :type:  float
+
+
+   .. py:attribute:: thickness_mm
+      :type:  float
+
+
+   .. py:attribute:: density_kg_m3
+      :type:  float
+      :value: 640.0
+
+
+
+   .. py:attribute:: kerf_mm
+      :type:  float
+      :value: 6.35
+
+
+
+   .. py:property:: sheet_area_m2
+      :type: float
+
+
+      Gross area of one full plywood sheet in square meters.
+
+
+   .. py:property:: sheet_mass_kg
+      :type: float
+
+
+      Nominal mass of one uncut plywood sheet in kilograms.
+
+
+.. py:class:: TransportEnvelope
+
+   Vehicle cargo bay and human-handling ergonomic envelope.
+
+   :ivar name: Vehicle description.
+   :ivar floor_length_mm: Usable flat cargo length in millimeters.
+   :ivar width_between_wells_mm: Clear width between rear wheel arches in millimeters.
+   :ivar door_height_mm: Clear rear cargo door opening height in millimeters.
+   :ivar max_two_person_lift_kg: Ergonomic ceiling for a comfortable two-person manual carry.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: floor_length_mm
+      :type:  float
+
+
+   .. py:attribute:: width_between_wells_mm
+      :type:  float
+
+
+   .. py:attribute:: door_height_mm
+      :type:  float
+
+
+   .. py:attribute:: max_two_person_lift_kg
+      :type:  float
+      :value: 45.0
+
+
+
+.. py:class:: SiteEnvelope
+
+   Spatial, safety, and code envelope for a target installation site.
+
+   :ivar name: Site display title.
+   :ivar location: City and country.
+   :ivar max_height_mm: Maximum permitted vertical elevation in millimeters.
+   :ivar footprint_min_m2: Lower bound of reference footprint range.
+   :ivar footprint_max_m2: Upper bound of reference footprint range.
+   :ivar outdoor: Whether the site is exposed to outdoor wind and weather.
+   :ivar allows_ground_penetration: Whether anchors may penetrate the floor or paving.
+   :ivar ada_clear_width_mm: Minimum accessible pathway width (36 in. = 915 mm).
+   :ivar min_headroom_mm: Minimum walk-through vertical clearance (80 in. = 2032 mm).
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: location
+      :type:  str
+
+
+   .. py:attribute:: max_height_mm
+      :type:  float
+
+
+   .. py:attribute:: footprint_min_m2
+      :type:  float
+      :value: 15.0
+
+
+
+   .. py:attribute:: footprint_max_m2
+      :type:  float
+      :value: 20.0
+
+
+
+   .. py:attribute:: outdoor
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: allows_ground_penetration
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: ada_clear_width_mm
+      :type:  float
+      :value: 915.0
+
+
+
+   .. py:attribute:: min_headroom_mm
+      :type:  float
+      :value: 2032.0
+
+
+
+.. py:class:: PanelPart
+
+   Single repeating CNC-cut plywood component inside a prefabricated sub-assembly.
+
+   :ivar name: Part name.
+   :ivar count: Quantity of this part within one module instance.
+   :ivar bbox_w_mm: Bounding-box width on the CNC sheet in millimeters.
+   :ivar bbox_l_mm: Bounding-box length on the CNC sheet in millimeters.
+   :ivar net_area_m2: Cut face area of one part in square meters (excluding vacuated cutout).
+   :ivar from_offcut: Whether the part is harvested from another part's vacuated interior.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: count
+      :type:  int
+
+
+   .. py:attribute:: bbox_w_mm
+      :type:  float
+
+
+   .. py:attribute:: bbox_l_mm
+      :type:  float
+
+
+   .. py:attribute:: net_area_m2
+      :type:  float
+
+
+   .. py:attribute:: from_offcut
+      :type:  bool
+      :value: False
+
+
+
+.. py:class:: PrefabModule
+
+   Shop-assembled sub-module transported by van and lifted by two people on site.
+
+   :ivar name: Module label.
+   :ivar count: Number of identical module instances in one pavilion installation.
+   :ivar pack_w_mm: Packed width for van loading in millimeters.
+   :ivar pack_l_mm: Packed length for van loading in millimeters.
+   :ivar pack_h_mm: Packed thickness/height for van loading in millimeters.
+   :ivar parts: Component parts comprising one module instance.
+   :ivar site_bolts: Number of removable field bolts connecting this module on site.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: count
+      :type:  int
+
+
+   .. py:attribute:: pack_w_mm
+      :type:  float
+
+
+   .. py:attribute:: pack_l_mm
+      :type:  float
+
+
+   .. py:attribute:: pack_h_mm
+      :type:  float
+
+
+   .. py:attribute:: parts
+      :type:  tuple[PanelPart, ...]
+
+
+   .. py:attribute:: site_bolts
+      :type:  int
+      :value: 4
+
+
+
+   .. py:method:: unit_net_area_m2() -> float
+
+      Return total net cut plywood area for one module instance in square meters.
+
+
+
+   .. py:method:: unit_mass_kg(stock: SheetStock) -> float
+
+      Compute physical mass of one prefabricated module for the given sheet stock.
+
+      :param stock: Target :class:`SheetStock` providing thickness and density.
+
+      :returns: Module mass in kilograms.
+
+
+
+   .. py:method:: fits_vehicle(vehicle: TransportEnvelope) -> bool
+
+      Check whether one packed module fits inside the cargo envelope (flat or edge-on).
+
+      :param vehicle: Target :class:`TransportEnvelope`.
+
+      :returns: ``True`` if an orthogonal loading orientation fits inside the cargo bay.
+
+
+
+.. py:class:: KitDesign
+
+   Complete parametric plywood pavilion kit evaluated against real constraints.
+
+   :ivar slug: Short scheme identifier.
+   :ivar title: Architectural scheme name.
+   :ivar polyhedron_family: Underlying geometric solid family.
+   :ivar dihedral_angles_deg: Distinct edge dihedral angles requiring CNC connectors.
+   :ivar footprint_m2: Calibrated ground footprint in square meters.
+   :ivar philomath_height_mm: Installed height inside Philomath City Council Chambers.
+   :ivar lima_height_mm: Installed height outdoors at LIMINAL in Lima, Peru.
+   :ivar ada_clear_width_mm: Narrowest intended walk-through opening width in millimeters.
+   :ivar min_headroom_mm: Clear standing headroom along pedestrian path in millimeters.
+   :ivar sheet_count_nested: Total 4 x 8 ft sheets consumed after CNC nesting.
+   :ivar modules: Prefabricated sub-assemblies forming one complete installation.
+   :ivar reversible_wood_joints: Whether primary intra-module connections are wood-to-wood.
+   :ivar non_invasive_ballast: Whether stability requires zero floor/pavement penetration.
+   :ivar parametric_thickness: Whether CNC slots adapt cleanly between US and Lima ply caliper.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: polyhedron_family
+      :type:  str
+
+
+   .. py:attribute:: dihedral_angles_deg
+      :type:  tuple[float, ...]
+
+
+   .. py:attribute:: footprint_m2
+      :type:  float
+
+
+   .. py:attribute:: philomath_height_mm
+      :type:  float
+
+
+   .. py:attribute:: lima_height_mm
+      :type:  float
+
+
+   .. py:attribute:: ada_clear_width_mm
+      :type:  float
+
+
+   .. py:attribute:: min_headroom_mm
+      :type:  float
+
+
+   .. py:attribute:: sheet_count_nested
+      :type:  int
+
+
+   .. py:attribute:: modules
+      :type:  tuple[PrefabModule, ...]
+
+
+   .. py:attribute:: reversible_wood_joints
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: non_invasive_ballast
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: parametric_thickness
+      :type:  bool
+      :value: True
+
+
+
+   .. py:method:: total_net_area_m2() -> float
+
+      Total net cut plywood surface area across all module instances.
+
+
+
+   .. py:method:: total_mass_kg(stock: SheetStock) -> float
+
+      Total assembled pavilion wood mass in kilograms for the given sheet stock.
+
+
+
+   .. py:method:: max_module_mass_kg(stock: SheetStock) -> float
+
+      Heaviest single prefabricated module mass in kilograms.
+
+
+
+   .. py:method:: total_site_bolts() -> int
+
+      Total number of field-installed removable bolts across the kit.
+
+
+
+   .. py:method:: nesting_utilization_pct(stock: SheetStock) -> float
+
+      Percentage of gross nested plywood stock converted into finished parts.
+
+
+
+.. py:class:: ConstraintCheck
+
+   Single pass/fail engineering verification gate.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: passed
+      :type:  bool
+
+
+   .. py:attribute:: actual
+      :type:  str
+
+
+   .. py:attribute:: limit
+      :type:  str
+
+
+.. py:class:: ConstraintReport
+
+   Aggregated deterministic evaluation of a kit against brief constraints.
+
+
+   .. py:attribute:: kit_slug
+      :type:  str
+
+
+   .. py:attribute:: kit_title
+      :type:  str
+
+
+   .. py:attribute:: checks
+      :type:  tuple[ConstraintCheck, ...]
+
+
+   .. py:attribute:: total_mass_kg
+      :type:  float
+
+
+   .. py:attribute:: max_module_mass_kg
+      :type:  float
+
+
+   .. py:attribute:: utilization_pct
+      :type:  float
+
+
+   .. py:attribute:: total_site_bolts
+      :type:  int
+
+
+   .. py:property:: passed_all
+      :type: bool
+
+
+      Return ``True`` only when every single engineering gate passes.
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize report into a JSON-ready dictionary.
+
+
+
+.. py:data:: US_PLY_3_4
+
+.. py:data:: LIMA_PLY_18MM
+
+.. py:data:: FORD_TRANSIT_2025_MR
+
+.. py:data:: PHILOMATH_CHAMBERS_SITE
+
+.. py:data:: LIMA_LIMINAL_SITE
+
+.. py:function:: evaluate_kit_constraints(kit: KitDesign, *, stock: SheetStock = US_PLY_3_4, vehicle: TransportEnvelope = FORD_TRANSIT_2025_MR, philomath_site: SiteEnvelope = PHILOMATH_CHAMBERS_SITE, lima_site: SiteEnvelope = LIMA_LIMINAL_SITE, max_sheets: int = 20) -> ConstraintReport
+
+   Evaluate a polyhedral plywood kit against every Timber Tectonics 2026 constraint.
+
+   :param kit: Candidate :class:`KitDesign` specification.
+   :param stock: Reference :class:`SheetStock` used for mass and sheet-yield calculations.
+   :param vehicle: Cargo transport and ergonomic lift :class:`TransportEnvelope`.
+   :param philomath_site: Indoor Philomath City Hall site envelope.
+   :param lima_site: Outdoor Lima LIMINAL festival site envelope.
+   :param max_sheets: Hard upper limit on 4 x 8 ft plywood sheets per installation.
+
+   :returns: Structured :class:`ConstraintReport` detailing every pass/fail engineering gate.
+
+

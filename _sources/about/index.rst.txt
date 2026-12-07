@@ -1,44 +1,53 @@
 :navigation: header
-:order: 10
+:order: 60
+:nav_title: About
+:excerpt: Vitruvian craft joined to executable code - why Fabrica stays anchored to real trades, codes, watertight solids, and sibling Holonica.
+:card_image: _static/medallion.svg
 
 =====
 About
 =====
 
-.. rubric:: Fabrica et Ratiocinatio — Practical Craft Joined to Reasoned Theory
+.. rubric:: Fabrica et Ratiocinatio - Practical Craft Joined to Reasoned Theory
 
-Why Fabrica Exists
-------------------
+Three Operating Commitments
+---------------------------
 
-In Book I of *De Architectura*, Vitruvius wrote that architectural knowledge springs from two inseparable roots: *fabrica* (continuous practice and mastery of materials and construction) and *ratiocinatio* (reasoned explanation and proportion). Today, AI assistants and parametric 3D pipelines let a single architect prompt complex buildings into existence — yet real buildings still meet rain, gravity, soil bearing, building inspectors, carpenters, electricians, plumbers, and budgets.
+**Voice-First Practice.**
+   Operationalizing Engelbart's 1962 *Augmented Architect* (``AFOSR-3223``) from the 48-hour reconstruction of Alvar Aalto's Mount Angel Abbey Library.
 
-``phiarchitect/fabrica`` is the grounded home for AI-augmented architectural practice under **phi ARCHITECT**:
+**Real Trades and Watertight Solids.**
+   Every assembly maps to standard divisions, IFC4.3 semantics, code requirements, and verified ``unpaired == 0`` 2-manifold geometry.
 
-1. **Engelbart's Augmented Architect, Operationalized**: Building directly on the 48-hour voice-driven reconstruction of Alvar Aalto's Mount Angel Abbey Library (``phiarchitect/mountangel``) and the 1962 *Augmenting Human Intellect* scorecard (``photon-platform/engelbart``).
-2. **Real-World Trades, Codes & Materials**: Deliberately **not** tied to an organic or biomimetic design language. Every assembly maps to standard trades, IFC classes (``IfcWall``, ``IfcSlab``, ``IfcColumn``, ``IfcRoof``), code citations, and project-native material cards.
-3. **Executable Thought Structures**: Code replaces opaque GUI clicks. Changing a survey elevation, setback, or wall assembly propagates cleanly through 3D solids, section cuts, heliodon studies, takeoffs, and the interactive Design Manual.
+**Executable Thought Structures.**
+   Code replaces opaque GUI clicks. Changing a datum, setback, or stock thickness updates 3D solids, sections, takeoffs, and the Design Manual together.
 
-The Twin-Venture Split
-----------------------
-
-``fabrica`` works in partnership with its sibling repository `phiarchitect/holonica <https://github.com/phiarchitect/holonica>`_:
+The Twin-Anchor Split
+---------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 22 39 39
 
    * - Dimension
-     - **Fabrica** *(This Repository)*
-     - **Holonica** *(Speculative Sibling)*
-   * - **Orientation**
-     - Grounded, buildable craft integrated into today's delivery pipelines.
-     - Experimental, speculative, sci-fi-inflected living architecture.
+     - **Fabrica** *(Instrumental)*
+     - **Holonica** *(Speculative)*
+   * - **Focus**
+     - Permittable, buildable craft for today's delivery pipelines.
+     - First-principles living architecture - *"bodies living in bodies"*.
    * - **Ontology**
-     - Construction trades, building codes, BIM/IFC classes, material specs.
-     - *"Bodies living in bodies"*: seven homeostatic organ systems and holarchies.
-   * - **Primary Toolchain**
-     - IngeTrazo BIM/IFC, FreeCAD (`phi-WORKS/maker`), PHOTON Publish & Studio.
-     - Exact straightedge-and-compass unfolding (`geometor`), flow/homeostasis graphs.
-   * - **Exchange**
-     - Receives proven algorithms & assemblies via the **Graduation Bridge**.
-     - Explores freely from first principles without conventional trade constraints.
+     - CSI trades, codes, 8-activity layers, BIM/IFC classes.
+     - Seven homeostatic organ systems, holons, flow ports.
+   * - **Toolchain**
+     - IngeTrazo BIM/IFC, FreeCAD (`phi-WORKS/maker`), Publish & Studio.
+     - Exact straightedge-and-compass unfolding (`geometor.com <https://geometor.com>`_).
+   * - **Bridge**
+     - Receives proven methods across the **Graduation Bridge**.
+     - Explores freely without trade constraints; seeds breakthroughs.
+
+Portal Lineage
+--------------
+
+- **Studio Portal**: `phiarchitect.com <https://phiarchitect.com>`_
+- **Speculative Sibling**: `Holonica <https://phiarchitect.github.io/holonica/>`_
+- **Geometric Engine**: `geometor.com <https://geometor.com>`_

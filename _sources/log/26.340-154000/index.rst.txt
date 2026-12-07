@@ -3,7 +3,8 @@
 :author: phi ARCHITECT
 :categories: architecture, site-planning, ingetrazo, botany
 :tags: fabrica, mount-angel, ingetrazo, botany, lidar, webgl2, yachats, site-planning
-:excerpt: Distilling Mount Angel's Hybrid C+B+D tree engine and 3D model composition into Fabrica v0.2.0 — 8 canonical architectural activities, 14 lessons, Coastal Oregon botany, IngeTrazo API 2 extensions, and a manifest-driven WebGL2 Site Planner proven on North Yachats LiDAR parcels.
+:card_image: _static/mount-angel-site/mount_angel_3d_preview.png
+:excerpt: Distilling Mount Angel's Hybrid C+B+D tree engine and 3D model composition into Fabrica v0.2.0 - 8 canonical activities, 14 lessons, Coastal Oregon botany, IngeTrazo API 2 extensions, and a WebGL2 Site Planner proven on North Yachats LiDAR parcels.
 
 .. _fabrica-v020-site-botany-ingetrazo:
 

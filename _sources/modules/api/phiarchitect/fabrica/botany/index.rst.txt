@@ -1,0 +1,390 @@
+phiarchitect.fabrica.botany
+===========================
+
+.. py:module:: phiarchitect.fabrica.botany
+
+.. autoapi-nested-parse::
+
+   Site-agnostic Hybrid C + B + D Botanical Tree Engine for ``phiarchitect.fabrica``.
+
+   Distills Mount Angel's isotropic ``R = 1, H = HR`` multi-resolution botanical pipeline
+   into a pure SI-metre, site-independent module supporting:
+
+   * **Approach B (``tree_b_*``)**: Strict 2-manifold (``unpaired == 0``) architectural
+     contour-wafer maquettes for native CAD (``.igz`` and ``.obj``), scaled sheets, and
+     WebGL2 Ghost mode.
+   * **Approach C (``tree_c_*``)**: Lightweight 3D fluted trunks, branching limbs, and
+     cupped/arched 4-triangle sprig cards sampling a procedural alpha-dilated foliage
+     atlas for GPU-instanced WebGL2 rendering with perforated dappled shadows.
+   * **Approach D (``tree_d_*``)**: Deep multi-level branch skeletons and dense foliage
+     cards for Blender Cycles hero swaps from the same ``trees_meta.json`` manifest.
+   * **Fast Site Population**: Pure-NumPy 1 m LiDAR Canopy Height Model
+     (``CHM = DSM - DTM``) peak detection and parametric hedge/windbreak/orchard helpers.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.botany.SPECIES_CATALOG
+   phiarchitect.fabrica.botany.COASTAL_OREGON_SPECIES
+   phiarchitect.fabrica.botany.WILLAMETTE_VALLEY_SPECIES
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.botany.SpeciesProfile
+   phiarchitect.fabrica.botany.TreeSpec
+   phiarchitect.fabrica.botany.TreeMeshData
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.botany.tree_instance_transform
+   phiarchitect.fabrica.botany.build_approach_b_maquette
+   phiarchitect.fabrica.botany.build_approach_c_sprigs
+   phiarchitect.fabrica.botany.build_approach_d_hero
+   phiarchitect.fabrica.botany.generate_coastal_foliage_atlas
+   phiarchitect.fabrica.botany.detect_trees_from_chm
+
+
+Module Contents
+---------------
+
+.. py:class:: SpeciesProfile
+
+   Botanical and geometric parameters for one canonical isotropic tree species.
+
+   Every prototype is authored at canonical crown radius ``R = 1.0`` and total
+   height ``H = canonical_hr`` so instance scaling ``(r_m, r_m * jitter, h_m / HR)``
+   keeps ``sz / sx ~= 1.0`` without stretching trunks, limbs, or foliage cards.
+
+   :ivar slug: Stable machine identifier (e.g. ``"sitka_spruce"``).
+   :ivar common_name: Human-readable common name.
+   :ivar botanical_name: Latin binomial name.
+   :ivar region: Regional palette tag (``"coastal_oregon"`` or ``"willamette_valley"``).
+   :ivar habit: Silhouette archetype (``"conifer_spire"``, ``"conifer_drooping"``,
+                ``"conifer_gnarled"``, ``"conifer_tiered"``, ``"broadleaf_dome"``,
+                ``"shrub_clump"``).
+   :ivar canonical_hr: Canonical height-to-crown-radius ratio ``H / R``.
+   :ivar bark_rgb: Base bark RGB color tuple in ``0..1``.
+   :ivar foliage_rgb: Primary foliage RGB color tuple in ``0..1``.
+   :ivar maquette_rgb: Approach B frosted contour-wafer RGB tuple in ``0..1``.
+   :ivar atlas_uv: Atlas tile UV bounds ``(u0, v0, u1, v1)`` inside the regional atlas.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: common_name
+      :type:  str
+
+
+   .. py:attribute:: botanical_name
+      :type:  str
+
+
+   .. py:attribute:: region
+      :type:  str
+
+
+   .. py:attribute:: habit
+      :type:  str
+
+
+   .. py:attribute:: canonical_hr
+      :type:  float
+
+
+   .. py:attribute:: bark_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: foliage_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: maquette_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: atlas_uv
+      :type:  tuple[float, float, float, float]
+
+
+.. py:data:: SPECIES_CATALOG
+   :type:  dict[str, SpeciesProfile]
+
+.. py:data:: COASTAL_OREGON_SPECIES
+   :type:  tuple[str, ...]
+   :value: ('sitka_spruce', 'western_hemlock', 'shore_pine', 'red_alder', 'pacific_rhododendron', 'fruit_orchard')
+
+
+.. py:data:: WILLAMETTE_VALLEY_SPECIES
+   :type:  tuple[str, ...]
+   :value: ('giant_sequoia', 'cedar_lebanon', 'copper_beech', 'oregon_white_oak')
+
+
+.. py:class:: TreeSpec
+
+   Metric specification for one tree or shrub specimen on a site.
+
+   :ivar tree_id: Stable specimen identifier (e.g. ``"hideaway-01"``, ``"lidar-042"``).
+   :ivar x_m: Local site datum Easting in SI metres.
+   :ivar y_m: Local site datum Northing in SI metres.
+   :ivar height_m: Total specimen height from root collar to apex in SI metres.
+   :ivar crown_radius_m: Mean crown radius in SI metres.
+   :ivar species: Species slug key present in :data:`SPECIES_CATALOG`.
+   :ivar status: Planning status (``"existing"``, ``"prune"``, ``"target_remove"``, ``"proposed"``).
+   :ivar lean_deg: Optional trunk lean tilt in degrees from vertical.
+   :ivar lean_az_deg: Optional lean/felling azimuth in degrees CW from North (``0=+Y``, ``90=+X``).
+   :ivar zone: Optional Permaculture Zone (``"Zone 0"`` through ``"Zone 5"``) or sub-zone label.
+   :ivar property_id: Optional managed property slug (e.g. ``"hideaway"``).
+   :ivar source: Provenance tag (``"survey"``, ``"lidar_chm"``, ``"aerial"``, ``"design"``).
+   :ivar note: Human-readable field or design note.
+
+
+
+   .. py:attribute:: tree_id
+      :type:  str
+
+
+   .. py:attribute:: x_m
+      :type:  float
+
+
+   .. py:attribute:: y_m
+      :type:  float
+
+
+   .. py:attribute:: height_m
+      :type:  float
+
+
+   .. py:attribute:: crown_radius_m
+      :type:  float
+
+
+   .. py:attribute:: species
+      :type:  str
+      :value: 'sitka_spruce'
+
+
+
+   .. py:attribute:: status
+      :type:  str
+      :value: 'existing'
+
+
+
+   .. py:attribute:: lean_deg
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: lean_az_deg
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: zone
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: property_id
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: source
+      :type:  str
+      :value: 'survey'
+
+
+
+   .. py:attribute:: note
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: to_dict(ground_z_m: float = 0.0) -> dict[str, object]
+
+      Serialize the specimen with resolved ground elevation to JSON-safe dict.
+
+      :param ground_z_m: Ground elevation in SI metres at ``(x_m, y_m)``.
+
+      :returns: Dictionary suitable for ``trees_meta.json`` and ``group.ext["fabrica_trees"]``.
+
+
+
+.. py:function:: tree_instance_transform(spec: TreeSpec, ground_z_fn: collections.abc.Callable[[float, float], float] | None = None) -> tuple[float, float, float, float, float, float, float]
+
+   Compute isotropic instance transform ``(tx, ty, tz, rot_rad, sx, sy, sz)``.
+
+   :param spec: Specimen specification.
+   :param ground_z_fn: Optional callback returning ground Z (metres) for ``(x_m, y_m)``.
+
+   :returns: 7-tuple ``(tx_m, ty_m, tz_m, rot_rad, sx, sy, sz)`` ready for GPU instancing
+             or IngeTrazo ``Group.xform``.
+
+
+.. py:class:: TreeMeshData
+
+   Flat triangle, normal, RGBA color, UV, material-slot, and ink-edge container.
+
+
+   .. py:attribute:: pos
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: nrm
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: col
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: uv
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: mat_ids
+      :type:  list[int]
+      :value: []
+
+
+
+   .. py:attribute:: edge_pos
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:method:: add_tri(p0: tuple[float, float, float], p1: tuple[float, float, float], p2: tuple[float, float, float], color_rgba: tuple[float, float, float, float], *, n0: tuple[float, float, float] | None = None, n1: tuple[float, float, float] | None = None, n2: tuple[float, float, float] | None = None, uv0: tuple[float, float] = (0.0, 0.0), uv1: tuple[float, float] = (0.0, 0.0), uv2: tuple[float, float] = (0.0, 0.0), mat_id: int = 0) -> None
+
+      Append one triangle with explicit or auto-computed outward face normal.
+
+
+
+   .. py:method:: add_edge(p0: tuple[float, float, float], p1: tuple[float, float, float]) -> None
+
+      Append one architectural ink contour edge segment.
+
+
+
+   .. py:property:: tri_count
+      :type: int
+
+
+      Return the number of triangles in the prototype.
+
+
+   .. py:method:: unpaired_edge_count(tol: int = 5) -> int
+
+      Verify 2-manifold closed-solid topology via directed half-edge pairing.
+
+      :param tol: Decimal precision digits for vertex coordinate quantization.
+
+      :returns: Number of unpaired directed half-edges (``0`` means strictly watertight).
+
+
+
+   .. py:method:: to_web_component_dict(*, include_uv: bool = False) -> dict[str, object]
+
+      Serialize prototype buffers to compact rounded JSON arrays for WebGL2.
+
+
+
+.. py:function:: build_approach_b_maquette(species: str) -> TreeMeshData
+
+   Build a strictly watertight (unpaired == 0) Approach B contour-wafer maquette.
+
+   :param species: Species slug in :data:`SPECIES_CATALOG`.
+
+   :returns: :class:`TreeMeshData` containing closed trunk, limbs, and contour wafers.
+
+
+.. py:function:: build_approach_c_sprigs(species: str, *, density_scale: float = 1.0) -> TreeMeshData
+
+   Build an Approach C GPU-instanced botanical prototype (trunk + limbs + sprig cards).
+
+   :param species: Species slug in :data:`SPECIES_CATALOG`.
+   :param density_scale: Multiplier for foliage card density (``1.0`` for real-time WebGL2,
+                         ``2.4`` for Approach D Blender Cycles heroes).
+
+   :returns: :class:`TreeMeshData` with bark geometry (``uv=(0,0)``) and alpha-mapped foliage cards.
+
+
+.. py:function:: build_approach_d_hero(species: str, variant: int = 0) -> TreeMeshData
+
+   Build a dense Approach D botanical hero prototype for Blender Cycles swaps.
+
+   :param species: Species slug in :data:`SPECIES_CATALOG`.
+   :param variant: Deterministic variant index (``0`` or ``1``).
+
+   :returns: High-detail :class:`TreeMeshData` with dense limbs and 220+ sprig cards.
+
+
+.. py:function:: generate_coastal_foliage_atlas(out_path: pathlib.Path | str, *, tile_px: int = 512) -> pathlib.Path
+
+   Render the 3x2 Coastal Oregon RGBA foliage sprite atlas with RGB alpha dilation.
+
+   Tiles (WebGL UV ``v=0`` bottom, ``v=1`` top):
+     * Top row (``v=0.5..1.0``): ``sitka_spruce``, ``western_hemlock``, ``shore_pine``
+     * Bottom row (``v=0.0..0.5``): ``red_alder``, ``pacific_rhododendron``, ``fruit_orchard``
+
+   :param out_path: Output ``.webp`` or ``.png`` path.
+   :param tile_px: Final tile size in pixels (rendered at 2x supersampling then downsampled).
+
+   :returns: Resolved output :class:`Path`.
+
+
+.. py:function:: detect_trees_from_chm(chm_m: object, origin_easting: float, origin_northing: float, utm_e0: float, utm_n1: float, pixel_size_m: float = 1.0, *, exclude_mask: object | None = None, min_height_m: float = 4.5, min_spacing_px: int = 5, max_trees: int = 800, id_prefix: str = 'lidar') -> list[TreeSpec]
+
+   Detect individual tree crowns from a 1 m LiDAR Canopy Height Model (``DSM - DTM``).
+
+   Pure-NumPy morphological maximum detector (zero SciPy dependency) estimating each
+   tree's local datum coordinates, height, crown radius, and coastal Oregon species
+   class from height profile.
+
+   :param chm_m: 2D NumPy array of canopy heights in SI metres (row 0 = northmost ``utm_n1``).
+   :param origin_easting: Local site datum origin UTM Easting (m).
+   :param origin_northing: Local site datum origin UTM Northing (m).
+   :param utm_e0: Western raster edge UTM Easting (m).
+   :param utm_n1: Northern raster edge UTM Northing (m).
+   :param pixel_size_m: Ground sampling distance in metres per pixel (default ``1.0``).
+   :param exclude_mask: Optional boolean array (same shape as ``chm_m``) where ``True``
+                        pixels (e.g., dilated building footprints and road ROW) are suppressed.
+   :param min_height_m: Minimum canopy peak height to register a tree (metres).
+   :param min_spacing_px: Local-maximum window radius in pixels (default ``5`` -> 11x11 window).
+   :param max_trees: Upper cap on returned trees (highest peaks kept first).
+   :param id_prefix: Identifier prefix for generated :class:`TreeSpec` entries.
+
+   :returns: List of :class:`TreeSpec` sorted from tallest to shortest.
+
+

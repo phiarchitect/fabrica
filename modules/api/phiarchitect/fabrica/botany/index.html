@@ -1,0 +1,728 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>phiarchitect.fabrica.botany — Fabrica • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/fabrica/modules/api/phiarchitect/fabrica/botany/" />
+  <meta name="description" content="Site-agnostic Hybrid C + B + D Botanical Tree Engine for phiarchitect.fabrica." />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="phiarchitect.fabrica.botany — Fabrica • phi ARCHITECT" />
+  <meta property="og:description" content="Site-agnostic Hybrid C + B + D Botanical Tree Engine for phiarchitect.fabrica." />
+  <meta property="og:url" content="https://phiarchitect.github.io/fabrica/modules/api/phiarchitect/fabrica/botany/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="phiarchitect.fabrica.botany — Fabrica • phi ARCHITECT" />
+  <meta name="twitter:description" content="Site-agnostic Hybrid C + B + D Botanical Tree Engine for phiarchitect.fabrica." />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=b4642a73" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../_static/logo.png" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../index.html" title="Home">
+        <img src="../../../../../_static/medallion.svg" class="logo" alt="PHI ARCHITECT fabrica"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">fabrica</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../workshop/index.html"  >Workshop</a>
+        </li>
+        <li>
+          <a href="../../../../../lessons/index.html"  >Lessons</a>
+        </li>
+        <li>
+          <a href="../../../../../gallery/index.html"  >Gallery</a>
+        </li>
+        <li>
+          <a href="../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+        </li>
+        <li>
+          <a href="../../../../../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">phiarchitect.fabrica.botany</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../atelier/index.html" title="phiarchitect.fabrica.atelier">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../ingetrazo_kit/index.html" title="phiarchitect.fabrica.ingetrazo_kit"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-phiarchitect.fabrica.botany">
+        <span id="phiarchitect-fabrica-botany"></span><h1>phiarchitect.fabrica.botany<a class="headerlink" href="#module-phiarchitect.fabrica.botany" title="Link to this heading">¶</a></h1>
+        <p>Site-agnostic Hybrid C + B + D Botanical Tree Engine for <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica</span></code>.</p>
+        <p>Distills Mount Angel’s isotropic <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">H</span> <span class="pre">=</span> <span class="pre">HR</span></code> multi-resolution botanical pipeline
+        into a pure SI-metre, site-independent module supporting:</p>
+        <ul class="simple">
+        <li><p><strong>Approach B (``tree_b_*``)</strong>: Strict 2-manifold (<code class="docutils literal notranslate"><span class="pre">unpaired</span> <span class="pre">==</span> <span class="pre">0</span></code>) architectural
+        contour-wafer maquettes for native CAD (<code class="docutils literal notranslate"><span class="pre">.igz</span></code> and <code class="docutils literal notranslate"><span class="pre">.obj</span></code>), scaled sheets, and
+        WebGL2 Ghost mode.</p></li>
+        <li><p><strong>Approach C (``tree_c_*``)</strong>: Lightweight 3D fluted trunks, branching limbs, and
+        cupped/arched 4-triangle sprig cards sampling a procedural alpha-dilated foliage
+        atlas for GPU-instanced WebGL2 rendering with perforated dappled shadows.</p></li>
+        <li><p><strong>Approach D (``tree_d_*``)</strong>: Deep multi-level branch skeletons and dense foliage
+        cards for Blender Cycles hero swaps from the same <code class="docutils literal notranslate"><span class="pre">trees_meta.json</span></code> manifest.</p></li>
+        <li><p><strong>Fast Site Population</strong>: Pure-NumPy 1 m LiDAR Canopy Height Model
+        (<code class="docutils literal notranslate"><span class="pre">CHM</span> <span class="pre">=</span> <span class="pre">DSM</span> <span class="pre">-</span> <span class="pre">DTM</span></code>) peak detection and parametric hedge/windbreak/orchard helpers.</p></li>
+        </ul>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="phiarchitect.fabrica.botany.SPECIES_CATALOG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPECIES_CATALOG</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.COASTAL_OREGON_SPECIES" title="phiarchitect.fabrica.botany.COASTAL_OREGON_SPECIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">COASTAL_OREGON_SPECIES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.WILLAMETTE_VALLEY_SPECIES" title="phiarchitect.fabrica.botany.WILLAMETTE_VALLEY_SPECIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WILLAMETTE_VALLEY_SPECIES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="classes">
+        <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.SpeciesProfile" title="phiarchitect.fabrica.botany.SpeciesProfile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpeciesProfile</span></code></a></p></td>
+        <td><p>Botanical and geometric parameters for one canonical isotropic tree species.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeSpec" title="phiarchitect.fabrica.botany.TreeSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeSpec</span></code></a></p></td>
+        <td><p>Metric specification for one tree or shrub specimen on a site.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeMeshData</span></code></a></p></td>
+        <td><p>Flat triangle, normal, RGBA color, UV, material-slot, and ink-edge container.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.tree_instance_transform" title="phiarchitect.fabrica.botany.tree_instance_transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tree_instance_transform</span></code></a>(spec[, ground_z_fn]) → tuple[float, float, float, float, float, float, float]</p></td>
+        <td><p>Compute isotropic instance transform <code class="docutils literal notranslate"><span class="pre">(tx,</span> <span class="pre">ty,</span> <span class="pre">tz,</span> <span class="pre">rot_rad,</span> <span class="pre">sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.build_approach_b_maquette" title="phiarchitect.fabrica.botany.build_approach_b_maquette"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_approach_b_maquette</span></code></a>(species) → TreeMeshData</p></td>
+        <td><p>Build a strictly watertight (unpaired == 0) Approach B contour-wafer maquette.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.build_approach_c_sprigs" title="phiarchitect.fabrica.botany.build_approach_c_sprigs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_approach_c_sprigs</span></code></a>(species, *[, density_scale]) → TreeMeshData</p></td>
+        <td><p>Build an Approach C GPU-instanced botanical prototype (trunk + limbs + sprig cards).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.build_approach_d_hero" title="phiarchitect.fabrica.botany.build_approach_d_hero"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_approach_d_hero</span></code></a>(species[, variant]) → TreeMeshData</p></td>
+        <td><p>Build a dense Approach D botanical hero prototype for Blender Cycles swaps.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.generate_coastal_foliage_atlas" title="phiarchitect.fabrica.botany.generate_coastal_foliage_atlas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_coastal_foliage_atlas</span></code></a>(out_path, *[, tile_px]) → pathlib.Path</p></td>
+        <td><p>Render the 3x2 Coastal Oregon RGBA foliage sprite atlas with RGB alpha dilation.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.botany.detect_trees_from_chm" title="phiarchitect.fabrica.botany.detect_trees_from_chm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">detect_trees_from_chm</span></code></a>(chm_m, origin_easting, ...[, ...]) → list[TreeSpec]</p></td>
+        <td><p>Detect individual tree crowns from a 1 m LiDAR Canopy Height Model (<code class="docutils literal notranslate"><span class="pre">DSM</span> <span class="pre">-</span> <span class="pre">DTM</span></code>).</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">SpeciesProfile</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile" title="Link to this definition">¶</a></dt>
+        <dd><p>Botanical and geometric parameters for one canonical isotropic tree species.</p>
+        <p>Every prototype is authored at canonical crown radius <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">1.0</span></code> and total
+        height <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">=</span> <span class="pre">canonical_hr</span></code> so instance scaling <code class="docutils literal notranslate"><span class="pre">(r_m,</span> <span class="pre">r_m</span> <span class="pre">*</span> <span class="pre">jitter,</span> <span class="pre">h_m</span> <span class="pre">/</span> <span class="pre">HR)</span></code>
+        keeps <code class="docutils literal notranslate"><span class="pre">sz</span> <span class="pre">/</span> <span class="pre">sx</span> <span class="pre">~=</span> <span class="pre">1.0</span></code> without stretching trunks, limbs, or foliage cards.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>slug</strong> – Stable machine identifier (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;sitka_spruce&quot;</span></code>).</p></li>
+        <li><p><strong>common_name</strong> – Human-readable common name.</p></li>
+        <li><p><strong>botanical_name</strong> – Latin binomial name.</p></li>
+        <li><p><strong>region</strong> – Regional palette tag (<code class="docutils literal notranslate"><span class="pre">&quot;coastal_oregon&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;willamette_valley&quot;</span></code>).</p></li>
+        <li><p><strong>habit</strong> – Silhouette archetype (<code class="docutils literal notranslate"><span class="pre">&quot;conifer_spire&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;conifer_drooping&quot;</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">&quot;conifer_gnarled&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;conifer_tiered&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;broadleaf_dome&quot;</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">&quot;shrub_clump&quot;</span></code>).</p></li>
+        <li><p><strong>canonical_hr</strong> – Canonical height-to-crown-radius ratio <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">/</span> <span class="pre">R</span></code>.</p></li>
+        <li><p><strong>bark_rgb</strong> – Base bark RGB color tuple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>foliage_rgb</strong> – Primary foliage RGB color tuple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>maquette_rgb</strong> – Approach B frosted contour-wafer RGB tuple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>atlas_uv</strong> – Atlas tile UV bounds <code class="docutils literal notranslate"><span class="pre">(u0,</span> <span class="pre">v0,</span> <span class="pre">u1,</span> <span class="pre">v1)</span></code> inside the regional atlas.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.slug">
+        <span class="sig-name descname"><span class="pre">slug</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.slug" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.common_name">
+        <span class="sig-name descname"><span class="pre">common_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.common_name" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.botanical_name">
+        <span class="sig-name descname"><span class="pre">botanical_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.botanical_name" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.region">
+        <span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.region" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.habit">
+        <span class="sig-name descname"><span class="pre">habit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.habit" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.canonical_hr">
+        <span class="sig-name descname"><span class="pre">canonical_hr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.canonical_hr" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.bark_rgb">
+        <span class="sig-name descname"><span class="pre">bark_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.bark_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.foliage_rgb">
+        <span class="sig-name descname"><span class="pre">foliage_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.foliage_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.maquette_rgb">
+        <span class="sig-name descname"><span class="pre">maquette_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.maquette_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SpeciesProfile.atlas_uv">
+        <span class="sig-name descname"><span class="pre">atlas_uv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SpeciesProfile.atlas_uv" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.SPECIES_CATALOG">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">SPECIES_CATALOG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.botany.SpeciesProfile" title="phiarchitect.fabrica.botany.SpeciesProfile"><span class="pre">SpeciesProfile</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.COASTAL_OREGON_SPECIES">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">COASTAL_OREGON_SPECIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('sitka_spruce',</span> <span class="pre">'western_hemlock',</span> <span class="pre">'shore_pine',</span> <span class="pre">'red_alder',</span> <span class="pre">'pacific_rhododendron',</span> <span class="pre">'fruit_orchard')</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.COASTAL_OREGON_SPECIES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.WILLAMETTE_VALLEY_SPECIES">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">WILLAMETTE_VALLEY_SPECIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('giant_sequoia',</span> <span class="pre">'cedar_lebanon',</span> <span class="pre">'copper_beech',</span> <span class="pre">'oregon_white_oak')</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.WILLAMETTE_VALLEY_SPECIES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">TreeSpec</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec" title="Link to this definition">¶</a></dt>
+        <dd><p>Metric specification for one tree or shrub specimen on a site.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>tree_id</strong> – Stable specimen identifier (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;hideaway-01&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lidar-042&quot;</span></code>).</p></li>
+        <li><p><strong>x_m</strong> – Local site datum Easting in SI metres.</p></li>
+        <li><p><strong>y_m</strong> – Local site datum Northing in SI metres.</p></li>
+        <li><p><strong>height_m</strong> – Total specimen height from root collar to apex in SI metres.</p></li>
+        <li><p><strong>crown_radius_m</strong> – Mean crown radius in SI metres.</p></li>
+        <li><p><strong>species</strong> – Species slug key present in <a class="reference internal" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="phiarchitect.fabrica.botany.SPECIES_CATALOG"><code class="xref py py-data docutils literal notranslate"><span class="pre">SPECIES_CATALOG</span></code></a>.</p></li>
+        <li><p><strong>status</strong> – Planning status (<code class="docutils literal notranslate"><span class="pre">&quot;existing&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;prune&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;target_remove&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;proposed&quot;</span></code>).</p></li>
+        <li><p><strong>lean_deg</strong> – Optional trunk lean tilt in degrees from vertical.</p></li>
+        <li><p><strong>lean_az_deg</strong> – Optional lean/felling azimuth in degrees CW from North (<code class="docutils literal notranslate"><span class="pre">0=+Y</span></code>, <code class="docutils literal notranslate"><span class="pre">90=+X</span></code>).</p></li>
+        <li><p><strong>zone</strong> – Optional Permaculture Zone (<code class="docutils literal notranslate"><span class="pre">&quot;Zone</span> <span class="pre">0&quot;</span></code> through <code class="docutils literal notranslate"><span class="pre">&quot;Zone</span> <span class="pre">5&quot;</span></code>) or sub-zone label.</p></li>
+        <li><p><strong>property_id</strong> – Optional managed property slug (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;hideaway&quot;</span></code>).</p></li>
+        <li><p><strong>source</strong> – Provenance tag (<code class="docutils literal notranslate"><span class="pre">&quot;survey&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lidar_chm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;aerial&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;design&quot;</span></code>).</p></li>
+        <li><p><strong>note</strong> – Human-readable field or design note.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.tree_id">
+        <span class="sig-name descname"><span class="pre">tree_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.tree_id" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.x_m">
+        <span class="sig-name descname"><span class="pre">x_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.x_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.y_m">
+        <span class="sig-name descname"><span class="pre">y_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.y_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.height_m">
+        <span class="sig-name descname"><span class="pre">height_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.height_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.crown_radius_m">
+        <span class="sig-name descname"><span class="pre">crown_radius_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.crown_radius_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.species">
+        <span class="sig-name descname"><span class="pre">species</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'sitka_spruce'</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.species" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.status">
+        <span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'existing'</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.status" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.lean_deg">
+        <span class="sig-name descname"><span class="pre">lean_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.lean_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.lean_az_deg">
+        <span class="sig-name descname"><span class="pre">lean_az_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.lean_az_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.zone">
+        <span class="sig-name descname"><span class="pre">zone</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.zone" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.property_id">
+        <span class="sig-name descname"><span class="pre">property_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.property_id" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.source">
+        <span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'survey'</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.source" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.note">
+        <span class="sig-name descname"><span class="pre">note</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.note" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeSpec.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ground_z_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeSpec.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize the specimen with resolved ground elevation to JSON-safe dict.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>ground_z_m</strong> – Ground elevation in SI metres at <code class="docutils literal notranslate"><span class="pre">(x_m,</span> <span class="pre">y_m)</span></code>.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary suitable for <code class="docutils literal notranslate"><span class="pre">trees_meta.json</span></code> and <code class="docutils literal notranslate"><span class="pre">group.ext[&quot;fabrica_trees&quot;]</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.tree_instance_transform">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">tree_instance_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeSpec" title="phiarchitect.fabrica.botany.TreeSpec"><span class="pre">TreeSpec</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground_z_fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.tree_instance_transform" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute isotropic instance transform <code class="docutils literal notranslate"><span class="pre">(tx,</span> <span class="pre">ty,</span> <span class="pre">tz,</span> <span class="pre">rot_rad,</span> <span class="pre">sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>spec</strong> – Specimen specification.</p></li>
+        <li><p><strong>ground_z_fn</strong> – Optional callback returning ground Z (metres) for <code class="docutils literal notranslate"><span class="pre">(x_m,</span> <span class="pre">y_m)</span></code>.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>7-tuple <code class="docutils literal notranslate"><span class="pre">(tx_m,</span> <span class="pre">ty_m,</span> <span class="pre">tz_m,</span> <span class="pre">rot_rad,</span> <span class="pre">sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code> ready for GPU instancing
+        or IngeTrazo <code class="docutils literal notranslate"><span class="pre">Group.xform</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">TreeMeshData</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData" title="Link to this definition">¶</a></dt>
+        <dd><p>Flat triangle, normal, RGBA color, UV, material-slot, and ink-edge container.</p>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.pos">
+        <span class="sig-name descname"><span class="pre">pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.pos" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.nrm">
+        <span class="sig-name descname"><span class="pre">nrm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.nrm" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.col">
+        <span class="sig-name descname"><span class="pre">col</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.col" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.uv">
+        <span class="sig-name descname"><span class="pre">uv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.uv" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.mat_ids">
+        <span class="sig-name descname"><span class="pre">mat_ids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.mat_ids" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.edge_pos">
+        <span class="sig-name descname"><span class="pre">edge_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.edge_pos" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.add_tri">
+        <span class="sig-name descname"><span class="pre">add_tri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_rgba</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">n0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uv0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uv1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uv2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mat_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.add_tri" title="Link to this definition">¶</a></dt>
+        <dd><p>Append one triangle with explicit or auto-computed outward face normal.</p>
+        </dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.add_edge">
+        <span class="sig-name descname"><span class="pre">add_edge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.add_edge" title="Link to this definition">¶</a></dt>
+        <dd><p>Append one architectural ink contour edge segment.</p>
+        </dd></dl>
+
+        <dl class="py property">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.tri_count">
+        <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tri_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.tri_count" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the number of triangles in the prototype.</p>
+        </dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.unpaired_edge_count">
+        <span class="sig-name descname"><span class="pre">unpaired_edge_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.unpaired_edge_count" title="Link to this definition">¶</a></dt>
+        <dd><p>Verify 2-manifold closed-solid topology via directed half-edge pairing.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>tol</strong> – Decimal precision digits for vertex coordinate quantization.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Number of unpaired directed half-edges (<code class="docutils literal notranslate"><span class="pre">0</span></code> means strictly watertight).</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.TreeMeshData.to_web_component_dict">
+        <span class="sig-name descname"><span class="pre">to_web_component_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_uv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.TreeMeshData.to_web_component_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize prototype buffers to compact rounded JSON arrays for WebGL2.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.build_approach_b_maquette">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">build_approach_b_maquette</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><span class="pre">TreeMeshData</span></a></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.build_approach_b_maquette" title="Link to this definition">¶</a></dt>
+        <dd><p>Build a strictly watertight (unpaired == 0) Approach B contour-wafer maquette.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>species</strong> – Species slug in <a class="reference internal" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="phiarchitect.fabrica.botany.SPECIES_CATALOG"><code class="xref py py-data docutils literal notranslate"><span class="pre">SPECIES_CATALOG</span></code></a>.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeMeshData</span></code></a> containing closed trunk, limbs, and contour wafers.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.build_approach_c_sprigs">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">build_approach_c_sprigs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">density_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><span class="pre">TreeMeshData</span></a></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.build_approach_c_sprigs" title="Link to this definition">¶</a></dt>
+        <dd><p>Build an Approach C GPU-instanced botanical prototype (trunk + limbs + sprig cards).</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>species</strong> – Species slug in <a class="reference internal" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="phiarchitect.fabrica.botany.SPECIES_CATALOG"><code class="xref py py-data docutils literal notranslate"><span class="pre">SPECIES_CATALOG</span></code></a>.</p></li>
+        <li><p><strong>density_scale</strong> – Multiplier for foliage card density (<code class="docutils literal notranslate"><span class="pre">1.0</span></code> for real-time WebGL2,
+        <code class="docutils literal notranslate"><span class="pre">2.4</span></code> for Approach D Blender Cycles heroes).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeMeshData</span></code></a> with bark geometry (<code class="docutils literal notranslate"><span class="pre">uv=(0,0)</span></code>) and alpha-mapped foliage cards.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.build_approach_d_hero">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">build_approach_d_hero</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><span class="pre">TreeMeshData</span></a></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.build_approach_d_hero" title="Link to this definition">¶</a></dt>
+        <dd><p>Build a dense Approach D botanical hero prototype for Blender Cycles swaps.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>species</strong> – Species slug in <a class="reference internal" href="#phiarchitect.fabrica.botany.SPECIES_CATALOG" title="phiarchitect.fabrica.botany.SPECIES_CATALOG"><code class="xref py py-data docutils literal notranslate"><span class="pre">SPECIES_CATALOG</span></code></a>.</p></li>
+        <li><p><strong>variant</strong> – Deterministic variant index (<code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>High-detail <a class="reference internal" href="#phiarchitect.fabrica.botany.TreeMeshData" title="phiarchitect.fabrica.botany.TreeMeshData"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeMeshData</span></code></a> with dense limbs and 220+ sprig cards.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.generate_coastal_foliage_atlas">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">generate_coastal_foliage_atlas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tile_px</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">512</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.generate_coastal_foliage_atlas" title="Link to this definition">¶</a></dt>
+        <dd><p>Render the 3x2 Coastal Oregon RGBA foliage sprite atlas with RGB alpha dilation.</p>
+        <dl class="simple">
+        <dt>Tiles (WebGL UV <code class="docutils literal notranslate"><span class="pre">v=0</span></code> bottom, <code class="docutils literal notranslate"><span class="pre">v=1</span></code> top):</dt><dd><ul class="simple">
+        <li><p>Top row (<code class="docutils literal notranslate"><span class="pre">v=0.5..1.0</span></code>): <code class="docutils literal notranslate"><span class="pre">sitka_spruce</span></code>, <code class="docutils literal notranslate"><span class="pre">western_hemlock</span></code>, <code class="docutils literal notranslate"><span class="pre">shore_pine</span></code></p></li>
+        <li><p>Bottom row (<code class="docutils literal notranslate"><span class="pre">v=0.0..0.5</span></code>): <code class="docutils literal notranslate"><span class="pre">red_alder</span></code>, <code class="docutils literal notranslate"><span class="pre">pacific_rhododendron</span></code>, <code class="docutils literal notranslate"><span class="pre">fruit_orchard</span></code></p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>out_path</strong> – Output <code class="docutils literal notranslate"><span class="pre">.webp</span></code> or <code class="docutils literal notranslate"><span class="pre">.png</span></code> path.</p></li>
+        <li><p><strong>tile_px</strong> – Final tile size in pixels (rendered at 2x supersampling then downsampled).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Resolved output <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.botany.detect_trees_from_chm">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.botany.</span></span><span class="sig-name descname"><span class="pre">detect_trees_from_chm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chm_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin_easting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin_northing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">utm_e0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">utm_n1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_size_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_height_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_spacing_px</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_trees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">800</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'lidar'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#phiarchitect.fabrica.botany.TreeSpec" title="phiarchitect.fabrica.botany.TreeSpec"><span class="pre">TreeSpec</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.botany.detect_trees_from_chm" title="Link to this definition">¶</a></dt>
+        <dd><p>Detect individual tree crowns from a 1 m LiDAR Canopy Height Model (<code class="docutils literal notranslate"><span class="pre">DSM</span> <span class="pre">-</span> <span class="pre">DTM</span></code>).</p>
+        <p>Pure-NumPy morphological maximum detector (zero SciPy dependency) estimating each
+        tree’s local datum coordinates, height, crown radius, and coastal Oregon species
+        class from height profile.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>chm_m</strong> – 2D NumPy array of canopy heights in SI metres (row 0 = northmost <code class="docutils literal notranslate"><span class="pre">utm_n1</span></code>).</p></li>
+        <li><p><strong>origin_easting</strong> – Local site datum origin UTM Easting (m).</p></li>
+        <li><p><strong>origin_northing</strong> – Local site datum origin UTM Northing (m).</p></li>
+        <li><p><strong>utm_e0</strong> – Western raster edge UTM Easting (m).</p></li>
+        <li><p><strong>utm_n1</strong> – Northern raster edge UTM Northing (m).</p></li>
+        <li><p><strong>pixel_size_m</strong> – Ground sampling distance in metres per pixel (default <code class="docutils literal notranslate"><span class="pre">1.0</span></code>).</p></li>
+        <li><p><strong>exclude_mask</strong> – Optional boolean array (same shape as <code class="docutils literal notranslate"><span class="pre">chm_m</span></code>) where <code class="docutils literal notranslate"><span class="pre">True</span></code>
+        pixels (e.g., dilated building footprints and road ROW) are suppressed.</p></li>
+        <li><p><strong>min_height_m</strong> – Minimum canopy peak height to register a tree (metres).</p></li>
+        <li><p><strong>min_spacing_px</strong> – Local-maximum window radius in pixels (default <code class="docutils literal notranslate"><span class="pre">5</span></code> -&gt; 11x11 window).</p></li>
+        <li><p><strong>max_trees</strong> – Upper cap on returned trees (highest peaks kept first).</p></li>
+        <li><p><strong>id_prefix</strong> – Identifier prefix for generated <a class="reference internal" href="#phiarchitect.fabrica.botany.TreeSpec" title="phiarchitect.fabrica.botany.TreeSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeSpec</span></code></a> entries.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of <a class="reference internal" href="#phiarchitect.fabrica.botany.TreeSpec" title="phiarchitect.fabrica.botany.TreeSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeSpec</span></code></a> sorted from tallest to shortest.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../atelier/index.html" title="phiarchitect.fabrica.atelier">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../ingetrazo_kit/index.html" title="phiarchitect.fabrica.ingetrazo_kit"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
+        <li><a href="../../../../../log/26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
+        <li><a href="../../../../../log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
+        <li><a href="../../../../../log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
+        <li><a href="../../../../../log/26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../tags/13x21-spirals.html">13x21-spirals</a></li>
+        <li><a href="../../../../../tags/90-deg-joinery.html">90-deg-joinery</a></li>
+        <li><a href="../../../../../tags/active-bending.html">active-bending</a></li>
+        <li><a href="../../../../../tags/aerial-tracing.html">aerial-tracing</a></li>
+        <li><a href="../../../../../tags/arborea-90.html">arborea-90</a></li>
+        <li><a href="../../../../../tags/architecture.html">architecture</a></li>
+        <li><a href="../../../../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../../../../../tags/botany.html">botany</a></li>
+        <li><a href="../../../../../tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="../../../../../tags/code-generation.html">code-generation</a></li>
+        <li><a href="../../../../../tags/corner-90.html">corner-90</a></li>
+        <li><a href="../../../../../tags/crossing-hubs.html">crossing-hubs</a></li>
+        <li><a href="../../../../../tags/dialogue.html">dialogue</a></li>
+        <li><a href="../../../../../tags/fabrica.html">fabrica</a></li>
+        <li><a href="../../../../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
+        <li><a href="../../../../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../../../../tags/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../tags/lidar.html">lidar</a></li>
+        <li><a href="../../../../../tags/lima.html">lima</a></li>
+        <li><a href="../../../../../tags/marion-county.html">marion-county</a></li>
+        <li><a href="../../../../../tags/mcp.html">mcp</a></li>
+        <li><a href="../../../../../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../../../../../tags/mount-angel.html">mount-angel</a></li>
+        <li><a href="../../../../../tags/notched-connectors.html">notched-connectors</a></li>
+        <li><a href="../../../../../tags/philomath.html">philomath</a></li>
+        <li><a href="../../../../../tags/phyllo-bend.html">phyllo-bend</a></li>
+        <li><a href="../../../../../tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
+        <li><a href="../../../../../tags/phyllo-node-kit.html">phyllo-node-kit</a></li>
+        <li><a href="../../../../../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
+        <li><a href="../../../../../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../../../../../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../../../../../tags/site-planning.html">site-planning</a></li>
+        <li><a href="../../../../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
+        <li><a href="../../../../../tags/tree-columns.html">tree-columns</a></li>
+        <li><a href="../../../../../tags/vertex-90.html">vertex-90</a></li>
+        <li><a href="../../../../../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../tags/yachats.html">yachats</a></li>
+        <li><a href="../../../../../tags/zero-hardware.html">zero-hardware</a></li>
+        <li><a href="../../../../../tags/zero-waste.html">zero-waste</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../categories/architecture.html">architecture</a></li>
+        <li><a href="../../../../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../../../../categories/botany.html">botany</a></li>
+        <li><a href="../../../../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
+        <li><a href="../../../../../categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="../../../../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../../../../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../categories/initialization.html">initialization</a></li>
+        <li><a href="../../../../../categories/lessons-learned.html">lessons-learned</a></li>
+        <li><a href="../../../../../categories/lidar.html">lidar</a></li>
+        <li><a href="../../../../../categories/process.html">process</a></li>
+        <li><a href="../../../../../categories/site-planning.html">site-planning</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../types/gallery.html">gallery</a></li>
+        <li><a href="../../../../../types/lesson.html">lesson</a></li>
+        <li><a href="../../../../../types/log.html">log</a></li>
+        <li><a href="../../../../../types/project.html">project</a></li>
+        <li><a href="../../../../../types/role.html">role</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../../../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../../../../glossary.html"  >Glossary</a></li>
+        <li><a href="../../../../../connect.html"  >Connect</a></li>
+        <li><a href="../../../../../todos/index.html"  >Todos</a></li>
+        <li><a href="../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../_static/documentation_options.js?v=938c9ccc"></script>
+  <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

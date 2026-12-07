@@ -1,36 +1,60 @@
 :site_title: Fabrica
+:type: project
+:kinds: Anchors
+:topics: Architecture, BIM / CAD, CNC Timber
+:github_url: https://github.com/phiarchitect/fabrica
+:card_image: _static/medallion.svg
+:subtitle: Grounded craft and executable architecture - from survey datum to buildable assemblies
+:description: Grounded AI-augmented architectural workshop of phi ARCHITECT - uniting Engelbart's Augmented Architect roles, building codes, IngeTrazo BIM/IFC, CNC timber tectonics, and a live 14-lesson craft ledger.
 
 .. container:: author-overline
 
-   phi ARCHITECT • instrumental anchor for AI architecture
+   `phi ARCHITECT <https://phiarchitect.com>`_ • instrumental anchor for AI architecture
 
 =======
 Fabrica
 =======
 
+.. image:: _static/medallion.svg
+   :alt: Fabrica Medallion - Framing Square, 90-Degree Cellular Lattice and 3-4-5 Proof
+   :class: repo-medallion-hero
+
 .. include:: intro.rst
 
-Core Pillars
-------------
+Studio Structure
+----------------
 
-- **The Instrumental Anchor** (:doc:`lessons/index`) — Captures repeatable processes, verification gates, anti-patterns, and buildable craft vocabulary distilled from real design and analysis projects (``mountangel``, ``GOR-9``, ``maker``, and future commissions).
-- **The Augmented Architect Workshop** (:doc:`workshop/index`) — Voice-first human–clerk collaboration across five specialized architectural clerk roles mapped directly to Engelbart's 1962 framework.
-- **Trades, Codes & BIM/IFC Rigor** — Standard construction divisions (``TradeDivision``), traceable code requirements (``DesignRequirement``), and watertight ``unpaired == 0`` assemblies compiled into **IngeTrazo** and **FreeCAD / Maker**.
-- **Twin-Anchor Synthesis** — Paired with theoretical anchor `phiarchitect/holonica <https://github.com/phiarchitect/holonica>`_: explore first-principles living systems and new architectural language in ``holonica``, and distill battle-tested methods and buildable craft here in ``fabrica``.
+.. collection::
+   :layout: cards
+
+   workshop/index
+   lessons/index
+   gallery/index
+   modules/index
+   log/index
+
+Recent Dispatches
+-----------------
+
+.. collection::
+   :type: log
+   :sort: date
+   :reverse:
+   :limit: 3
 
 .. toctree::
    :hidden:
    :maxdepth: 2
 
-   about/index
    workshop/index
    lessons/index
-   usage/index
    gallery/index
-   demos/index
    log/index
    modules/index
+   about/index
+   usage/index
+   demos/index
    glossary
-   changelog
    connect
    todos/index
+   changelog

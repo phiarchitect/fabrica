@@ -1,13 +1,14 @@
 :type: lesson
 :order: 4
 :kicker: GOR-9 · Docent & Manual Clerk
-:description: Compile native CAD/BIM models, live viewport updates, and zero-install WebGL2 inspection bundles from one authoritative Python scene graph.
+:excerpt: Emit native CAD/BIM models, live MCP reloads, and browser WebGL2 bundles from one authoritative Python scene graph.
+:card_image: _static/diagrams/role_docent_manual.svg
 
 ========================
 Single-Graph Dual Output
 ========================
 
-.. rubric:: One Authoritative Parametric Scene Graph Driving Native CAD and Browser Inspection
+.. rubric:: One Python Graph. Native CAD and Live Web in Sync.
 
 .. container:: spec-list
 
@@ -18,7 +19,10 @@ Single-Graph Dual Output
       :doc:`Docent & Manual Clerk </workshop/docent-manual>`
 
    **Process Rule**
-      Compile native CAD/BIM geometry, live viewport updates, and zero-install WebGL2 inspection bundles from one single-source Python scene graph.
+      Author one modular Python scene graph emitting native IngeTrazo (``.igz`` / ``.obj``), live MCP updates, and zero-install WebGL2 viewers.
 
-   **Vocabulary Contributed**
+   **Verification Gate**
+      Single-command regeneration producing synchronized native and web outputs.
+
+   **Vocabulary**
       *Design Manual* · *Dual-Output Scene Graph* · *Live Bridge Reload*

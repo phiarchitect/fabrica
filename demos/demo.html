@@ -7,15 +7,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Demo — Fabrica • phi ARCHITECT</title>
+  <title>Fabrica Core CLI Demo — Fabrica • phi ARCHITECT</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://phiarchitect.github.io/fabrica/demos/demo.html" />
-  <meta name="description" content="Semantic digital library and exact geometric reconstructions for Fabrica (phi ARCHITECT)." />
+  <meta name="description" content="End-to-end demonstration script exercising Fabrica’s workshop roles, trade divisions, lessons ledger, and architectural requirement briefs." />
   <meta property="og:site_name" content="phi ARCHITECT" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Demo — Fabrica • phi ARCHITECT" />
-  <meta property="og:description" content="Semantic digital library and exact geometric reconstructions for Fabrica (phi ARCHITECT)." />
+  <meta property="og:title" content="Fabrica Core CLI Demo — Fabrica • phi ARCHITECT" />
+  <meta property="og:description" content="End-to-end demonstration script exercising Fabrica’s workshop roles, trade divisions, lessons ledger, and architectural requirement briefs." />
   <meta property="og:url" content="https://phiarchitect.github.io/fabrica/demos/demo.html" />
   <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -23,8 +23,8 @@
   <meta property="og:image:height" content="640" />
   <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Demo — Fabrica • phi ARCHITECT" />
-  <meta name="twitter:description" content="Semantic digital library and exact geometric reconstructions for Fabrica (phi ARCHITECT)." />
+  <meta name="twitter:title" content="Fabrica Core CLI Demo — Fabrica • phi ARCHITECT" />
+  <meta name="twitter:description" content="End-to-end demonstration script exercising Fabrica’s workshop roles, trade divisions, lessons ledger, and architectural requirement briefs." />
   <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,14 +36,14 @@
   <link rel="stylesheet" type="text/css" href="../_static/css/geometor-svg.css?v=3b7c6bb1" />
   <link rel="stylesheet" type="text/css" href="../_static/css/image_lightbox.css?v=36039985" />
   <link rel="stylesheet" href="../_static/css/print.css" type="text/css" media="print" />
-  <link rel="icon" href="../_static/favicon.ico" />
+  <link rel="icon" href="../_static/logo.png" />
 </head>
 
 <body class="book-theme-classical-serif">
   <header>
     <div class="logo">
       <a href="../index.html" title="Home">
-        <img src="../_static/logo.png" class="logo" alt="PHI ARCHITECT fabrica"/>
+        <img src="../_static/medallion.svg" class="logo" alt="PHI ARCHITECT fabrica"/>
         <div class="org-repo">
           <span class="org">PHI ARCHITECT</span>
           <span class="sep" aria-hidden="true">&bull;</span>
@@ -56,19 +56,10 @@
       <label for="nav-Header-toggle" >Header</label>
       <ul>
         <li>
-          <a href="../about/index.html"  >About</a>
-        </li>
-        <li>
           <a href="../workshop/index.html"  >Workshop</a>
         </li>
         <li>
           <a href="../lessons/index.html"  >Lessons</a>
-        </li>
-        <li>
-          <a href="../usage/index.html"  >Usage</a>
-        </li>
-        <li>
-          <a href="index.html" class="is-active" aria-selected="true" >Demos</a>
         </li>
         <li>
           <a href="../gallery/index.html"  >Gallery</a>
@@ -78,6 +69,9 @@
         </li>
         <li>
           <a href="../modules/index.html"  >Modules</a>
+        </li>
+        <li>
+          <a href="../about/index.html"  >About</a>
         </li>
       </ul>
     </nav>
@@ -90,7 +84,7 @@
           <nav class="book-breadcrumbs" aria-label="Breadcrumb">
             <a class="book-section-home-link" href="index.html">Demos</a>
             <span class="book-crumb-sep" aria-hidden="true">/</span>
-            <span class="book-crumb-current" aria-current="page">Demo</span>
+            <span class="book-crumb-current" aria-current="page">Fabrica Core CLI Demo</span>
           </nav>
         </div>
         <div class="book-header-nav">
@@ -100,13 +94,14 @@
           <div class="book-nav-center">
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="../log/index.html" title="Log"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="../glossary.html" title="Glossary"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </header>
       <div class="content body book-content" role="main">
-        <section class="level-1" id="demo">
-        <h1>Demo<a class="headerlink" href="#demo" title="Link to this heading">¶</a></h1>
+        <section class="level-1" id="fabrica-core-cli-demo">
+        <h1>Fabrica Core CLI Demo<a class="headerlink" href="#fabrica-core-cli-demo" title="Link to this heading">¶</a></h1>
+        <p class="rubric">Executable Walkthrough of <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica</span></code></p>
         <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Runnable demonstration of a grounded ``phiarchitect.fabrica`` project brief."""</span>
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -218,7 +213,7 @@
             <a class="book-toc-link" href="index.html">Demos</a>
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="../log/index.html" title="Log"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="../glossary.html" title="Glossary"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </footer>
@@ -246,11 +241,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
         <li><a href="../log/26.340-154000/index.html">From Mount Angel to North Yachats: 8-Activity Site Architecture & Botanical Engine</a></li>
         <li><a href="../log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
         <li><a href="../log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
         <li><a href="../log/26.338-083500/index.html">Phyllo Crossing Tectonics: Vertical Interlocking Ribs vs. Short Struts & Exact-Angle Hubs</a></li>
-        <li><a href="../log/26.338-043000/index.html">Active-Bent Geodesic Ribbons (PHYLLO-BEND) & Flared Tree-Columns (ARBOREA-90)</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -259,10 +254,12 @@
         <li><a href="../tags/13x21-spirals.html">13x21-spirals</a></li>
         <li><a href="../tags/90-deg-joinery.html">90-deg-joinery</a></li>
         <li><a href="../tags/active-bending.html">active-bending</a></li>
+        <li><a href="../tags/aerial-tracing.html">aerial-tracing</a></li>
         <li><a href="../tags/arborea-90.html">arborea-90</a></li>
         <li><a href="../tags/architecture.html">architecture</a></li>
         <li><a href="../tags/behind-the-scenes.html">behind-the-scenes</a></li>
         <li><a href="../tags/botany.html">botany</a></li>
+        <li><a href="../tags/building-refinement.html">building-refinement</a></li>
         <li><a href="../tags/code-generation.html">code-generation</a></li>
         <li><a href="../tags/corner-90.html">corner-90</a></li>
         <li><a href="../tags/crossing-hubs.html">crossing-hubs</a></li>
@@ -274,6 +271,7 @@
         <li><a href="../tags/init.html">init</a></li>
         <li><a href="../tags/lidar.html">lidar</a></li>
         <li><a href="../tags/lima.html">lima</a></li>
+        <li><a href="../tags/marion-county.html">marion-county</a></li>
         <li><a href="../tags/mcp.html">mcp</a></li>
         <li><a href="../tags/mobile-gallery.html">mobile-gallery</a></li>
         <li><a href="../tags/mount-angel.html">mount-angel</a></li>
@@ -308,6 +306,7 @@
         <li><a href="../categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../categories/initialization.html">initialization</a></li>
         <li><a href="../categories/lessons-learned.html">lessons-learned</a></li>
+        <li><a href="../categories/lidar.html">lidar</a></li>
         <li><a href="../categories/process.html">process</a></li>
         <li><a href="../categories/site-planning.html">site-planning</a></li>
       </ul>
@@ -315,8 +314,10 @@
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../types/gallery.html">gallery</a></li>
         <li><a href="../types/lesson.html">lesson</a></li>
         <li><a href="../types/log.html">log</a></li>
+        <li><a href="../types/project.html">project</a></li>
         <li><a href="../types/role.html">role</a></li>
       </ul>
     </aside>
@@ -324,6 +325,8 @@
   <footer>
     <div class="footer-nav">
       <ul>
+        <li><a href="../usage/index.html"  >Usage</a></li>
+        <li><a href="index.html" class="is-active" aria-selected="true" >Demos</a></li>
         <li><a href="../glossary.html"  >Glossary</a></li>
         <li><a href="../connect.html"  >Connect</a></li>
         <li><a href="../todos/index.html"  >Todos</a></li>

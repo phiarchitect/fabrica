@@ -1,13 +1,18 @@
 :type: role
 :order: 4
 :kicker: Clerk Role IV · Loci [1a16], [3b10t]
-:description: Runs heliodon solar and glare studies, Red Poché section cuts, and locked QHD camera suites for visual clash verification.
+:excerpt: Runs seasonal heliodon sun studies, Red Poché sections, and locked QHD camera sweeps for visual clash verification.
+:card_image: _static/diagrams/role_lighting_photography.svg
 
 ============================
 Lighting & Photography Clerk
 ============================
 
-.. rubric:: Daylight Analysis, Red Poché Sections & Locked Camera Suites
+.. rubric:: Locked Cameras. True Sun. Clean Sections.
+
+.. image:: /_static/diagrams/role_lighting_photography.svg
+   :alt: Lighting and Photography Heliodon Arcs and Section Plane
+   :align: center
 
 .. container:: spec-list
 
@@ -15,7 +20,7 @@ Lighting & Photography Clerk
       ``[1a16]``, ``[3b10t]``
 
    **Responsibility**
-      Run seasonal heliodon solar and glare studies, Red Poché architectural section cuts, and repeatable locked QHD camera suites.
+      Run seasonal heliodon solar studies, Red Poché architectural sections, and repeatable QHD camera suites.
 
    **Verification Gate**
-      Visual clash review verified across locked orthographic, section, and solstice/equinox sun viewpoints.
+      Visual clash audit cleared across locked orthographic, section, and solstice/equinox views.

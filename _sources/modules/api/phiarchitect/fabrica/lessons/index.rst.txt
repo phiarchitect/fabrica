@@ -1,0 +1,97 @@
+phiarchitect.fabrica.lessons
+============================
+
+.. py:module:: phiarchitect.fabrica.lessons
+
+.. autoapi-nested-parse::
+
+   Distilled process patterns and lessons learned from real design & analysis projects.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.lessons.LESSONS_LEDGER
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.lessons.ProcessLesson
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.lessons.lessons_for_project
+
+
+Module Contents
+---------------
+
+.. py:class:: ProcessLesson
+
+   Reusable instrumental lesson captured from a design or analysis project.
+
+   :ivar slug: Short stable identifier for cross-referencing in specs and logs.
+   :ivar title: Concise imperative summary of the lesson.
+   :ivar source_project: Origin repository or commission (e.g. ``"phiarchitect/mountangel"``).
+   :ivar clerk_role: Primary atelier clerk role slug owning this practice.
+   :ivar process_rule: Actionable standard procedure to adopt in future projects.
+   :ivar anti_pattern: Fragile habit or failure mode this lesson eliminates.
+   :ivar vocabulary_terms: Shared terms introduced or sharpened by this lesson.
+   :ivar verification_gate: Concrete check proving the lesson was applied.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: source_project
+      :type:  str
+
+
+   .. py:attribute:: clerk_role
+      :type:  str
+
+
+   .. py:attribute:: process_rule
+      :type:  str
+
+
+   .. py:attribute:: anti_pattern
+      :type:  str
+
+
+   .. py:attribute:: vocabulary_terms
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: verification_gate
+      :type:  str
+
+
+.. py:data:: LESSONS_LEDGER
+   :type:  tuple[ProcessLesson, ...]
+
+.. py:function:: lessons_for_project(source_project: str) -> list[ProcessLesson]
+
+   Return all recorded lessons originating from a given project slug or substring.
+
+   :param source_project: Project identifier or substring (case-insensitive).
+
+   :returns: List of matching :class:`ProcessLesson` records.
+
+
