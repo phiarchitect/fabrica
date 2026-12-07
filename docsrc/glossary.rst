@@ -1,5 +1,7 @@
 :navigation: footer
-:order: 10
+:order: 30
+:nav_title: Glossary
+:excerpt: Canonical craft vocabulary for Fabrica - Working Point datums, Hermeticity Gates, Design Manuals, and 90-degree shear webs.
 
 ========
 Glossary

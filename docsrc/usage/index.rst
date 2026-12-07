@@ -1,11 +1,16 @@
-:navigation: header
-:order: 20
+:navigation: footer
+:order: 10
+:nav_title: Usage
+:excerpt: Python 3.13 CLI commands, demo runner, and verification gates for inspecting roles, trades, lessons, and building Fabrica docs.
+:card_image: _static/diagrams/section_demos.svg
 
 =====
 Usage
 =====
 
-Inspect the ``fabrica`` workshop roles, standard construction trade divisions, or run the local test and documentation suite on Python 3.13:
+.. rubric:: Run the CLI. Verify Every Gate.
+
+Inspect roles, trade divisions, and the 14-lesson ledger on Python 3.13:
 
 .. code-block:: bash
 

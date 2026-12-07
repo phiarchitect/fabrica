@@ -3,6 +3,8 @@
 :type: log
 :categories: initialization
 :tags: init, fabrica, architecture
+:card_image: _static/medallion.svg
+:excerpt: Established phiarchitect/fabrica as the grounded AI architecture workshop paired with speculative living-systems sibling Holonica.
 
 ===============================
 Initialize Fabrica & Twin Split

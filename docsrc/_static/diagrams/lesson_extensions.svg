@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400" class="euclid-graphic fabrica-plate" role="img" aria-label="IngeTrazo Extension API 2 Plugin Architecture">
+  <style>
+    .fabrica-plate {
+      --pl-bg: #0d1017; --pl-fg: #eef2f7;
+      --pl-det: #8e9db2; --pl-scaf: #334155; --pl-gold: #d4af37;
+    }
+    @media (prefers-color-scheme: light) {
+      .fabrica-plate {
+        --pl-bg: #f8f5ee; --pl-fg: #181c24;
+        --pl-det: #556173; --pl-scaf: #cbd5e1; --pl-gold: #b07f10;
+      }
+    }
+    body.light-mode .fabrica-plate {
+      --pl-bg: #f8f5ee; --pl-fg: #181c24;
+      --pl-det: #556173; --pl-scaf: #cbd5e1; --pl-gold: #b07f10;
+    }
+  </style>
+  <rect width="320" height="200" fill="var(--pl-bg, #0d1017)"/>
+  <g class="layer-scaffold" stroke="var(--pl-scaf, #334155)" stroke-width="0.65" stroke-linecap="round" fill="none" opacity="0.55">
+    <line x1="40.00" y1="14.00" x2="40.00" y2="186.00"/>
+    <line x1="80.00" y1="14.00" x2="80.00" y2="186.00"/>
+    <line x1="120.00" y1="14.00" x2="120.00" y2="186.00"/>
+    <line x1="160.00" y1="14.00" x2="160.00" y2="186.00"/>
+    <line x1="200.00" y1="14.00" x2="200.00" y2="186.00"/>
+    <line x1="240.00" y1="14.00" x2="240.00" y2="186.00"/>
+    <line x1="280.00" y1="14.00" x2="280.00" y2="186.00"/>
+    <line x1="14.00" y1="40.00" x2="306.00" y2="40.00"/>
+    <line x1="14.00" y1="80.00" x2="306.00" y2="80.00"/>
+    <line x1="14.00" y1="120.00" x2="306.00" y2="120.00"/>
+    <line x1="14.00" y1="160.00" x2="306.00" y2="160.00"/>
+  </g>
+  <g class="layer-detail" stroke="var(--pl-det, #8e9db2)" stroke-width="1.05" stroke-linecap="round" fill="none" opacity="0.85">
+    <line x1="12.00" y1="12.00" x2="308.00" y2="12.00"/>
+    <line x1="308.00" y1="12.00" x2="308.00" y2="188.00"/>
+    <line x1="308.00" y1="188.00" x2="12.00" y2="188.00"/>
+    <line x1="12.00" y1="188.00" x2="12.00" y2="12.00"/>
+    <line x1="50.00" y1="86.00" x2="94.00" y2="86.00"/>
+    <line x1="94.00" y1="86.00" x2="94.00" y2="114.00"/>
+    <line x1="94.00" y1="114.00" x2="50.00" y2="114.00"/>
+    <line x1="50.00" y1="114.00" x2="50.00" y2="86.00"/>
+    <line x1="226.00" y1="86.00" x2="270.00" y2="86.00"/>
+    <line x1="270.00" y1="86.00" x2="270.00" y2="114.00"/>
+    <line x1="270.00" y1="114.00" x2="226.00" y2="114.00"/>
+    <line x1="226.00" y1="114.00" x2="226.00" y2="86.00"/>
+    <line x1="138.00" y1="18.00" x2="182.00" y2="18.00"/>
+    <line x1="182.00" y1="18.00" x2="182.00" y2="46.00"/>
+    <line x1="182.00" y1="46.00" x2="138.00" y2="46.00"/>
+    <line x1="138.00" y1="46.00" x2="138.00" y2="18.00"/>
+    <line x1="138.00" y1="154.00" x2="182.00" y2="154.00"/>
+    <line x1="182.00" y1="154.00" x2="182.00" y2="182.00"/>
+    <line x1="182.00" y1="182.00" x2="138.00" y2="182.00"/>
+    <line x1="138.00" y1="182.00" x2="138.00" y2="154.00"/>
+  </g>
+  <g class="layer-golden" stroke="var(--pl-gold, #d4af37)" stroke-width="1.45" stroke-linecap="round" fill="none" opacity="0.96">
+    <circle cx="160.00" cy="100.00" r="18.00" fill="none"/>
+    <line x1="126.56" y1="100.00" x2="94.00" y2="100.00"/>
+    <circle cx="72.00" cy="100.00" r="3.00" fill="none"/>
+    <circle cx="72.00" cy="100.00" r="1.35" fill="var(--pl-gold, #d4af37)"/>
+    <line x1="193.44" y1="100.00" x2="226.00" y2="100.00"/>
+    <circle cx="248.00" cy="100.00" r="3.00" fill="none"/>
+    <circle cx="248.00" cy="100.00" r="1.35" fill="var(--pl-gold, #d4af37)"/>
+    <line x1="160.00" y1="66.00" x2="160.00" y2="45.60"/>
+    <circle cx="160.00" cy="32.00" r="3.00" fill="none"/>
+    <circle cx="160.00" cy="32.00" r="1.35" fill="var(--pl-gold, #d4af37)"/>
+    <line x1="160.00" y1="134.00" x2="160.00" y2="154.40"/>
+    <circle cx="160.00" cy="168.00" r="3.00" fill="none"/>
+    <circle cx="160.00" cy="168.00" r="1.35" fill="var(--pl-gold, #d4af37)"/>
+  </g>
+  <g class="layer-primary" stroke="var(--pl-fg, #eef2f7)" stroke-width="1.9" stroke-linecap="round" fill="none" opacity="1.0">
+    <line x1="126.00" y1="66.00" x2="194.00" y2="66.00"/>
+    <line x1="194.00" y1="66.00" x2="194.00" y2="134.00"/>
+    <line x1="194.00" y1="134.00" x2="126.00" y2="134.00"/>
+    <line x1="126.00" y1="134.00" x2="126.00" y2="66.00"/>
+  </g>
+</svg>

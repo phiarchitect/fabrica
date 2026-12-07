@@ -1,3 +1,3 @@
-**Fabrica** is the grounded, real-world AI architecture workshop of **phi ARCHITECT** — bringing Douglas Engelbart's 1962 vision of the *Augmented Architect* (``AFOSR-3223``, ``[1a11]``–``[1a18]``) directly into today's construction trades, building codes, materials, **IngeTrazo** BIM/IFC modeling, and **FreeCAD / Maker** fabrication.
+.. rubric:: Grounded Craft. Executable Architecture.
 
-Unlike its speculative sibling `Holonica <https://phiarchitect.github.io/holonica/>`_ (which explores biomimetic living organisms free from conventional construction constraints), **Fabrica** stays squarely rooted in buildable craft: working-point survey datums, watertight 2-manifold assemblies, trade schedules, solar glare proofs, quantity takeoffs, and living Design Manuals.
+**Fabrica** brings Douglas Engelbart's *Augmented Architect* into real trades, codes, **IngeTrazo** BIM/IFC, and **FreeCAD / Maker** fabrication - anchored to `phiarchitect.com <https://phiarchitect.com>`_ and paired with speculative sibling `Holonica <https://phiarchitect.github.io/holonica/>`_.

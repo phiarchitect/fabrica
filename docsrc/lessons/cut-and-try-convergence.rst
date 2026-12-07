@@ -1,13 +1,14 @@
 :type: lesson
 :order: 2
 :kicker: Mount Angel · Master Builder Clerk
-:description: Resolve illegible or irregular existing geometry via multi-pass parametric test polygons over rotated grids rather than one-off coordinate guesses.
+:excerpt: Lock irregular existing geometry through rapid rotated parametric overlays instead of guessing coordinates in a GUI.
+:card_image: _static/diagrams/lesson_overlay.svg
 
 ===============================
 Cut-and-Try Overlay Convergence
 ===============================
 
-.. rubric:: Iterative Parametric Overlay Proofs Over Irregular Existing Geometry
+.. rubric:: Iterate Over Ink. Lock Geometry in Code.
 
 .. container:: spec-list
 
@@ -18,7 +19,10 @@ Cut-and-Try Overlay Convergence
       :doc:`Master Builder Clerk </workshop/master-builder>`
 
    **Process Rule**
-      Resolve illegible or irregular existing geometry via multi-pass parametric test polygons over rotated grids rather than one-off coordinate guesses.
+      Project parametric test polygons across rotated local grids until lines lock onto source ink, then rebuild 3D solids from code.
 
-   **Vocabulary Contributed**
+   **Verification Gate**
+      Approved overlay convergence proof prior to 3D extrusion.
+
+   **Vocabulary**
       *Cut-and-Try Loop* · *Executable Thought Structure*

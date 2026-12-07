@@ -4,7 +4,7 @@ Distills Mount Angel's isotropic ``R = 1, H = HR`` multi-resolution botanical pi
 into a pure SI-metre, site-independent module supporting:
 
 * **Approach B (``tree_b_*``)**: Strict 2-manifold (``unpaired == 0``) architectural
-  contour-wafer maquettes for native CAD (``.igz``/``.obj``), scaled sheets, and
+  contour-wafer maquettes for native CAD (``.igz`` and ``.obj``), scaled sheets, and
   WebGL2 Ghost mode.
 * **Approach C (``tree_c_*``)**: Lightweight 3D fluted trunks, branching limbs, and
   cupped/arched 4-triangle sprig cards sampling a procedural alpha-dilated foliage

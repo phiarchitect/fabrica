@@ -1,6 +1,7 @@
 :type: log
 :date: 26.339-074500
 :author: phi ARCHITECT
+:featured: 1
 :categories: process, augmented-architect, design-experiment
 :tags: timber-tectonics-2026, dialogue, behind-the-scenes, code-generation, mcp, visual-review, phyllo-notch-node, arborea-90
 :featured_image: _static/timber-tectonics-2026/phone/02_notched_node_exploded.png
