@@ -80,7 +80,7 @@ class SpeciesProfile:
 # 3 cols x 2 rows Coastal Oregon atlas (6 tiles -> clean 1024x682 or 1536x1024 WebP/PNG)
 # Plus 2x2 Willamette Valley compatibility layout.
 SPECIES_CATALOG: dict[str, SpeciesProfile] = {
-    # --- Pacific Northwest Coastal Oregon Pack (Yachats / Lincoln County) ---
+    # --- Pacific Northwest Coastal Oregon Pack ---
     "sitka_spruce": SpeciesProfile(
         slug="sitka_spruce",
         common_name="Sitka Spruce",
@@ -230,7 +230,7 @@ class TreeSpec:
     """Metric specification for one tree or shrub specimen on a site.
 
     Attributes:
-        tree_id: Stable specimen identifier (e.g. ``"hideaway-01"``, ``"lidar-042"``).
+        tree_id: Stable specimen identifier (e.g. ``"specimen-01"``, ``"lidar-042"``).
         x_m: Local site datum Easting in SI metres.
         y_m: Local site datum Northing in SI metres.
         height_m: Total specimen height from root collar to apex in SI metres.
@@ -240,7 +240,7 @@ class TreeSpec:
         lean_deg: Optional trunk lean tilt in degrees from vertical.
         lean_az_deg: Optional lean/felling azimuth in degrees CW from North (``0=+Y``, ``90=+X``).
         zone: Optional Permaculture Zone (``"Zone 0"`` through ``"Zone 5"``) or sub-zone label.
-        property_id: Optional managed property slug (e.g. ``"hideaway"``).
+        property_id: Optional parcel or site slug (e.g. ``"parcel-01"``).
         source: Provenance tag (``"survey"``, ``"lidar_chm"``, ``"aerial"``, ``"design"``).
         note: Human-readable field or design note.
     """

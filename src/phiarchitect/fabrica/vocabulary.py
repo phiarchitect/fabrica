@@ -70,7 +70,7 @@ class SiteDatum:
     (``+X = Plan East``, ``+Y = Plan North``, ``+Z = Up``).
 
     Attributes:
-        name: Human-readable working point label (e.g. ``"Yachats North WP #1"``).
+        name: Human-readable working point label (e.g. ``"Site Datum WP #1"``).
         lat_deg: Origin latitude in WGS84 decimal degrees.
         lon_deg: Origin longitude in WGS84 decimal degrees.
         utm_zone: UTM zone identifier (e.g. ``"10N"``).

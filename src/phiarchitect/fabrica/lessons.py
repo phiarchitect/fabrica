@@ -174,7 +174,7 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
         title=(
             "Fuse official taxlots, 1m bare-earth DTM/DSM LiDAR, and orthoimagery onto one datum"
         ),
-        source_project="phiarchitect/mountangel+phi-WORKS/manager",
+        source_project="phiarchitect/mountangel",
         clerk_role="arch-survey",
         process_rule=(
             "Project authoritative cadastral taxlot polygons, 1 m bare-earth DTM, highest-hit "

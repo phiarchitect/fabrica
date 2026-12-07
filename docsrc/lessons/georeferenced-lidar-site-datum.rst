@@ -1,6 +1,6 @@
 :type: lesson
 :order: 8
-:kicker: Mount Angel + Yachats · Surveyor Clerk
+:kicker: Mount Angel · Surveyor Clerk
 :excerpt: Fuse official county taxlots, 1 m bare-earth DTM/DSM LiDAR, and orthophotos onto one SI-metre UTM local datum.
 :card_image: _static/mount-angel-site/mount_angel_broad_site_analysis.png
 
@@ -13,7 +13,7 @@ Georeferenced LiDAR Site Datum
 .. container:: spec-list
 
    **Source Project**
-      Mount Angel Butte + North Yachats (``phi-WORKS/manager``)
+      Mount Angel Abbey Butte
 
    **Workshop Role**
       :doc:`Surveyor Clerk </workshop/surveyor>`

@@ -77,17 +77,17 @@ def test_approach_c_and_d_sprig_cards_have_uvs_and_density(species: str) -> None
 def test_isotropic_tree_transform_and_datum() -> None:
     """Tree instance transform respects isotropic HR scaling and pluggable ground callback."""
     datum = SiteDatum(
-        name="Yachats North WP #1",
-        lat_deg=44.32605,
-        lon_deg=-124.09870,
+        name="Site Datum WP #1",
+        lat_deg=45.0,
+        lon_deg=-123.0,
         utm_zone="10N",
-        utm_easting=412396.0,
-        utm_northing=4908674.0,
+        utm_easting=500000.0,
+        utm_northing=4983000.0,
     )
     assert datum.to_dict()["utm_zone"] == "10N"
 
     spec = TreeSpec(
-        tree_id="hideaway-01",
+        tree_id="specimen-01",
         x_m=12.5,
         y_m=-8.0,
         height_m=21.6,
