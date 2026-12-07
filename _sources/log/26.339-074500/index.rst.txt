@@ -43,19 +43,23 @@ Before walking through the eight stages, it helps to see the big picture of how 
      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
      const graphDef = `flowchart TD
        A["Architect<br/>Brief, Ideas &amp; Critique"]:::human
-       B["Code &amp; Constraints<br/>Python Geometry + Real-World Rules"]:::code
-       C["3D Model &amp; Renders<br/>Exact Meshes, Shadows &amp; Takeoffs"]:::render
-       D["Visual Review<br/>Agent Self-Check &amp; Human Eye"]:::check
+       subgraph AGENT ["Agent Iteration Loop"]
+         B["Code &amp; Constraints<br/>Python Geometry + Real-World Rules"]:::code
+         C["3D Model &amp; Renders<br/>Exact Meshes, Shadows &amp; Takeoffs"]:::render
+         D["Agent Self-Check<br/>Inspects Renders &amp; Gate Checks"]:::check
+         B --> C
+         C --> D
+         D -- "Fix &amp; Re-Run" --> B
+       end
        E["Live Publishing (MCP)<br/>Site, Logs &amp; Phone Deck"]:::mcp
        F["Full BIM &amp; CNC<br/>IngeTrazo &amp; FreeCAD"]:::cad
 
-       A --> B
-       B --> C
-       C --> D
-       D -- "Refine &amp; Iterate" --> A
-       D --> E
+       A -- "Direction &amp; Feedback" --> B
+       D -- "Ready for Review" --> A
+       A -- "Publish Milestone" --> E
        C -. "Graduate" .-> F
 
+       style AGENT fill:#16181c,stroke:#454b57,stroke-dasharray:4 4,color:#a8a296
        classDef human fill:#5b3d28,stroke:#e5b870,stroke-width:2px,color:#f5efe4
        classDef code fill:#252a33,stroke:#88a4c8,stroke-width:1.5px,color:#ece8df
        classDef render fill:#2d3129,stroke:#a8c686,stroke-width:1.5px,color:#ece8df
