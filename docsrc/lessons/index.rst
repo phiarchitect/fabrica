@@ -1,7 +1,7 @@
 :navigation: header
 :order: 20
 :nav_title: Lessons
-:excerpt: Fourteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, and Timber Tectonics.
+:excerpt: Sixteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, Studio, and Timber Tectonics.
 :card_image: _static/timber-tectonics-2026/render_09_zero_waste_nesting.png
 
 ===========================
@@ -10,7 +10,7 @@ Processes & Lessons Learned
 
 .. rubric:: Every Commission Leaves Stronger Rules Behind.
 
-Fourteen durable workflows, verification gates, and shared terms distilled from real projects (Engelbart C-Activity ``[3b10u]``) - mirrored 1:1 in :mod:`phiarchitect.fabrica.lessons`.
+Sixteen durable workflows, verification gates, and shared terms distilled from real projects (Engelbart C-Activity ``[3b10u]``) - mirrored 1:1 in :mod:`phiarchitect.fabrica.lessons`.
 
 .. collection::
    :type: lesson

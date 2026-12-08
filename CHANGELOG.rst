@@ -2,6 +2,16 @@
 Changelog
 =========
 
+0.2.1 (2026-12-07)
+------------------
+
+**added**
+
+- Expanded ``LESSONS_LEDGER`` from 14 to 16 instrumental process lessons in ``phiarchitect.fabrica.lessons`` with mirrored Sphinx lesson cards:
+  - ``remote-gpu-cycles-progressive-waves``: Direct-TCP ephemeral RTX 4090/5090 GPU rendering via ``studio remote``, container NVMe sync, OptiX GPU-only execution, binary-halving 30 fps slot grids, and remote Pod MP4 encoding.
+  - ``celestial-sky-split-camera-vs-gi``: Camera/Glossy vs. lifted Diffuse GI World shader split, Polaris-centered sidereal stars, perspective-projected drifting clouds, and 2–3 px OIDN-safe star cores.
+- Published dated studio dispatch ``docsrc/log/26.341-165500/index.rst`` documenting the Mount Angel Runpod RTX 4090 QHD production workflow with verified Midnight Stars and Dawn Clouds plates.
+
 0.2.0 (2026-12-06)
 ------------------
 

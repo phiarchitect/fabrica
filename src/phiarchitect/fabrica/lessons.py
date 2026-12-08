@@ -344,6 +344,73 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
             "multi-tab safety, and save/reopen persistence."
         ),
     ),
+    ProcessLesson(
+        slug="remote-gpu-cycles-progressive-waves",
+        title=(
+            "Offload QHD Cycles sequences to ephemeral Direct-TCP RTX GPUs with "
+            "binary-halving waves and remote MP4 encoding"
+        ),
+        source_project="phiarchitect/mountangel+photon-platform/studio",
+        clerk_role="arch-render",
+        process_rule=(
+            "Connect to ephemeral Runpod RTX 4090/5090 (or Vultr L40S) workers via Direct-TCP "
+            "SSH ('SSH over exposed TCP', never the PTY-only ssh.runpod.io proxy), sync minimal "
+            "~25 MB scene/script/audio payloads onto local container NVMe (/root/<repo>, avoiding "
+            "/workspace FUSE chown/mkstemp errors) using studio remote, run Cycles OptiX GPU-only "
+            "(disabling CPU tiles and enabling GPU OIDN), gate lookdev with a 10-second JPG "
+            "check, render binary-halving permanent 30 fps slot waves (stride 4 -> 2 -> 1), and "
+            "encode the QHD MP4 directly on the Pod CPU in parallel while the next wave renders "
+            "so only the compact ~35 MB MP4 crosses WAN."
+        ),
+        anti_pattern=(
+            "Path-tracing multi-hundred-frame QHD films on a 4-core CPU (~5 min/frame), using "
+            "Runpod's no-SCP SSH proxy, syncing into FUSE /workspace with rsync -a, pulling "
+            "multi-GB raw PNG directories over residential WAN, or issuing dozens of ad-hoc "
+            "shell commands that repeatedly interrupt the architect for approval."
+        ),
+        vocabulary_terms=(
+            "Direct-TCP GPU Worker",
+            "Binary-Halving Slot Grid",
+            "Remote Pod MP4 Encoding",
+            "OptiX GPU-Only Execution",
+        ),
+        verification_gate=(
+            "studio remote setup/sync/pull runs unattended with <= 4 s/frame QHD OptiX throughput "
+            "and ffprobe-verified 2560x1440 30 fps CFR MP4 delivery."
+        ),
+    ),
+    ProcessLesson(
+        slug="celestial-sky-split-camera-vs-gi",
+        title=(
+            "Split camera/glossy celestial shaders from lifted diffuse GI domes and size "
+            "star cores for OIDN survival"
+        ),
+        source_project="phiarchitect/mountangel",
+        clerk_role="arch-render",
+        process_rule=(
+            "For 24-hour Midnight-to-Midnight architectural sun studies, separate the World "
+            "shader via max(Is Camera Ray, Is Glossy Ray): render Polaris-centered Voronoi stars "
+            "and perspective-projected wind-advected cirrus wisps strictly on camera/glossy rays "
+            "(zero Cycles GI fireflies), size star cores to 2-3 px so OpenImageDenoise preserves "
+            "them, and drive the diffuse GI branch with a softly lifted moonlit sapphire dome "
+            "plus a soft directional Moon SUN lamp so sleeping interiors stay legible under stars."
+        ),
+        anti_pattern=(
+            "Crushing nocturnal architecture to solid black under tiny 0.02-strength night "
+            "domes, injecting high-contrast procedural stars into diffuse GI (causing path-tracer "
+            "fireflies), or rendering 1-pixel star pinpoints that OIDN silently erases."
+        ),
+        vocabulary_terms=(
+            "Camera/GI World Split",
+            "OIDN-Safe Star Core",
+            "Perspective-Projected Cloud Plane",
+            "Sidereal Pole Rotation",
+        ),
+        verification_gate=(
+            "10-second 4-frame QHD JPG visual check (00:00, 02:00, 04:30, 22:30) confirms crisp "
+            "wheeling stars, drifting moonlit clouds, legible vaulted interior, and zero fireflies."
+        ),
+    ),
 )
 
 

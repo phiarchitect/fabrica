@@ -5,7 +5,7 @@
 :github_url: https://github.com/phiarchitect/fabrica
 :card_image: _static/medallion.svg
 :subtitle: Grounded craft and executable architecture - from survey datum to buildable assemblies
-:description: Grounded AI-augmented architectural workshop of phi ARCHITECT - uniting Engelbart's Augmented Architect roles, building codes, IngeTrazo BIM/IFC, CNC timber tectonics, and a live 14-lesson craft ledger.
+:description: Grounded AI-augmented architectural workshop of phi ARCHITECT - uniting Engelbart's Augmented Architect roles, building codes, IngeTrazo BIM/IFC, CNC timber tectonics, remote GPU Cycles production, and a live 16-lesson craft ledger.
 
 .. container:: author-overline
 
