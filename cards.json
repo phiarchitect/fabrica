@@ -136,7 +136,7 @@
       "url": "https://phiarchitect.github.io/fabrica/",
       "subtitle": "Grounded craft and executable architecture - from survey datum to buildable assemblies",
       "kicker": "phi ARCHITECT • fabrica",
-      "description": "Grounded AI-augmented architectural workshop of phi ARCHITECT - uniting Engelbart’s Augmented Architect roles, building codes, IngeTrazo BIM/IFC, CNC timber tectonics, and a live 14-lesson craft ledger.",
+      "description": "Grounded AI-augmented architectural workshop of phi ARCHITECT - uniting Engelbart’s Augmented Architect roles, building codes, IngeTrazo BIM/IFC, CNC timber tectonics, remote GPU Cycles production, and a live 16-lesson craft ledger.",
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
@@ -166,6 +166,20 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_21_bent_rib_flat_pattern.png",
       "image_alt": "Active-Bent Geodesic Ribbons & Rib-Formed Portals"
+    },
+    "lessons/celestial-sky-split-camera-vs-gi": {
+      "id": "lessons/celestial-sky-split-camera-vs-gi",
+      "docname": "lessons/celestial-sky-split-camera-vs-gi",
+      "type": "lesson",
+      "title": "Celestial Sky Camera/GI Split & OIDN Stars",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/celestial-sky-split-camera-vs-gi.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Mount Angel · Lighting & Photography Clerk",
+      "description": "Split Camera/Glossy celestial stars and perspective-projected clouds from a lifted moonlit Diffuse GI dome, sizing star cores to 2–3 px so OpenImageDenoise preserves them.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_midnight_stars_qhd.jpg",
+      "image_alt": "Celestial Sky Camera/GI Split & OIDN Stars"
     },
     "lessons/cross-layer-structural-isolation": {
       "id": "lessons/cross-layer-structural-isolation",
@@ -258,7 +272,7 @@
       "title": "Processes & Lessons Learned",
       "url": "https://phiarchitect.github.io/fabrica/lessons/",
       "kicker": "phi ARCHITECT • fabrica",
-      "description": "Fourteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, and Timber Tectonics.",
+      "description": "Sixteen distilled craft rules, anti-patterns, and verification gates captured from Mount Angel, GOR-9, Maker, Studio, and Timber Tectonics.",
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_09_zero_waste_nesting.png",
@@ -319,6 +333,20 @@
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/diagrams/role_master_builder.svg",
       "image_alt": "Native Component Instancing & Materials"
+    },
+    "lessons/remote-gpu-cycles-progressive-waves": {
+      "id": "lessons/remote-gpu-cycles-progressive-waves",
+      "docname": "lessons/remote-gpu-cycles-progressive-waves",
+      "type": "lesson",
+      "title": "Remote GPU Cycles & Binary-Halving QHD Runs",
+      "url": "https://phiarchitect.github.io/fabrica/lessons/remote-gpu-cycles-progressive-waves.html",
+      "kicker": "phi ARCHITECT • fabrica",
+      "hero_kicker": "Mount Angel + PHOTON Studio · Lighting & Photography Clerk",
+      "description": "Offload 2560×1440 Cycles films to Direct-TCP RTX 4090/5090 GPUs via studio remote, using container NVMe, OptiX GPU-only execution, binary-halving slot waves, and remote MP4 encoding.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_dawn_clouds_qhd.jpg",
+      "image_alt": "Remote GPU Cycles & Binary-Halving QHD Runs"
     },
     "lessons/shear-web-tessellation": {
       "id": "lessons/shear-web-tessellation",
@@ -661,6 +689,45 @@
         "mount-angel-broad-site-survey"
       ]
     },
+    "log/26.341-165500/index": {
+      "id": "log/26.341-165500/index",
+      "docname": "log/26.341-165500/index",
+      "type": "log",
+      "title": "Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD",
+      "url": "https://phiarchitect.github.io/fabrica/log/26.341-165500/",
+      "kicker": "phi ARCHITECT • fabrica",
+      "description": "Turning 5-minute local CPU frames into 2.2–3.9-second 2560×1440 QHD Cycles OptiX renders on an ephemeral Runpod RTX 4090 — and codifying every hard-won SSH, NVMe, remote MP4 encoding, permission, and celestial-sky lesson into Fabrica and…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_midnight_stars_qhd.jpg",
+      "image_alt": "2560x1440 QHD Blender 5.2 Cycles OptiX midnight render of Alvar Aalto’s Mount Angel Abbey Library showing wheeling stars, wispy moonlit clouds, Mt. Hood, and a silver moonbeam across the curved parapet",
+      "featured": 3,
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.341-165500",
+        "tags": [
+          "runpod",
+          "rtx-4090",
+          "optix",
+          "blender-5.2",
+          "qhd",
+          "mount-angel",
+          "studio-remote",
+          "celestial-sky",
+          "fabrica"
+        ],
+        "categories": [
+          "rendering",
+          "gpu-cloud",
+          "blender",
+          "studio",
+          "process"
+        ]
+      },
+      "labels": [
+        "runpod-rtx4090-qhd-cycles-runbook"
+      ]
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -912,6 +979,7 @@
     "timber-tectonics-2026-iter8-log": "log/26.338-090000/index",
     "timber-tectonics-2026-dialogue-story": "log/26.339-074500/index",
     "fabrica-v020-site-botany-ingetrazo": "log/26.340-154000/index",
-    "mount-angel-broad-site-survey": "log/26.340-173500/index"
+    "mount-angel-broad-site-survey": "log/26.340-173500/index",
+    "runpod-rtx4090-qhd-cycles-runbook": "log/26.341-165500/index"
   }
 }

@@ -1,0 +1,356 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD — Fabrica • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/fabrica/log/26.341-165500/" />
+  <meta name="description" content="Turning 5-minute local CPU frames into 2.2–3.9-second 2560×1440 QHD Cycles OptiX renders on an ephemeral Runpod RTX 4090 — and codifying every hard-won SSH, NVMe, remote MP4 encoding…" />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD — Fabrica • phi ARCHITECT" />
+  <meta property="og:description" content="Turning 5-minute local CPU frames into 2.2–3.9-second 2560×1440 QHD Cycles OptiX renders on an ephemeral Runpod RTX 4090 — and codifying every hard-won SSH, NVMe, remote MP4 encoding…" />
+  <meta property="og:url" content="https://phiarchitect.github.io/fabrica/log/26.341-165500/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD — Fabrica • phi ARCHITECT" />
+  <meta name="twitter:description" content="Turning 5-minute local CPU frames into 2.2–3.9-second 2560×1440 QHD Cycles OptiX renders on an ephemeral Runpod RTX 4090 — and codifying every hard-won SSH, NVMe, remote MP4 encoding…" />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/styles.css?v=b4642a73" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" href="../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../_static/logo.png" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../index.html" title="Home">
+        <img src="../../_static/medallion.svg" class="logo" alt="PHI ARCHITECT fabrica"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">fabrica</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../workshop/index.html"  >Workshop</a>
+        </li>
+        <li>
+          <a href="../../lessons/index.html"  >Lessons</a>
+        </li>
+        <li>
+          <a href="../../gallery/index.html"  >Gallery</a>
+        </li>
+        <li>
+          <a href="../index.html" class="is-active" aria-selected="true" >Log</a>
+        </li>
+        <li>
+          <a href="../../modules/index.html"  >Modules</a>
+        </li>
+        <li>
+          <a href="../../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../index.html">Log</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">Ephemeral RTX 4090 Cycles Production</span>
+          </nav>
+          <div class="book-provenance-badges">
+            <span class="book-badge canonical-badge">26.341-165500</span>
+          </div>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../index.html" title="Log">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../26.340-173500/index.html" title="Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey &amp; Building Refinement Process"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="ephemeral-rtx-4090-cycles-production-from-5-min-frame-cpu-to-2-2-s-frame-qhd">
+        <span id="runpod-rtx4090-qhd-cycles-runbook"></span><h1>Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD<a class="headerlink" href="#ephemeral-rtx-4090-cycles-production-from-5-min-frame-cpu-to-2-2-s-frame-qhd" title="Link to this heading">¶</a></h1>
+        <p class="rubric">Codifying Runpod Direct-TCP GPU Rendering, Binary-Halving 30 fps Slot Waves, Remote Pod MP4 Encoding, and Midnight-to-Midnight Celestial Sky Calibration into <code class="docutils literal notranslate"><span class="pre">fabrica</span></code> and <code class="docutils literal notranslate"><span class="pre">photon-platform/studio</span></code></p>
+        <section class="level-2" id="the-bottleneck-the-speedup">
+        <h2>The Bottleneck &amp; The Speedup<a class="headerlink" href="#the-bottleneck-the-speedup" title="Link to this heading">¶</a></h2>
+        <p>Rendering Alvar Aalto’s Mount Angel Abbey Library in <strong>Blender 5.2.2 LTS Cycles</strong> (<code class="docutils literal notranslate"><span class="pre">331k</span></code> faces, <code class="docutils literal notranslate"><span class="pre">170</span></code> controllable interior fixtures, <code class="docutils literal notranslate"><span class="pre">52</span></code> instanced botanical hero trees, <code class="docutils literal notranslate"><span class="pre">6</span></code> diffuse / <code class="docutils literal notranslate"><span class="pre">32</span></code> transparent bounces) on our local <strong>System76 Thelio R1</strong> (4-core <strong>AMD Ryzen 5 3400G</strong> with integrated Vega graphics, CPU-only Cycles) took <strong>~310 seconds (5.2 minutes) per ``1920×1080`` frame at 32 spp</strong>.</p>
+        <p>Moving the exact same headless scene onto a rented <strong>Runpod NVIDIA GeForce RTX 4090</strong> (<code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">GB</span> <span class="pre">VRAM</span></code>, <code class="docutils literal notranslate"><span class="pre">~$0.40–$0.69/hr</span></code>) with Cycles <strong>OptiX</strong> dropped render times to <strong>2.2–3.9 seconds per ``2560×1440`` QHD frame at 48 spp</strong> — roughly an <strong>80×–180× wall-clock speedup</strong> at <strong>2.67× higher pixel×sample quality</strong>, rendering a full <strong>1,441-frame native 30.00 fps Midnight-to-Midnight QHD master film for under $1</strong>.</p>
+        <img alt="Midnight 2560x1440 QHD OptiX render of Mount Angel Abbey Library under wheeling stars, wispy moonlit clouds, and silver moonlight" class="align-center" src="../../_images/mount_angel_midnight_stars_qhd.jpg" />
+        <div class="line-block">
+        <div class="line"><em>``12:00 AM`` Midnight QHD frame (`2.6 s` on RTX 4090 OptiX): Polaris-centered sidereal stars, perspective-projected silver moonlit clouds, Mt. Hood through the north clerestory, and a moving silver moonbeam grazing the curved parapet while lifted nocturnal GI keeps Aalto’s plaster vault legible.</em></div>
+        </div>
+        </section>
+        <section class="level-2" id="seven-hard-won-operational-lessons">
+        <h2>Seven Hard-Won Operational Lessons<a class="headerlink" href="#seven-hard-won-operational-lessons" title="Link to this heading">¶</a></h2>
+        <p>Every friction point hit during our first Runpod production run is now permanently automated in <code class="docutils literal notranslate"><span class="pre">photon_platform.studio.remote</span></code> (<code class="docutils literal notranslate"><span class="pre">studio</span> <span class="pre">remote</span></code>) and recorded in <a class="reference internal" href="../../lessons/remote-gpu-cycles-progressive-waves.html"><span class="doc">Remote GPU Cycles &amp; Binary-Halving QHD Runs</span></a> and <a class="reference internal" href="../../lessons/celestial-sky-split-camera-vs-gi.html"><span class="doc">Celestial Sky Camera/GI Split &amp; OIDN Stars</span></a>:</p>
+        <ol class="arabic simple">
+        <li><p><strong>Always Copy Runpod’s ``SSH over exposed TCP`` — Never the ``ssh.runpod.io`` Proxy</strong>:
+        Runpod’s Connect panel lists two SSH lines. The top one (<code class="docutils literal notranslate"><span class="pre">&lt;pod&gt;&#64;ssh.runpod.io</span></code>) is a PTY-only proxy explicitly marked <em>(No support for SCP &amp; SFTP)</em>; <code class="docutils literal notranslate"><span class="pre">rsync</span></code> cannot connect to it. Always copy the second line — <strong>SSH over exposed TCP</strong> (<code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">root&#64;&lt;ip&gt;</span> <span class="pre">-p</span> <span class="pre">&lt;port&gt;</span></code>). <code class="docutils literal notranslate"><span class="pre">studio</span> <span class="pre">remote</span></code> now detects <code class="docutils literal notranslate"><span class="pre">ssh.runpod.io</span></code> automatically and refuses immediately with a clear reminder.</p></li>
+        <li><p><strong>Eliminate Approval Interruptions Upfront (Dedicated Key + Single CLI Prefix)</strong>:
+        Create one dedicated passphrase-less key once (<code class="docutils literal notranslate"><span class="pre">ssh-keygen</span> <span class="pre">-t</span> <span class="pre">ed25519</span> <span class="pre">-f</span> <span class="pre">~/.ssh/id_ed25519_runpod</span> <span class="pre">-N</span> <span class="pre">&quot;&quot;</span></code>) and register <code class="docutils literal notranslate"><span class="pre">id_ed25519_runpod.pub</span></code> in Runpod Settings → SSH Public Keys. Add <code class="docutils literal notranslate"><span class="pre">command(studio)</span></code> (or <code class="docutils literal notranslate"><span class="pre">command(ssh)</span></code> and <code class="docutils literal notranslate"><span class="pre">command(rsync)</span></code> / <code class="docutils literal notranslate"><span class="pre">command(regex:rsync</span> <span class="pre">.*)</span></code>) to Antigravity’s <strong>Settings → General → Permissions → Allow</strong> list, and invoke one unified <code class="docutils literal notranslate"><span class="pre">studio</span> <span class="pre">remote</span> <span class="pre">setup</span></code> call instead of chaining ad-hoc shell steps.</p></li>
+        <li><p><strong>Sync to Container Local NVMe (``/root/&lt;repo&gt;``), Never ``/workspace`` FUSE</strong>:
+        Runpod’s <code class="docutils literal notranslate"><span class="pre">/workspace</span></code> network mount rejects <code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">-a</span></code> (<code class="docutils literal notranslate"><span class="pre">chown</span></code> and <code class="docutils literal notranslate"><span class="pre">mkstemp</span></code> return <code class="docutils literal notranslate"><span class="pre">Operation</span> <span class="pre">not</span> <span class="pre">permitted</span></code>). Container root overlay storage (<code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">GB</span></code> fast local NVMe) accepts clean FUSE-safe pushes via <code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">-rz</span> <span class="pre">--relative</span> <span class="pre">--no-perms</span> <span class="pre">--no-owner</span> <span class="pre">--no-group</span></code> into <code class="docutils literal notranslate"><span class="pre">/root/&lt;repo&gt;</span></code>. Total scene + scripts + audio payload is typically only <strong>25–35 MB</strong>.</p></li>
+        <li><p><strong>Force Cycles OptiX GPU-Only (Disable CPU Tiles + Enable GPU OIDN)</strong>:
+        Leaving CPU checked alongside an RTX 4090 stalls the final tile waiting on slower CPU threads. Always select <code class="docutils literal notranslate"><span class="pre">compute_device_type</span> <span class="pre">=</span> <span class="pre">&quot;OPTIX&quot;</span></code>, set <code class="docutils literal notranslate"><span class="pre">d.use</span> <span class="pre">=</span> <span class="pre">(d.type</span> <span class="pre">==</span> <span class="pre">backend)</span></code> across <code class="docutils literal notranslate"><span class="pre">cycles_prefs.devices</span></code>, set <code class="docutils literal notranslate"><span class="pre">scene.cycles.device</span> <span class="pre">=</span> <span class="pre">&quot;GPU&quot;</span></code>, and enable <code class="docutils literal notranslate"><span class="pre">scene.cycles.denoising_use_gpu</span> <span class="pre">=</span> <span class="pre">True</span></code> + <code class="docutils literal notranslate"><span class="pre">scene.render.use_persistent_data</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p></li>
+        <li><p><strong>Encode QHD MP4 Directly on the Pod CPU — Never Pull Multi-GB Raw PNGs Over WAN</strong>:
+        Downloading <code class="docutils literal notranslate"><span class="pre">1,441</span></code> QHD PNGs (<code class="docutils literal notranslate"><span class="pre">~5</span> <span class="pre">GB</span></code>) over residential WAN (<code class="docutils literal notranslate"><span class="pre">200–900</span> <span class="pre">KB/s</span></code>) takes hours. Installing <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> + <code class="docutils literal notranslate"><span class="pre">fonts-dejavu-core</span></code> during <code class="docutils literal notranslate"><span class="pre">studio</span> <span class="pre">remote</span> <span class="pre">setup</span></code> lets the Pod’s 30–48 CPU threads encode the complete <code class="docutils literal notranslate"><span class="pre">2560×1440</span> <span class="pre">&#64;</span> <span class="pre">30.00</span> <span class="pre">fps</span></code> H.264 MP4 in <strong>~65–90 seconds</strong>, reducing the download to <strong>one ``~35–40 MB`` MP4 (~35 seconds)</strong>!</p></li>
+        <li><p><strong>Binary-Halving Canonical 30 fps Slot Waves + Zero-Idle Parallel Encoding</strong>:
+        Number frames permanently on the final 30 fps timeline (<code class="docutils literal notranslate"><span class="pre">0000..1440</span></code> = 1 slot per solar minute = 1 exact video frame). Render <code class="docutils literal notranslate"><span class="pre">--stride</span> <span class="pre">4</span></code> (<code class="docutils literal notranslate"><span class="pre">361f</span></code>, ~19 min), snapshot <code class="docutils literal notranslate"><span class="pre">manifest_361f.json</span></code>, and immediately start <code class="docutils literal notranslate"><span class="pre">--wave-subdivide</span></code> (<code class="docutils literal notranslate"><span class="pre">stride</span> <span class="pre">2</span></code> → <code class="docutils literal notranslate"><span class="pre">721f</span></code> → <code class="docutils literal notranslate"><span class="pre">stride</span> <span class="pre">1</span></code> → <code class="docutils literal notranslate"><span class="pre">1,441f</span></code> native 30 fps) on the GPU <strong>while the Pod CPU encodes and streams the previous wave’s MP4</strong>. The RTX 4090 never sits idle for a single second.</p></li>
+        <li><p><strong>10-Second JPG Calibration Gate + Celestial Camera/GI World Split</strong>:
+        Before launching hundreds of frames, render 3–4 signature hours on the RTX 4090 (~10 s total), convert to ~100 KB JPEGs on the Pod, pull in 1 second, and inspect visually. For 24-hour starry skies:</p>
+        <ul class="simple">
+        <li><p>Split the World shader via <code class="docutils literal notranslate"><span class="pre">max(Is</span> <span class="pre">Camera</span> <span class="pre">Ray,</span> <span class="pre">Is</span> <span class="pre">Glossy</span> <span class="pre">Ray)</span></code> so procedural stars and perspective-projected drifting clouds never introduce Cycles GI fireflies.</p></li>
+        <li><p>Size Voronoi star cores to <strong>2–3 px</strong> (<code class="docutils literal notranslate"><span class="pre">Scale</span> <span class="pre">62</span> <span class="pre">/</span> <span class="pre">130</span></code>, <code class="docutils literal notranslate"><span class="pre">From</span> <span class="pre">Max</span> <span class="pre">0.088</span> <span class="pre">/</span> <span class="pre">0.080</span></code>) so OpenImageDenoise preserves them instead of erasing 1-pixel dots as fireflies.</p></li>
+        <li><p>Drive the Diffuse GI branch with a softly lifted sapphire-silver night dome (<code class="docutils literal notranslate"><span class="pre">Strength</span> <span class="pre">~0.78</span></code>) plus a directional soft <code class="docutils literal notranslate"><span class="pre">Moon_Light</span></code> SUN lamp so sleeping interiors read gracefully while the direct night sky stays deep midnight blue.</p></li>
+        </ul>
+        </li>
+        </ol>
+        <img alt="04:30 AM Summer Solstice QHD OptiX render showing rising golden sun beside Mt. Hood and rose-slate wispy dawn clouds through the curved North Daylight Scoop" class="align-center" src="../../_images/mount_angel_dawn_clouds_qhd.jpg" />
+        <div class="line-block">
+        <div class="line"><em>``04:30 AM`` Dawn QHD frame (`2.1 s` on RTX 4090 OptiX): the rising solstice sun peeks beside Mt. Hood in the north clerestory, washing Aalto’s curved plaster vault in copper-gold while rose-slate wispy clouds drift overhead.</em></div>
+        </div>
+        </section>
+        <section class="level-2" id="reusable-command-pattern-next-production-run">
+        <h2>Reusable Command Pattern (Next Production Run)<a class="headerlink" href="#reusable-command-pattern-next-production-run" title="Link to this heading">¶</a></h2>
+        <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. One-call Pod bootstrap (Blender 5.2.2 LTS + ffmpeg + fonts + headless libs)</span>
+        studio<span class="w"> </span>remote<span class="w"> </span>setup<span class="w"> </span><span class="s2">"ssh root@&lt;ip&gt; -p &lt;port&gt;"</span>
+
+        <span class="c1"># 2. Sync compact scene, scripts, and audio onto Pod local NVMe (/root/&lt;repo&gt;)</span>
+        studio<span class="w"> </span>remote<span class="w"> </span>sync<span class="w"> </span>root@&lt;ip&gt;:&lt;port&gt;<span class="w"> </span>/path/to/repo<span class="w"> </span><span class="se">\</span>
+        <span class="w">    </span>--paths<span class="w"> </span>docs/overlays<span class="w"> </span>scripts<span class="w"> </span>ingetrazo_3d/components<span class="w"> </span>src<span class="w"> </span>videos/sun_study
+
+        <span class="c1"># 3. Run 10-second 4-frame JPG lookdev check -&gt; then binary-halving QHD waves</span>
+        studio<span class="w"> </span>remote<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>root@&lt;ip&gt;:&lt;port&gt;<span class="w"> </span><span class="s2">"blender-5.2 --background --python ..."</span>
+
+        <span class="c1"># 4. Encode QHD MP4 on Pod CPU and pull ONLY the compact finished .mp4</span>
+        studio<span class="w"> </span>remote<span class="w"> </span>pull<span class="w"> </span>root@&lt;ip&gt;:&lt;port&gt;<span class="w"> </span><span class="se">\</span>
+        <span class="w">    </span>/root/&lt;repo&gt;/videos/sun_study/master_qhd.mp4<span class="w"> </span>videos/sun_study/master_qhd.mp4
+        </pre></div>
+        </div>
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+
+        <div class="meta">
+          <span class="date">26.341-165500</span>
+          <span class="author">phi ARCHITECT</span>
+          <span class="category">
+            <a href="../../categories/rendering.html">rendering</a>
+            <a href="../../categories/gpu-cloud.html">gpu-cloud</a>
+            <a href="../../categories/blender.html">blender</a>
+            <a href="../../categories/studio.html">studio</a>
+            <a href="../../categories/process.html">process</a>
+          </span>
+          <span class="tags">
+            <a href="../../tags/runpod.html">runpod</a>
+            <a href="../../tags/rtx-4090.html">rtx-4090</a>
+            <a href="../../tags/optix.html">optix</a>
+            <a href="../../tags/blender-5.2.html">blender-5.2</a>
+            <a href="../../tags/qhd.html">qhd</a>
+            <a href="../../tags/mount-angel.html">mount-angel</a>
+            <a href="../../tags/studio-remote.html">studio-remote</a>
+            <a href="../../tags/celestial-sky.html">celestial-sky</a>
+            <a href="../../tags/fabrica.html">fabrica</a>
+          </span>
+        </div>
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../index.html" title="Log">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../index.html">Log</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../26.340-173500/index.html" title="Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey &amp; Building Refinement Process"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="#" class="is-active" aria-current="page" aria-selected="true">Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD</a></li>
+        <li><a href="../26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
+        <li><a href="../26.340-154000/index.html">Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine</a></li>
+        <li><a href="../26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
+        <li><a href="../26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../tags/13x21-spirals.html">13x21-spirals</a></li>
+        <li><a href="../../tags/90-deg-joinery.html">90-deg-joinery</a></li>
+        <li><a href="../../tags/active-bending.html">active-bending</a></li>
+        <li><a href="../../tags/aerial-tracing.html">aerial-tracing</a></li>
+        <li><a href="../../tags/arborea-90.html">arborea-90</a></li>
+        <li><a href="../../tags/architecture.html">architecture</a></li>
+        <li><a href="../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../../tags/blender-5.2.html">blender-5.2</a></li>
+        <li><a href="../../tags/botany.html">botany</a></li>
+        <li><a href="../../tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="../../tags/celestial-sky.html">celestial-sky</a></li>
+        <li><a href="../../tags/code-generation.html">code-generation</a></li>
+        <li><a href="../../tags/corner-90.html">corner-90</a></li>
+        <li><a href="../../tags/crossing-hubs.html">crossing-hubs</a></li>
+        <li><a href="../../tags/dialogue.html">dialogue</a></li>
+        <li><a href="../../tags/fabrica.html">fabrica</a></li>
+        <li><a href="../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
+        <li><a href="../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../tags/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../tags/init.html">init</a></li>
+        <li><a href="../../tags/lidar.html">lidar</a></li>
+        <li><a href="../../tags/lima.html">lima</a></li>
+        <li><a href="../../tags/marion-county.html">marion-county</a></li>
+        <li><a href="../../tags/mcp.html">mcp</a></li>
+        <li><a href="../../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../../tags/mount-angel.html">mount-angel</a></li>
+        <li><a href="../../tags/notched-connectors.html">notched-connectors</a></li>
+        <li><a href="../../tags/optix.html">optix</a></li>
+        <li><a href="../../tags/philomath.html">philomath</a></li>
+        <li><a href="../../tags/phyllo-bend.html">phyllo-bend</a></li>
+        <li><a href="../../tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
+        <li><a href="../../tags/phyllo-node-kit.html">phyllo-node-kit</a></li>
+        <li><a href="../../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
+        <li><a href="../../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../../tags/qhd.html">qhd</a></li>
+        <li><a href="../../tags/rtx-4090.html">rtx-4090</a></li>
+        <li><a href="../../tags/runpod.html">runpod</a></li>
+        <li><a href="../../tags/site-planning.html">site-planning</a></li>
+        <li><a href="../../tags/studio-remote.html">studio-remote</a></li>
+        <li><a href="../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
+        <li><a href="../../tags/tree-columns.html">tree-columns</a></li>
+        <li><a href="../../tags/vertex-90.html">vertex-90</a></li>
+        <li><a href="../../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../tags/zero-hardware.html">zero-hardware</a></li>
+        <li><a href="../../tags/zero-waste.html">zero-waste</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../categories/architecture.html">architecture</a></li>
+        <li><a href="../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../categories/blender.html">blender</a></li>
+        <li><a href="../../categories/botany.html">botany</a></li>
+        <li><a href="../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
+        <li><a href="../../categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../categories/gpu-cloud.html">gpu-cloud</a></li>
+        <li><a href="../../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../categories/initialization.html">initialization</a></li>
+        <li><a href="../../categories/lessons-learned.html">lessons-learned</a></li>
+        <li><a href="../../categories/lidar.html">lidar</a></li>
+        <li><a href="../../categories/process.html">process</a></li>
+        <li><a href="../../categories/rendering.html">rendering</a></li>
+        <li><a href="../../categories/site-planning.html">site-planning</a></li>
+        <li><a href="../../categories/studio.html">studio</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../types/gallery.html">gallery</a></li>
+        <li><a href="../../types/lesson.html">lesson</a></li>
+        <li><a href="../../types/log.html">log</a></li>
+        <li><a href="../../types/project.html">project</a></li>
+        <li><a href="../../types/role.html">role</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../glossary.html"  >Glossary</a></li>
+        <li><a href="../../connect.html"  >Connect</a></li>
+        <li><a href="../../todos/index.html"  >Todos</a></li>
+        <li><a href="../../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../_static/documentation_options.js?v=37f418d5"></script>
+  <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>
