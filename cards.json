@@ -86,6 +86,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_32_phyllo_notchnode_diptych.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_32_phyllo_notchnode_diptych_thumb_0968548d53.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 184,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_32_phyllo_notchnode_diptych_hero_ca71dee82c.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 369,
       "image_alt": "Gallery"
     },
     "gallery/mount-angel-butte": {
@@ -100,6 +106,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/mount_angel_broad_site_analysis.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_thumb_b03ce15c14.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 360,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_hero_e5ca24edf8.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 720,
       "image_alt": "Mount Angel Abbey Butte - Broad-Site Pack"
     },
     "gallery/timber-tectonics-2026": {
@@ -114,6 +126,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_32_phyllo_notchnode_diptych.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_32_phyllo_notchnode_diptych_thumb_0968548d53.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 184,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_32_phyllo_notchnode_diptych_hero_ca71dee82c.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 369,
       "image_alt": "Timber Tectonics 2026 - Studio Render Deck"
     },
     "glossary": {
@@ -165,6 +183,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_21_bent_rib_flat_pattern.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_21_bent_rib_flat_pattern_thumb_d666d32443.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 293,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_21_bent_rib_flat_pattern_hero_9f65872b20.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 586,
       "image_alt": "Active-Bent Geodesic Ribbons & Rib-Formed Portals"
     },
     "lessons/celestial-sky-split-camera-vs-gi": {
@@ -179,6 +203,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_midnight_stars_qhd.jpg",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_midnight_stars_qhd_thumb_83d0dd8a6f.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 270,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_midnight_stars_qhd_hero_158c82707b.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 540,
       "image_alt": "Celestial Sky Camera/GI Split & OIDN Stars"
     },
     "lessons/cross-layer-structural-isolation": {
@@ -221,6 +251,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/02_quad_church_monastery_detail.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/02_quad_church_monastery_detail_thumb_5ddd5ac5aa.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 245,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/02_quad_church_monastery_detail_hero_bcea7b6252.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 490,
       "image_alt": "Field Photo Survey Reconciliation"
     },
     "lessons/georeferenced-lidar-site-datum": {
@@ -235,6 +271,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/mount_angel_broad_site_analysis.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_thumb_b03ce15c14.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 360,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_hero_e5ca24edf8.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 720,
       "image_alt": "Georeferenced LiDAR Site Datum"
     },
     "lessons/hermeticity-locked-cameras": {
@@ -263,6 +305,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/mount_angel_3d_preview.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_3d_preview_thumb_a9162fabb0.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 413,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_3d_preview_hero_4979aac1c4.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 825,
       "image_alt": "Hybrid C+B+D Botanical Trees"
     },
     "lessons/index": {
@@ -276,6 +324,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_09_zero_waste_nesting.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_09_zero_waste_nesting_thumb_5b04b40cff.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 293,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_09_zero_waste_nesting_hero_e456c43dc4.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 586,
       "image_alt": "Processes & Lessons Learned"
     },
     "lessons/ingetrazo-extension-api2": {
@@ -346,6 +400,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_dawn_clouds_qhd.jpg",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_dawn_clouds_qhd_thumb_2fa3aced69.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 270,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_dawn_clouds_qhd_hero_4d5ba51859.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 540,
       "image_alt": "Remote GPU Cycles & Binary-Halving QHD Runs"
     },
     "lessons/shear-web-tessellation": {
@@ -360,6 +420,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_09_zero_waste_nesting.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_09_zero_waste_nesting_thumb_5b04b40cff.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 293,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_09_zero_waste_nesting_hero_e456c43dc4.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 586,
       "image_alt": "Small 90° Webs Over Hollow Cutouts"
     },
     "lessons/single-graph-dual-output": {
@@ -426,6 +492,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_07_phyllo_web.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_07_phyllo_web_thumb_76418a62a3.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 333,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_07_phyllo_web_hero_a84abb2a1f.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 666,
       "image_alt": "Scheme E PHYLLO-WEB Fibonacci 8x13 parastichy timber dome built from 10 plywood sheets at 92 percent nesting yield",
       "facets": {
         "author": "phi ARCHITECT",
@@ -460,6 +532,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_14_phyllo_pure_persp.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_14_phyllo_pure_persp_thumb_f03c485f6e.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 333,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_14_phyllo_pure_persp_hero_ffd6c5b365.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 666,
       "image_alt": "Scheme H PHYLLO-WEB PURE 13x21 opposing Fibonacci spirals dome built from only 8 plywood sheets",
       "facets": {
         "author": "phi ARCHITECT",
@@ -493,6 +571,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_19_phyllo_bend_persp.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_19_phyllo_bend_persp_thumb_8cb17d1862.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 333,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_19_phyllo_bend_persp_hero_554bdf0b14.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 666,
       "image_alt": "Scheme I PHYLLO-BEND active-bent curved plywood ribbons with a natural pointed entrance arch formed directly by crossing ribs",
       "facets": {
         "author": "phi ARCHITECT",
@@ -526,6 +610,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_27_phyllo_nodekit_persp.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_27_phyllo_nodekit_persp_thumb_ad8cd9e413.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 333,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_27_phyllo_nodekit_persp_hero_ae920f0ade.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 666,
       "image_alt": "Scheme L PHYLLO-NODE-KIT short straight struts fitted into dark walnut exact-angle crossing node hubs N1 through N5",
       "facets": {
         "author": "phi ARCHITECT",
@@ -559,6 +649,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/render_30_notched_node_macro.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/render_30_notched_node_macro_thumb_ddcb01aac1.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 279,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/render_30_notched_node_macro_hero_7a397f6959.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 558,
       "image_alt": "Exploded and locked 90-degree notched single-plate walnut star connector interlocking with four short straight notched bars",
       "facets": {
         "author": "phi ARCHITECT",
@@ -591,6 +687,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/phone/02_notched_node_exploded.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/02_notched_node_exploded_thumb_0130eb67b7.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 336,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/02_notched_node_exploded_hero_f8d74d7547.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 672,
       "image_alt": "Solid 4-sided corner-slotted polygon connector and notched straight struts developed through human-AI architectural dialogue",
       "featured": 1,
       "facets": {
@@ -627,6 +729,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/mount_angel_3d_preview.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_3d_preview_thumb_a9162fabb0.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 413,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_3d_preview_hero_4979aac1c4.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 825,
       "image_alt": "Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine",
       "facets": {
         "author": "phi ARCHITECT",
@@ -662,6 +770,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/mount-angel-site/mount_angel_broad_site_analysis.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_thumb_b03ce15c14.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 360,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_broad_site_analysis_hero_e5ca24edf8.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 720,
       "image_alt": "2x2 Mount Angel Abbey Butte broad-site 1m DOGAMI LiDAR, Marion County GIS, canopy height, and real-vs-synthetic bluff section plate",
       "featured": 2,
       "facets": {
@@ -700,6 +814,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/remote-gpu-cycles/mount_angel_midnight_stars_qhd.jpg",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_midnight_stars_qhd_thumb_83d0dd8a6f.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 270,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/mount_angel_midnight_stars_qhd_hero_158c82707b.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 540,
       "image_alt": "2560x1440 QHD Blender 5.2 Cycles OptiX midnight render of Alvar Aalto’s Mount Angel Abbey Library showing wheeling stars, wispy moonlit clouds, Mt. Hood, and a silver moonbeam across the curved parapet",
       "featured": 3,
       "facets": {
@@ -739,6 +859,12 @@
       "description_source": "meta",
       "emblem": "https://phiarchitect.github.io/fabrica/_static/medallion.svg",
       "image": "https://phiarchitect.github.io/fabrica/_static/timber-tectonics-2026/phone/02_notched_node_exploded.png",
+      "image_thumb": "https://phiarchitect.github.io/fabrica/_thumbs/02_notched_node_exploded_thumb_0130eb67b7.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 336,
+      "image_hero": "https://phiarchitect.github.io/fabrica/_thumbs/02_notched_node_exploded_hero_f8d74d7547.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 672,
       "image_alt": "Log"
     },
     "modules/api/phiarchitect/fabrica/__main__/index": {
