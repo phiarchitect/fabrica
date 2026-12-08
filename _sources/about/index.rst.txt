@@ -1,5 +1,5 @@
 :navigation: header
-:order: 60
+:order: 50
 :nav_title: About
 :excerpt: Vitruvian craft joined to executable code - why Fabrica stays anchored to real trades, codes, watertight solids, and sibling Holonica.
 :card_image: _static/medallion.svg

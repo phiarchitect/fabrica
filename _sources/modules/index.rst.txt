@@ -1,5 +1,5 @@
-:navigation: header
-:order: 50
+:navigation: footer
+:order: 60
 :nav_title: Modules
 :excerpt: Complete Python 3.13 API reference for phiarchitect.fabrica - vocabulary, atelier roles, lessons ledger, CNC tectonics, botany, IngeTrazo kit, and WebGL2 scene exports.
 :card_image: _static/diagrams/section_modules.svg
