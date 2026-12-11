@@ -1,0 +1,330 @@
+{
+  "schema_version": "fabrica.site_overrides/1.0",
+  "site": "Mount Angel Abbey Butte (Broad Site)",
+  "datum_ref": "Library WP #3 (UTM 10N E=517676.204, N=4989406.901, True North)",
+  "tracing_source": "OSIP_2024_SL",
+  "notes": "Declarative architectural overrides for progressive LOD 1.5 -> LOD 2.5 refinement. Entries in 'buildings' cleanly replace listed DOGAMI 'replaces_orbld_ids' with multi-wing watertight parts. Entries in 'specimen_trees' place exact botanical specimens and suppress duplicate LiDAR CHM peaks within 'clearance_radius_m'.",
+  "campus_catalog_index": [
+    {
+      "code": "B01",
+      "orbld_id": "24-1009729",
+      "suggested_name": "",
+      "sq_ft": 19009,
+      "roof_mean_ft": 24.8,
+      "roof_max_ft": 53.7,
+      "centroid_xy_m": [
+        0.67,
+        10.42
+      ],
+      "ground_asl_ft": 465.9,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B02",
+      "orbld_id": "24-1051841",
+      "suggested_name": "",
+      "sq_ft": 3515,
+      "roof_mean_ft": 8.0,
+      "roof_max_ft": 16.4,
+      "centroid_xy_m": [
+        -35.65,
+        36.95
+      ],
+      "ground_asl_ft": 455.0,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B03",
+      "orbld_id": "24-1032447",
+      "suggested_name": "",
+      "sq_ft": 12963,
+      "roof_mean_ft": 45.3,
+      "roof_max_ft": 63.7,
+      "centroid_xy_m": [
+        -69.41,
+        14.06
+      ],
+      "ground_asl_ft": 471.2,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B04",
+      "orbld_id": "24-1012514",
+      "suggested_name": "",
+      "sq_ft": 13215,
+      "roof_mean_ft": 36.3,
+      "roof_max_ft": 85.4,
+      "centroid_xy_m": [
+        68.74,
+        -29.52
+      ],
+      "ground_asl_ft": 475.1,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B05",
+      "orbld_id": "24-1041757",
+      "suggested_name": "",
+      "sq_ft": 3732,
+      "roof_mean_ft": 10.8,
+      "roof_max_ft": 15.3,
+      "centroid_xy_m": [
+        -81.35,
+        84.15
+      ],
+      "ground_asl_ft": 435.1,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B06",
+      "orbld_id": "24-1022448",
+      "suggested_name": "",
+      "sq_ft": 15658,
+      "roof_mean_ft": 21.1,
+      "roof_max_ft": 40.9,
+      "centroid_xy_m": [
+        -115.34,
+        -60.71
+      ],
+      "ground_asl_ft": 475.8,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B07",
+      "orbld_id": "24-1018044",
+      "suggested_name": "",
+      "sq_ft": 35210,
+      "roof_mean_ft": 34.8,
+      "roof_max_ft": 65.5,
+      "centroid_xy_m": [
+        86.8,
+        -100.93
+      ],
+      "ground_asl_ft": 485.0,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B08",
+      "orbld_id": "24-1039038",
+      "suggested_name": "",
+      "sq_ft": 13847,
+      "roof_mean_ft": 32.1,
+      "roof_max_ft": 50.0,
+      "centroid_xy_m": [
+        -143.46,
+        -0.33
+      ],
+      "ground_asl_ft": 473.9,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B09",
+      "orbld_id": "24-1035275",
+      "suggested_name": "",
+      "sq_ft": 8182,
+      "roof_mean_ft": 33.3,
+      "roof_max_ft": 48.4,
+      "centroid_xy_m": [
+        19.66,
+        -151.24
+      ],
+      "ground_asl_ft": 465.9,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B10",
+      "orbld_id": "24-1050672",
+      "suggested_name": "",
+      "sq_ft": 12295,
+      "roof_mean_ft": 24.5,
+      "roof_max_ft": 66.4,
+      "centroid_xy_m": [
+        -131.46,
+        80.79
+      ],
+      "ground_asl_ft": 453.5,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B11",
+      "orbld_id": "24-1008088",
+      "suggested_name": "",
+      "sq_ft": 341,
+      "roof_mean_ft": 39.2,
+      "roof_max_ft": 67.4,
+      "centroid_xy_m": [
+        152.14,
+        -142.27
+      ],
+      "ground_asl_ft": 481.9,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B12",
+      "orbld_id": "24-1028596",
+      "suggested_name": "",
+      "sq_ft": 1858,
+      "roof_mean_ft": 28.1,
+      "roof_max_ft": 69.8,
+      "centroid_xy_m": [
+        180.17,
+        -130.36
+      ],
+      "ground_asl_ft": 461.1,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B13",
+      "orbld_id": "24-1038548",
+      "suggested_name": "",
+      "sq_ft": 4018,
+      "roof_mean_ft": 26.0,
+      "roof_max_ft": 69.9,
+      "centroid_xy_m": [
+        183.59,
+        -161.15
+      ],
+      "ground_asl_ft": 468.8,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B14",
+      "orbld_id": "24-1054561",
+      "suggested_name": "",
+      "sq_ft": 707,
+      "roof_mean_ft": 6.9,
+      "roof_max_ft": 39.2,
+      "centroid_xy_m": [
+        196.69,
+        -179.88
+      ],
+      "ground_asl_ft": 462.2,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B15",
+      "orbld_id": "24-1025214",
+      "suggested_name": "",
+      "sq_ft": 5917,
+      "roof_mean_ft": 12.0,
+      "roof_max_ft": 51.9,
+      "centroid_xy_m": [
+        230.35,
+        -213.36
+      ],
+      "ground_asl_ft": 437.3,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B16",
+      "orbld_id": "24-1023553",
+      "suggested_name": "",
+      "sq_ft": 7014,
+      "roof_mean_ft": 20.0,
+      "roof_max_ft": 32.4,
+      "centroid_xy_m": [
+        263.2,
+        -224.29
+      ],
+      "ground_asl_ft": 424.1,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B17",
+      "orbld_id": "24-1033001",
+      "suggested_name": "",
+      "sq_ft": 3002,
+      "roof_mean_ft": 10.7,
+      "roof_max_ft": 17.1,
+      "centroid_xy_m": [
+        297.93,
+        -186.33
+      ],
+      "ground_asl_ft": 413.3,
+      "status": "lod1.5_dogami"
+    },
+    {
+      "code": "B18",
+      "orbld_id": "24-1029655",
+      "suggested_name": "",
+      "sq_ft": 3394,
+      "roof_mean_ft": 13.0,
+      "roof_max_ft": 20.5,
+      "centroid_xy_m": [
+        282.79,
+        -236.11
+      ],
+      "ground_asl_ft": 415.0,
+      "status": "lod1.5_dogami"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "example_abbey_church_and_tower",
+      "enabled": false,
+      "name": "Mount Angel Abbey Church & Bell Tower (Template)",
+      "replaces_orbld_ids": [
+        "24-1012514"
+      ],
+      "parts": [
+        {
+          "part_id": "nave",
+          "roof_type": "gable",
+          "ridge_axis_deg_cw": 116.81,
+          "eave_h_m": 11.5,
+          "ridge_h_m": 17.2,
+          "overhang_m": 0.6,
+          "wall_rgb": [
+            0.89,
+            0.85,
+            0.77
+          ],
+          "roof_rgb": [
+            0.58,
+            0.27,
+            0.19
+          ],
+          "ring_xy_m": []
+        },
+        {
+          "part_id": "bell_tower",
+          "roof_type": "tower_pyramid",
+          "eave_h_m": 26.0,
+          "ridge_h_m": 35.5,
+          "wall_rgb": [
+            0.89,
+            0.85,
+            0.77
+          ],
+          "roof_rgb": [
+            0.46,
+            0.34,
+            0.28
+          ],
+          "ring_xy_m": []
+        }
+      ]
+    }
+  ],
+  "tree_exclusions": [
+    {
+      "name": "South Athletic Track & Field",
+      "polygon_xy_m": [],
+      "reason": "Keep athletic oval clear of stray CHM detections"
+    }
+  ],
+  "specimen_trees": [
+    {
+      "tree_id": "ma-hero-cedar-01",
+      "enabled": false,
+      "x_m": 0.0,
+      "y_m": -34.0,
+      "height_m": 23.8,
+      "crown_radius_m": 9.5,
+      "species": "cedar_lebanon",
+      "clearance_radius_m": 11.0,
+      "status": "existing",
+      "note": "Template: Monumental Cedar of Lebanon on Library South Lawn"
+    }
+  ]
+}

@@ -411,6 +411,175 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
             "wheeling stars, drifting moonlit clouds, legible vaulted interior, and zero fireflies."
         ),
     ),
+    ProcessLesson(
+        slug="osip-sub20cm-geodetic-datum-lock",
+        title=(
+            "Cross-check WGS84 origins and DOGAMI building footprints against 20 cm OSIP "
+            "aerials and 1 m LiDAR NAVD88 elevations"
+        ),
+        source_project="phiarchitect/mountangel+phiarchitect/fabrica",
+        clerk_role="arch-survey",
+        process_rule=(
+            "Never trust 4-decimal WGS84 coordinates (up to ~11 m error) or raw statewide "
+            "building polygons without visual orthophoto registration: lock the building "
+            "origin to 20 cm OSIP aerials in UTM 10N metres, measure systematic DOGAMI-to-OSIP "
+            "footprint drift before extruding campus neighbors, and tie vertical Z=0 strictly "
+            "to surveyed 1 m bare-earth DTM NAVD88 datum elevations."
+        ),
+        anti_pattern=(
+            "Seating architectural CAD models onto uncalibrated 4-decimal lat/lon points or "
+            "blindly trusting statewide GIS footprints without sub-metre aerial registration, "
+            "leaving buildings shifted half a bay off sidewalks and hovering over steep slopes."
+        ),
+        vocabulary_terms=(
+            "20 cm OSIP Aerial Calibration",
+            "DOGAMI-to-OSIP Footprint Offset",
+            "NAVD88 Datum Lock",
+            "Survey-True Promontory Registration",
+        ),
+        verification_gate=(
+            "Automated alignment audit confirms <= 0.02 m crest/footing vertical error, "
+            "0.000000 m terrain-seam delta, and exact centroid match on 20 cm OSIP aerial."
+        ),
+    ),
+    ProcessLesson(
+        slug="seamless-valley-apron-analytical-mist",
+        title=(
+            "Stitch a C1 radial valley apron with zero-noise analytical Cycles aerial "
+            "perspective and close-up procedural turf"
+        ),
+        source_project="phiarchitect/mountangel+phiarchitect/fabrica",
+        clerk_role="arch-render",
+        process_rule=(
+            "Extend high-resolution 1 m LiDAR terrain seamlessly to an 18 km horizon with an "
+            "exponentially spaced radial apron sharing exact boundary vertices, edge RGB "
+            "sampling, and Earth curvature drop; render atmospheric distance haze and "
+            "height-stratified basin mist analytically via Camera+Transmission ray masks "
+            "(synced to Nishita solar elevation with zero volumetric noise), and cross-fade "
+            "close-range terrain (< 80 m) from 20 cm orthoimagery into procedural turf."
+        ),
+        anti_pattern=(
+            "Leaving architectural sites floating on abrupt square plinths, driving Cycles "
+            "with noisy homogeneous world volumetrics, or letting blurry 20 cm aerial pixels "
+            "show directly beneath pedestrian eye-level cameras."
+        ),
+        vocabulary_terms=(
+            "C1 Radial Valley Apron",
+            "Analytical Aerial Perspective",
+            "Height-Stratified Basin Mist",
+            "Distance-Blended Ortho-to-Turf",
+        ),
+        verification_gate=(
+            "0.000000 m perimeter seam delta across all apron boundary vertices and 6-angle "
+            "HD Cycles lookdev check proving invisible horizon dissolve from dawn to dusk."
+        ),
+    ),
+    ProcessLesson(
+        slug="cycles-exterior-pbr-anti-flicker",
+        title=(
+            "Eliminate Cycles exterior video flicker via zero-coplanar solids, zero flat-mesh "
+            "terminator offset, MIP-faded PBR, and anti-alias sampling"
+        ),
+        source_project="phiarchitect/mountangel",
+        clerk_role="arch-render",
+        process_rule=(
+            "Eliminate exterior path-traced video shimmer across four coupled layers: "
+            "(1) enforce 4-12 mm vertical/lateral offsets between adjacent building wings, "
+            "cornices, and belfry lintels so Cycles BVH sees zero coplanar faces "
+            "(open == 0, shared_tangent == 0); "
+            "(2) zero shadow_terminator_geometry_offset and shadow_terminator_shading_offset "
+            "on flat architectural meshes (keeping 0.08 strictly on smooth terrain); "
+            "(3) build dedicated camera-distance MIP-attenuated PBR shaders for BOTH hero and "
+            "adjacent buildings (running-bond brick, terracotta barrel tiles, honed limestone, "
+            "dark Fresnel window glazing, standing-seam metal/slate roofs, mineral gravel, "
+            "scored concrete plaza, brushed bronze, vertical timber), binding Blender 5.2 "
+            "ShaderNodeMix RGBA sockets explicitly by socket type; and "
+            "(4) lock temporal sampling with use_animated_seed=True, adaptive_min_samples >= 16, "
+            "adaptive_threshold <= 0.025, and Blackman-Harris 1.65 pixel filtering."
+        ),
+        anti_pattern=(
+            "Applying non-zero shadow terminator offsets to flat architectural triangle soups "
+            "(causing random pitch-black frame pops), stacking coplanar boxes on neighbor "
+            "buildings, leaving un-MIP'd high-frequency procedural noise on distant facades, "
+            "or colliding dark neighbor windows with matte interior steel colors."
+        ),
+        vocabulary_terms=(
+            "Zero-Terminator Flat Mesh Rule",
+            "Camera-Distance Procedural MIP",
+            "Explicit RGBA Socket Binding",
+            "Anti-Flicker Temporal Sampling",
+        ),
+        verification_gate=(
+            "open == 0, shared_tangent == 0 across all adjacent campus buildings plus visual "
+            "verification of consecutive motion frames confirming zero polygon pops or shimmer."
+        ),
+    ),
+    ProcessLesson(
+        slug="broad-site-director-and-sharded-l4",
+        title=(
+            "Choreograph outdoor flyovers in a 60 fps WebGL2 PCHIP Director App before "
+            "dispatching sharded parallel Colab L4 OptiX renders"
+        ),
+        source_project="phiarchitect/mountangel+photon-platform/studio",
+        clerk_role="arch-docent",
+        process_rule=(
+            "Embed the exact PCHIP camera spline evaluator, live beat scrubbers, WASD/QE "
+            "free-fly, keyframe JSON export, and full 3D GIS/LiDAR + tree context inside a "
+            "60 fps browser Director App; programmatically audit every interpolated 30 fps "
+            "frame against all tree crowns (0 collisions, >= 2 m clearance) before packing "
+            "the self-contained ~25 MB scene bundle to Google Drive and running parallel "
+            "frame-sharded Colab L4 OptiX workers with 25-frame Drive checkpoints."
+        ),
+        anti_pattern=(
+            "Guessing exterior drone camera coordinates blindly in Python scripts, clipping "
+            "conifer crowns mid-flight during expensive GPU renders, or running 1,200-frame "
+            "QHD sequences serially on a single uncheckpointed notebook runtime."
+        ),
+        vocabulary_terms=(
+            "60 fps WebGL2 PCHIP Director App",
+            "Spline-to-Canopy Collision Audit",
+            "Sharded Parallel OptiX Lanes",
+            "25-Frame Drive Checkpointing",
+        ),
+        verification_gate=(
+            "0 JS console errors in Director App, 0 tree-crown collisions across all 30 fps "
+            "frames, and resumable Drive-checkpointed sharded L4 notebook verified end-to-end."
+        ),
+    ),
+    ProcessLesson(
+        slug="git-snapshot-archaeology",
+        title=(
+            "Commit deterministic locked-camera QHD snapshots on every architectural milestone "
+            "and mine full git trees to build synchronized multi-view evolution time-lapses"
+        ),
+        source_project="phiarchitect/mountangel+phi-WORKS/maker+geometor",
+        clerk_role="arch-docent",
+        process_rule=(
+            "Maintain deterministic named camera presets (`studio_01..20`, `photo_match_01..08`) "
+            "captured at native 2560x1440 QHD across commits; mine complete git history via "
+            "`git ls-tree -r` across all refs (capturing merges skipped by `git log --raw`), "
+            "deduplicate blobs by SHA-1, compute edge-correlation similarity between adjacent "
+            "revisions to automatically flag camera recalibrations vs pixel-locked evolutions, "
+            "and compile synchronized 4-Up matrices, beat-synced QHD reels, and interactive "
+            "browser scrubbers with drag-to-wipe real-photograph comparators."
+        ),
+        anti_pattern=(
+            "Overwriting ad-hoc screenshots outside git or sampling only a few release tags via "
+            "`git log --raw`, losing dozens of intermediate locked-camera iterations and missing "
+            "visual proof of geometry bug catches and horizon calibration milestones."
+        ),
+        vocabulary_terms=(
+            "Git Snapshot Archaeology",
+            "Locked-Camera Commit Provenance",
+            "Edge-Correlation Reframe Detection",
+            "Synchronized 4-Up Git Matrix",
+        ),
+        verification_gate=(
+            "All unique multi-revision blobs extracted via `git ls-tree -r`, adjacent similarity "
+            "scored cleanly, QHD evolution MP4 verified (`2560x1440 @ 30 fps`), and interactive "
+            "browser scrubber verified with 0 JS console errors and 0 broken WebP frames."
+        ),
+    ),
 )
 
 

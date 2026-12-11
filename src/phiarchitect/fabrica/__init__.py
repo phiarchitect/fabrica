@@ -48,7 +48,7 @@ from .vocabulary import (
     get_activity_layer,
 )
 
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
 __all__ = [
     "ATELIER_ROLES",

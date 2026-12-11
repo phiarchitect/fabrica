@@ -18,7 +18,7 @@
 
 - `src/phiarchitect/fabrica/vocabulary.py` — Grounded domain types (`ActivityDomain`, `SiteDatum`, `ActivityLayerSpec`, `CANONICAL_ACTIVITY_LAYERS`, `TradeDivision`, `ToolchainTarget`, `DesignRequirement`, `AssemblySpec`, `ProjectBrief`).
 - `src/phiarchitect/fabrica/atelier.py` — Canonical Augmented Architect Workshop roles (`ATELIER_ROLES`: `arch-survey`, `arch-model`, `arch-code`, `arch-render`, `arch-docent`) linked to Engelbart's 1962 *Augmenting Human Intellect* loci (`[1a12]`–`[1a18]`, `[3b10t]`).
-- `src/phiarchitect/fabrica/lessons.py` — Queryable instrumental lessons ledger (`LESSONS_LEDGER`, `ProcessLesson`, 16 distilled lessons) capturing durable workflows and terms from real projects.
+- `src/phiarchitect/fabrica/lessons.py` — Queryable instrumental lessons ledger (`LESSONS_LEDGER`, `ProcessLesson`, 20 distilled lessons) capturing durable workflows and terms from real projects.
 - `src/phiarchitect/fabrica/botany.py` — Pure-SI-metre Hybrid `C+B+D` Botanical Engine (6 Coastal Oregon & 4 Willamette Valley species, 2× supersampled WebP foliage atlas, pure-NumPy 1 m LiDAR CHM peak detector).
 - `src/phiarchitect/fabrica/ingetrazo_kit.py` — Watertight SI-metre IngeTrazo builders (buildings, site boundary ribbons, draped terrain plinths, `Capas 2.0` activity scaffolding, instanced `Group.xform` trees, `core.solids` audit gate, and botanical component library generator).
 - `src/phiarchitect/fabrica/webscene.py` & `src/phiarchitect/fabrica/assets/site_viewer.html` — Manifest-driven WebGL2 3D Site Planner exporter and standalone interactive viewer.
