@@ -16,9 +16,6 @@ The Architect as Orchestrator: Behind the Scenes of the *Tectonica* Dialogue
 
 .. rubric:: A Process Story for Fellow Architects - Code Generation, MCP, Deterministic Rendering, and Human-Led Iteration
 
-Why Share This Story
---------------------
-
 As I was working to instantiate the **Fabrica** project, I was also preparing to attend a special design review with architecture students from the **University of Oregon** and **Oregon State University**. They were challenged to design a reusable pavilion made primarily with plywood (``<= 20`` sheets) and a CNC machine, to be fabricated both here in Oregon (Philomath City Council Chambers) and in Lima, Peru (LIMINAL Festival).
 
 I felt those straightforward, concrete requirements would make a good first test for **Fabrica** - whose broader mission is facilitating the transformation of real-world requirements into physical form with the help of agentic AI and scriptable modeling tools like **IngeTrazo** and FreeCAD. So I handed over the PDF brief and prompted my way to some very interesting results. Below is the summary of the thread where we pursued two different development styles. I started the afternoon before the meeting, but did most of the interaction with the agent in the early morning before walking in. The experience was extraordinary, watching ideas take shape.
