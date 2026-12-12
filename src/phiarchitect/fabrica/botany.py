@@ -105,6 +105,18 @@ SPECIES_CATALOG: dict[str, SpeciesProfile] = {
         maquette_rgb=(0.78, 0.86, 0.79),
         atlas_uv=(1.0 / 3.0, 0.5, 2.0 / 3.0, 1.0),
     ),
+    "western_redcedar": SpeciesProfile(
+        slug="western_redcedar",
+        common_name="Western Redcedar",
+        botanical_name="Thuja plicata",
+        region="coastal_oregon",
+        habit="conifer_drooping",
+        canonical_hr=3.45,
+        bark_rgb=(0.40, 0.24, 0.17),
+        foliage_rgb=(0.16, 0.34, 0.18),
+        maquette_rgb=(0.76, 0.85, 0.77),
+        atlas_uv=(1.0 / 3.0, 0.5, 2.0 / 3.0, 1.0),
+    ),
     "shore_pine": SpeciesProfile(
         slug="shore_pine",
         common_name="Shore Pine",
@@ -140,6 +152,18 @@ SPECIES_CATALOG: dict[str, SpeciesProfile] = {
         foliage_rgb=(0.17, 0.36, 0.19),
         maquette_rgb=(0.86, 0.78, 0.84),
         atlas_uv=(1.0 / 3.0, 0.0, 2.0 / 3.0, 0.5),
+    ),
+    "california_laurel": SpeciesProfile(
+        slug="california_laurel",
+        common_name="California Laurel (Oregon Myrtle)",
+        botanical_name="Umbellularia californica",
+        region="coastal_oregon",
+        habit="broadleaf_dome",
+        canonical_hr=2.10,
+        bark_rgb=(0.38, 0.34, 0.28),
+        foliage_rgb=(0.18, 0.38, 0.17),
+        maquette_rgb=(0.78, 0.86, 0.75),
+        atlas_uv=(2.0 / 3.0, 0.0, 1.0, 0.5),
     ),
     "fruit_orchard": SpeciesProfile(
         slug="fruit_orchard",
@@ -207,9 +231,11 @@ SPECIES_CATALOG: dict[str, SpeciesProfile] = {
 COASTAL_OREGON_SPECIES: tuple[str, ...] = (
     "sitka_spruce",
     "western_hemlock",
+    "western_redcedar",
     "shore_pine",
     "red_alder",
     "pacific_rhododendron",
+    "california_laurel",
     "fruit_orchard",
 )
 

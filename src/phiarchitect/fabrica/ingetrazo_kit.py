@@ -831,9 +831,11 @@ def build_personal_component_library(
     coastal_heights = {
         "sitka_spruce": 24.0,
         "western_hemlock": 20.0,
+        "western_redcedar": 22.0,
         "shore_pine": 10.0,
         "red_alder": 14.0,
         "pacific_rhododendron": 3.2,
+        "california_laurel": 12.0,
         "fruit_orchard": 5.0,
     }
     for slug in COASTAL_OREGON_SPECIES:

@@ -43,6 +43,15 @@ def test_canonical_activities_and_cli(capsys: pytest.CaptureFixture[str]) -> Non
     assert pkg.run(["species", "--json"]) == 0
     sp_list = json.loads(capsys.readouterr().out)
     assert len(sp_list) == len(SPECIES_CATALOG)
+    assert len(SPECIES_CATALOG) == 12
+    assert {
+        "sitka_spruce",
+        "western_hemlock",
+        "western_redcedar",
+        "pacific_rhododendron",
+        "california_laurel",
+        "red_alder",
+    }.issubset(COASTAL_OREGON_SPECIES)
     assert any(item["slug"] == "sitka_spruce" for item in sp_list)
 
 
