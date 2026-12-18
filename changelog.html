@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://phiarchitect.github.io/fabrica/changelog.html" />
-  <meta name="description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.2.0 botanical and site-planning modules." />
+  <meta name="description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.4.0 sequential cabin systems, material sections, and IFC4.3 BIM takeoffs." />
   <meta property="og:site_name" content="phi ARCHITECT" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Changelog — Fabrica • phi ARCHITECT" />
-  <meta property="og:description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.2.0 botanical and site-planning modules." />
+  <meta property="og:description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.4.0 sequential cabin systems, material sections, and IFC4.3 BIM takeoffs." />
   <meta property="og:url" content="https://phiarchitect.github.io/fabrica/changelog.html" />
   <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,14 +24,14 @@
   <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Fabrica • phi ARCHITECT" />
-  <meta name="twitter:description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.2.0 botanical and site-planning modules." />
+  <meta name="twitter:description" content="Release history for phiarchitect/fabrica from v0.1.0 initialization through v0.4.0 sequential cabin systems, material sections, and IFC4.3 BIM takeoffs." />
   <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=ea5fcf70" />
-  <link rel="stylesheet" type="text/css" href="_static/css/styles.css?v=89b465f5" />
+  <link rel="stylesheet" type="text/css" href="_static/css/styles.css?v=13d04dd5" />
   <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="_static/css/geometor-svg.css?v=59938cd4" />
   <link rel="stylesheet" type="text/css" href="_static/css/image_lightbox.css?v=36039985" />
@@ -96,7 +96,29 @@
         <section class="level-1" id="changelog">
         <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
         <section class="level-2" id="id1">
-        <h2>0.2.1 (2026-12-07)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <h2>0.4.0 (2026-12-18)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <p><strong>added</strong></p>
+        <ul class="simple">
+        <li><p>Added sequential multi-layer building systems &amp; BIM takeoff compiler (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.systems</span></code>) with <code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">x</span> <span class="pre">16</span> <span class="pre">ft</span></code> three-room cabin testbed (<code class="docutils literal notranslate"><span class="pre">projects/cabin-systems/build_cabin_systems.py</span></code>):
+        - <strong>Foundational Geometry &amp; Dual Framing Edges</strong> (<code class="docutils literal notranslate"><span class="pre">CabinBaseGeometry</span></code>, <code class="docutils literal notranslate"><span class="pre">FramingTypeSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">FramingEdgeSpec</span></code>) with explicit reference/opposite faces, <code class="docutils literal notranslate"><span class="pre">through</span></code> vs. <code class="docutils literal notranslate"><span class="pre">butt</span></code> trims, 3-stud California corners, 3-stud U-channel intersections (zero solid blocks), flush interlocking double top plates, bearing vs. non-bearing differentiation (headers/jacks vs. flat head nailers), and semantic opening anchors (<code class="docutils literal notranslate"><span class="pre">grid_label</span></code>, <code class="docutils literal notranslate"><span class="pre">stud_station</span></code>, <code class="docutils literal notranslate"><span class="pre">bay_span_m</span></code>).
+        - <strong>Foundation, Floor Platform &amp; Birdsmouth Gable Roof</strong> (<code class="docutils literal notranslate"><span class="pre">FoundationFloorSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">RoofCeilingSpec</span></code>) unfolding strip/pier footings, air-gapped girder pockets, stem XPS, treated mudsills, <code class="docutils literal notranslate"><span class="pre">3-ply</span> <span class="pre">2x10</span></code> girder, <code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">in.</span> <span class="pre">o.c.</span></code> floor joists, parallel-partition backing joist, staggered <code class="docutils literal notranslate"><span class="pre">4x8</span></code> subfloor sheets, ceiling ties, rafters, and beveled gable studs (<code class="docutils literal notranslate"><span class="pre">355</span> <span class="pre">/</span> <span class="pre">355</span></code> watertight solids).
+        - <strong>Sequential Outer &amp; Per-Room Inner Shells + Headless Compiler Loop</strong> (<code class="docutils literal notranslate"><span class="pre">describe_cabin_system</span></code>, <code class="docutils literal notranslate"><span class="pre">lint_cabin_system</span></code>, <code class="docutils literal notranslate"><span class="pre">impact_cabin_system</span></code>, <code class="docutils literal notranslate"><span class="pre">render_cabin_plan_svg</span></code>) verifying continuous outer sheathing/XPS lapping the rim joist and discrete per-room inner shells.
+        - <strong>Full BIM Stock Tagging &amp; Dual IFC4 / IFC4.3 Export</strong> (<code class="docutils literal notranslate"><span class="pre">BimStoreySpec</span></code>, <code class="docutils literal notranslate"><span class="pre">BimTagSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">classify_bim_tag</span></code>, <code class="docutils literal notranslate"><span class="pre">summarize_bim_stock_schedule</span></code>) mapping <code class="docutils literal notranslate"><span class="pre">358</span></code> elements (<code class="docutils literal notranslate"><span class="pre">355</span></code> physical + <code class="docutils literal notranslate"><span class="pre">3</span></code> watertight <code class="docutils literal notranslate"><span class="pre">IfcSpace</span></code> room volumes) across 4 storeys with honest 1-sided sheet areas (<code class="docutils literal notranslate"><span class="pre">IfcWall</span></code>/<code class="docutils literal notranslate"><span class="pre">IfcSlab</span></code>/<code class="docutils literal notranslate"><span class="pre">IfcRoof</span></code>) into 7-stage IngeTrazo <code class="docutils literal notranslate"><span class="pre">.igz</span></code>, <code class="docutils literal notranslate"><span class="pre">cabin_takeoff.json</span></code>/<code class="docutils literal notranslate"><span class="pre">.csv</span></code>, and validated <code class="docutils literal notranslate"><span class="pre">IFC4</span></code> / <code class="docutils literal notranslate"><span class="pre">IFC4X3_ADD2</span></code> exports.</p></li>
+        <li><p>Added Foundation Geometry compiler (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.foundation</span></code>), 11 single-source architectural &amp; Pacioli fine-wood material cards (<code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.materials</span></code>, <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.blender_materials</span></code>), IngeTrazo <code class="docutils literal notranslate"><span class="pre">v0.6.5.1</span></code> Early Inspection Packs (<code class="docutils literal notranslate"><span class="pre">attach_inspection_pack</span></code> in <code class="docutils literal notranslate"><span class="pre">ingetrazo_kit.py</span></code>), and the 4-engine <code class="docutils literal notranslate"><span class="pre">projects/material-sections/</span></code> benchmark.</p></li>
+        <li><p>Expanded <code class="docutils literal notranslate"><span class="pre">LESSONS_LEDGER</span></code> from 21 to 27 instrumental process lessons across Foundation Geometry, Flush Screen-Space Cut Lines, Early IngeTrazo Inspection Packs, Sequential Framing Edges &amp; Material-Neutral Plan Geometry, Describe/Lint/Impact Compiler Loops, and 1-Sided BIM/IFC4.3 Takeoffs, plus dated logs (<code class="docutils literal notranslate"><span class="pre">26.351-065400</span></code>, <code class="docutils literal notranslate"><span class="pre">26.352-091600</span></code>) and galleries (<code class="docutils literal notranslate"><span class="pre">material-sections</span></code>, <code class="docutils literal notranslate"><span class="pre">wood-materials</span></code>, <code class="docutils literal notranslate"><span class="pre">cabin-systems</span></code>).</p></li>
+        <li><p>Expanded coastal botany species catalog in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.botany</span></code> with <code class="docutils literal notranslate"><span class="pre">western_redcedar</span></code> and <code class="docutils literal notranslate"><span class="pre">california_laurel</span></code> (12 total species).</p></li>
+        </ul>
+        </section>
+        <section class="level-2" id="id2">
+        <h2>0.3.0 (2026-12-11)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+        <p><strong>added</strong></p>
+        <ul class="simple">
+        <li><p>Added Mount Angel Broad-Site survey/GIS pipeline (<code class="docutils literal notranslate"><span class="pre">projects/mount-angel-site/</span></code>) with 20 cm OSIP aerial geodetic calibration, 1 m LiDAR NAVD88 locking, Marion County layer fetchers, and 3D tracing packs.</p></li>
+        <li><p>Expanded <code class="docutils literal notranslate"><span class="pre">LESSONS_LEDGER</span></code> from 16 to 21 instrumental craft lessons (lessons 17–21: <code class="docutils literal notranslate"><span class="pre">osip-sub20cm-geodetic-datum-lock</span></code>, <code class="docutils literal notranslate"><span class="pre">seamless-valley-apron-analytical-mist</span></code>, <code class="docutils literal notranslate"><span class="pre">cycles-exterior-pbr-anti-flicker</span></code>, <code class="docutils literal notranslate"><span class="pre">broad-site-director-and-sharded-l4</span></code>, <code class="docutils literal notranslate"><span class="pre">git-snapshot-archaeology</span></code>) with mirrored Sphinx lesson cards.</p></li>
+        </ul>
+        </section>
+        <section class="level-2" id="id3">
+        <h2>0.2.1 (2026-12-07)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Expanded <code class="docutils literal notranslate"><span class="pre">LESSONS_LEDGER</span></code> from 14 to 16 instrumental process lessons in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.lessons</span></code> with mirrored Sphinx lesson cards:
@@ -105,8 +127,8 @@
         <li><p>Published dated studio dispatch <code class="docutils literal notranslate"><span class="pre">docsrc/log/26.341-165500/index.rst</span></code> documenting the Mount Angel Runpod RTX 4090 QHD production workflow with verified Midnight Stars and Dawn Clouds plates.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id2">
-        <h2>0.2.0 (2026-12-06)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id4">
+        <h2>0.2.0 (2026-12-06)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
         <p><strong>added</strong></p>
         <ul class="simple">
         <li><p>Added canonical 8-Activity architectural taxonomy (<code class="docutils literal notranslate"><span class="pre">ActivityDomain</span></code>, <code class="docutils literal notranslate"><span class="pre">SiteDatum</span></code>, <code class="docutils literal notranslate"><span class="pre">ActivityLayerSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">CANONICAL_ACTIVITY_LAYERS</span></code>, <code class="docutils literal notranslate"><span class="pre">get_activity_layer</span></code>) aligned to <code class="docutils literal notranslate"><span class="pre">phiarchitect/orders</span></code> and <code class="docutils literal notranslate"><span class="pre">phi-WORKS/orders</span></code> (Yeomans Scale 1–8 and Permaculture Zones 0–5), plus <code class="docutils literal notranslate"><span class="pre">TradeDivision.LANDSCAPE</span></code>/<code class="docutils literal notranslate"><span class="pre">FURNISHINGS</span></code> and <code class="docutils literal notranslate"><span class="pre">ToolchainTarget.BLENDER_CYCLES</span></code>/<code class="docutils literal notranslate"><span class="pre">INGETRAZO_EXTENSION</span></code> in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.vocabulary</span></code>.</p></li>
@@ -123,8 +145,8 @@
         <li><p>Added package-data declaration in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> so <code class="docutils literal notranslate"><span class="pre">assets/site_viewer.html</span></code> ships cleanly in distributions.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id3">
-        <h2>0.1.0 (2026-12-03)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id5">
+        <h2>0.1.0 (2026-12-03)<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Initialized <code class="docutils literal notranslate"><span class="pre">phiarchitect/fabrica</span></code> as the grounded AI-augmented architecture sibling to <code class="docutils literal notranslate"><span class="pre">phiarchitect/holonica</span></code>.</p></li>
         <li><p>Added grounded domain vocabulary (<code class="docutils literal notranslate"><span class="pre">TradeDivision</span></code>, <code class="docutils literal notranslate"><span class="pre">ToolchainTarget</span></code>, <code class="docutils literal notranslate"><span class="pre">DesignRequirement</span></code>, <code class="docutils literal notranslate"><span class="pre">AssemblySpec</span></code>, <code class="docutils literal notranslate"><span class="pre">ProjectBrief</span></code>) in <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica.vocabulary</span></code>.</p></li>
@@ -172,11 +194,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="log/26.352-091600/index.html">Sequential Building Systems, 1-Sided BIM/IFC Takeoffs & Material-Neutral Plan Geometry</a></li>
+        <li><a href="log/26.351-065400/index.html">Foundation Geometry, Early IngeTrazo Inspection Packs & Wood Material Lab</a></li>
         <li><a href="log/26.341-165500/index.html">Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD</a></li>
         <li><a href="log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
         <li><a href="log/26.340-154000/index.html">Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine</a></li>
-        <li><a href="log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
-        <li><a href="log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -188,28 +210,40 @@
         <li><a href="tags/aerial-tracing.html">aerial-tracing</a></li>
         <li><a href="tags/arborea-90.html">arborea-90</a></li>
         <li><a href="tags/architecture.html">architecture</a></li>
+        <li><a href="tags/archlang.html">archlang</a></li>
         <li><a href="tags/behind-the-scenes.html">behind-the-scenes</a></li>
         <li><a href="tags/blender-5.2.html">blender-5.2</a></li>
+        <li><a href="tags/blender-5.3.html">blender-5.3</a></li>
         <li><a href="tags/botany.html">botany</a></li>
         <li><a href="tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="tags/cabin-systems.html">cabin-systems</a></li>
         <li><a href="tags/celestial-sky.html">celestial-sky</a></li>
+        <li><a href="tags/cmu-block.html">cmu-block</a></li>
         <li><a href="tags/code-generation.html">code-generation</a></li>
         <li><a href="tags/corner-90.html">corner-90</a></li>
         <li><a href="tags/crossing-hubs.html">crossing-hubs</a></li>
         <li><a href="tags/dialogue.html">dialogue</a></li>
         <li><a href="tags/fabrica.html">fabrica</a></li>
+        <li><a href="tags/foundation-geometry.html">foundation-geometry</a></li>
+        <li><a href="tags/foundational-geometry.html">foundational-geometry</a></li>
+        <li><a href="tags/framing-edges.html">framing-edges</a></li>
+        <li><a href="tags/freecad.html">freecad</a></li>
         <li><a href="tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="tags/half-lap.html">half-lap</a></li>
+        <li><a href="tags/ifc4.html">ifc4</a></li>
+        <li><a href="tags/ifc4x3.html">ifc4x3</a></li>
         <li><a href="tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="tags/init.html">init</a></li>
         <li><a href="tags/lidar.html">lidar</a></li>
         <li><a href="tags/lima.html">lima</a></li>
         <li><a href="tags/marion-county.html">marion-county</a></li>
         <li><a href="tags/mcp.html">mcp</a></li>
+        <li><a href="tags/mep.html">mep</a></li>
         <li><a href="tags/mobile-gallery.html">mobile-gallery</a></li>
         <li><a href="tags/mount-angel.html">mount-angel</a></li>
         <li><a href="tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="tags/optix.html">optix</a></li>
+        <li><a href="tags/pacioli.html">pacioli</a></li>
         <li><a href="tags/philomath.html">philomath</a></li>
         <li><a href="tags/phyllo-bend.html">phyllo-bend</a></li>
         <li><a href="tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
@@ -220,13 +254,17 @@
         <li><a href="tags/qhd.html">qhd</a></li>
         <li><a href="tags/rtx-4090.html">rtx-4090</a></li>
         <li><a href="tags/runpod.html">runpod</a></li>
+        <li><a href="tags/sections.html">sections</a></li>
+        <li><a href="tags/sequential-shells.html">sequential-shells</a></li>
         <li><a href="tags/site-planning.html">site-planning</a></li>
         <li><a href="tags/studio-remote.html">studio-remote</a></li>
+        <li><a href="tags/takeoff.html">takeoff</a></li>
         <li><a href="tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="tags/tree-columns.html">tree-columns</a></li>
         <li><a href="tags/vertex-90.html">vertex-90</a></li>
         <li><a href="tags/visual-review.html">visual-review</a></li>
         <li><a href="tags/webgl2.html">webgl2</a></li>
+        <li><a href="tags/wood-materials.html">wood-materials</a></li>
         <li><a href="tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -236,20 +274,28 @@
       <ul>
         <li><a href="categories/architecture.html">architecture</a></li>
         <li><a href="categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="categories/bim.html">bim</a></li>
         <li><a href="categories/blender.html">blender</a></li>
         <li><a href="categories/botany.html">botany</a></li>
+        <li><a href="categories/cad.html">cad</a></li>
         <li><a href="categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="categories/framing.html">framing</a></li>
         <li><a href="categories/geometry.html">geometry</a></li>
         <li><a href="categories/gpu-cloud.html">gpu-cloud</a></li>
+        <li><a href="categories/ifc.html">ifc</a></li>
         <li><a href="categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="categories/initialization.html">initialization</a></li>
         <li><a href="categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="categories/lidar.html">lidar</a></li>
+        <li><a href="categories/materials.html">materials</a></li>
         <li><a href="categories/process.html">process</a></li>
         <li><a href="categories/rendering.html">rendering</a></li>
         <li><a href="categories/site-planning.html">site-planning</a></li>
         <li><a href="categories/studio.html">studio</a></li>
+        <li><a href="categories/systems.html">systems</a></li>
+        <li><a href="categories/verification.html">verification</a></li>
+        <li><a href="categories/workflow.html">workflow</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
@@ -287,7 +333,7 @@
 
   <script src="_static/jquery.js?v=5d32c60e"></script>
   <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="_static/documentation_options.js?v=e259d695"></script>
+  <script src="_static/documentation_options.js?v=6c02275b"></script>
   <script src="_static/doctools.js?v=fd6eb6e6"></script>
   <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="_static/js/collection_controls.js?v=aec22690"></script>

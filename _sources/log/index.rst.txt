@@ -16,3 +16,9 @@ Chronological design experiments, process critiques, and software milestones for
    :type: log
    :sort: date
    :reverse:
+
+.. toctree::
+   :hidden:
+   :glob:
+
+   */index

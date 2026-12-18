@@ -16,3 +16,12 @@ Every plate is projected straight from verified Python geometry, LiDAR rasters, 
    :type: gallery
    :sort: order
    :layout: cards
+
+.. toctree::
+   :hidden:
+
+   timber-tectonics-2026
+   mount-angel-butte
+   material-sections
+   wood-materials
+   cabin-systems

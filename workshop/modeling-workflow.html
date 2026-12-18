@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fabrica Modeling, Inspection &amp; Cloud-Cycles Workflow Guide — Fabrica • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/fabrica/workshop/modeling-workflow.html" />
+  <meta name="description" content="Fabrica unifies architectural modeling around a single parametric Python specification that compiles cleanly into IngeTrazo, FreeCAD (Maker), interactive WebGL2, and cloud Cycles without…" />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Fabrica Modeling, Inspection &amp; Cloud-Cycles Workflow Guide — Fabrica • phi ARCHITECT" />
+  <meta property="og:description" content="Fabrica unifies architectural modeling around a single parametric Python specification that compiles cleanly into IngeTrazo, FreeCAD (Maker), interactive WebGL2, and cloud Cycles without…" />
+  <meta property="og:url" content="https://phiarchitect.github.io/fabrica/workshop/modeling-workflow.html" />
+  <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fabrica Modeling, Inspection &amp; Cloud-Cycles Workflow Guide — Fabrica • phi ARCHITECT" />
+  <meta name="twitter:description" content="Fabrica unifies architectural modeling around a single parametric Python specification that compiles cleanly into IngeTrazo, FreeCAD (Maker), interactive WebGL2, and cloud Cycles without…" />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/styles.css?v=13d04dd5" />
+  <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/geometor-svg.css?v=59938cd4" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" href="../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../_static/logo.png" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../index.html" title="Home">
+        <img src="../_static/medallion.svg" class="logo" alt="PHI ARCHITECT fabrica"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">fabrica</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="index.html" class="is-active" aria-selected="true" >Workshop</a>
+        </li>
+        <li>
+          <a href="../lessons/index.html"  >Lessons</a>
+        </li>
+        <li>
+          <a href="../gallery/index.html"  >Gallery</a>
+        </li>
+        <li>
+          <a href="../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="index.html">Workshop</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">Fabrica Modeling, Inspection & Cloud-Cycles…</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="docent-manual.html" title="Docent &amp; Manual Clerk">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../lessons/index.html" title="Processes &amp; Lessons Learned"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="fabrica-modeling-inspection-cloud-cycles-workflow-guide">
+        <h1>Fabrica Modeling, Inspection &amp; Cloud-Cycles Workflow Guide<a class="headerlink" href="#fabrica-modeling-inspection-cloud-cycles-workflow-guide" title="Link to this heading">¶</a></h1>
+        <p class="rubric">Foundation First. Inspect Early in IngeTrazo. Render Heavy in the Cloud.</p>
+        <p><strong>Fabrica</strong> unifies architectural modeling around a single parametric Python specification that compiles cleanly into <strong>IngeTrazo</strong>, <strong>FreeCAD (Maker)</strong>, <strong>interactive WebGL2</strong>, and <strong>cloud Cycles</strong> without geometry drift or duplicate material constants.</p>
+        <nav class="contents local" id="workflow-sections">
+        <p class="topic-title">Workflow Sections</p>
+        <ul class="simple">
+        <li><p><a class="reference internal" href="#five-stage-execution-pipeline" id="id4">Five-Stage Execution Pipeline</a></p></li>
+        <li><p><a class="reference internal" href="#stage-1-contract-ingetrazo-early-inspection-pack" id="id5">Stage 1 Contract: IngeTrazo Early Inspection Pack</a></p></li>
+        <li><p><a class="reference internal" href="#dual-lane-cloud-cycles-handoff" id="id6">Dual-Lane Cloud Cycles Handoff</a></p></li>
+        <li><p><a class="reference internal" href="#strict-three-tier-artifact-collection-policy" id="id7">Strict Three-Tier Artifact Collection Policy</a></p></li>
+        <li><p><a class="reference internal" href="#ingetrazo-v0-6-5-1-rendering-capabilities-open-gaps" id="id8">IngeTrazo <code class="docutils literal notranslate"><span class="pre">v0.6.5.1</span></code> Rendering Capabilities &amp; Open Gaps</a></p></li>
+        </ul>
+        </nav>
+        <p>—</p>
+        <section class="level-2" id="five-stage-execution-pipeline">
+        <h2><a class="toc-backref" href="#id4" role="doc-backlink">Five-Stage Execution Pipeline</a><a class="headerlink" href="#five-stage-execution-pipeline" title="Link to this heading">¶</a></h2>
+        <ol class="arabic">
+        <li><p><strong>Stage 0 — Foundation Spec (``phiarchitect.fabrica``)</strong>
+        Define the project strictly from <a class="reference internal" href="../modules/api/phiarchitect/fabrica/foundation/index.html#phiarchitect.fabrica.foundation.DatumGrid" title="phiarchitect.fabrica.foundation.DatumGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatumGrid</span></code></a> structural axes, named <a class="reference internal" href="../modules/api/phiarchitect/fabrica/foundation/index.html#phiarchitect.fabrica.foundation.ParameterSet" title="phiarchitect.fabrica.foundation.ParameterSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterSet</span></code></a> variables, closed <a class="reference internal" href="../modules/api/phiarchitect/fabrica/foundation/index.html#phiarchitect.fabrica.foundation.Sketch2D" title="phiarchitect.fabrica.foundation.Sketch2D"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sketch2D</span></code></a> profiles (counter-clockwise outer loops + clockwise inner voids), and push-pull <a class="reference internal" href="../modules/api/phiarchitect/fabrica/foundation/index.html#phiarchitect.fabrica.foundation.SolidOp" title="phiarchitect.fabrica.foundation.SolidOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidOp</span></code></a> operations bound to <a class="reference internal" href="../modules/api/phiarchitect/fabrica/materials/index.html#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a> cards.</p>
+        <p><em>Verification gate:</em> <code class="docutils literal notranslate"><span class="pre">unpaired_edges</span> <span class="pre">==</span> <span class="pre">0</span></code> on every solid plus deterministic analytical volume, surface area, mass, and embodied carbon totals.</p>
+        </li>
+        <li><p><strong>Stage 1 — Early Interactive Inspection in IngeTrazo (Primary Design Gate)</strong>
+        Immediately after Stage 0 compiles, emit an <strong>IngeTrazo Early Inspection Pack</strong> (<code class="docutils literal notranslate"><span class="pre">.igz</span></code> + <code class="docutils literal notranslate"><span class="pre">.igmat</span></code>) using <a class="reference internal" href="../modules/api/phiarchitect/fabrica/ingetrazo_kit/index.html#phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers" title="phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_foundation_datum_layers()</span></code></a>, <a class="reference internal" href="../modules/api/phiarchitect/fabrica/ingetrazo_kit/index.html#phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers" title="phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers"><code class="xref py py-func docutils literal notranslate"><span class="pre">scaffold_material_layers()</span></code></a>, and <a class="reference internal" href="../modules/api/phiarchitect/fabrica/ingetrazo_kit/index.html#phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack" title="phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack"><code class="xref py py-func docutils literal notranslate"><span class="pre">attach_inspection_pack()</span></code></a>. Review proportions, junctions, thermal continuity, and section hatches directly in IngeTrazo <code class="docutils literal notranslate"><span class="pre">v0.6.5.1</span></code> before committing to expensive raytracing, optionally alongside the live zero-install WebGL2 Section Explorer.</p></li>
+        <li><p><strong>Stage 2 — Fabrication B-Rep Verification (FreeCAD ``1.1.3`` / ``maker``)</strong>
+        When hardware fasteners, CNC joinery clearances, STEP exchange, or OpenCASCADE mass/CoG sign-off are required, compile the same <code class="docutils literal notranslate"><span class="pre">FoundationModel</span></code> into parametric <code class="docutils literal notranslate"><span class="pre">App::VarSet</span></code> + <code class="docutils literal notranslate"><span class="pre">Sketcher::SketchObject</span></code> + <code class="docutils literal notranslate"><span class="pre">Part::Extrusion</span></code> <code class="docutils literal notranslate"><span class="pre">.FCStd</span></code> assemblies and <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code> cards.</p></li>
+        <li><p><strong>Stage 3 — Local Draft -&gt; Dual-Lane Cloud Cycles (``render-ops``)</strong>
+        Run cheap local sanity passes first (IngeTrazo OpenGL viewport snaps at ~1 s/frame, WebGL2 at 60 fps, or 16–32 sample Cycles lookdev checks), then dispatch compact render bundles (~5–25 MB) to cloud GPUs (Colab G4/L4 or Runpod RTX 4090/5090 / L40S) via <code class="docutils literal notranslate"><span class="pre">render-ops</span></code>.</p></li>
+        <li><p><strong>Stage 4 — Artifact Promotion &amp; Living Documentation (``publish``)</strong>
+        Reconcile cross-engine metrics into <code class="docutils literal notranslate"><span class="pre">metrics_report.json</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0.50%</span></code> gate, achieving <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.04%</span></code> in the material-sections study), promote curated web-ready plates into <code class="docutils literal notranslate"><span class="pre">docsrc/_static/&lt;project&gt;/</span></code>, add gallery decks and distilled lessons in <a class="reference internal" href="../modules/api/phiarchitect/fabrica/lessons/index.html#module-phiarchitect.fabrica.lessons" title="phiarchitect.fabrica.lessons"><code class="xref py py-mod docutils literal notranslate"><span class="pre">phiarchitect.fabrica.lessons</span></code></a>, and compile with <code class="docutils literal notranslate"><span class="pre">publish</span> <span class="pre">build</span></code>.</p></li>
+        </ol>
+        <p>—</p>
+        </section>
+        <section class="level-2" id="stage-1-contract-ingetrazo-early-inspection-pack">
+        <h2><a class="toc-backref" href="#id5" role="doc-backlink">Stage 1 Contract: IngeTrazo Early Inspection Pack</a><a class="headerlink" href="#stage-1-contract-ingetrazo-early-inspection-pack" title="Link to this heading">¶</a></h2>
+        <p>Rather than opening raw untagged geometry, every Fabrica <cite>.igz</cite> delivers a structured workspace ready for one-click exploration:</p>
+        <div class="table-wrap docutils container">
+        <table class="docutils align-default" id="id1">
+        <caption><span class="caption-text">IngeTrazo <code class="docutils literal notranslate"><span class="pre">v0.6.5.1</span></code> Inspection Pack Structure</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+        <colgroup>
+        <col style="width: 22.0%" />
+        <col style="width: 32.0%" />
+        <col style="width: 46.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Component</p></th>
+        <th class="head"><p>Standard Names / Folders</p></th>
+        <th class="head"><p>Purpose During Early Design Review</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><strong>Layer Folder ``00_Foundation``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">00_Foundation_Datums</span></code> (center, locked), <code class="docutils literal notranslate"><span class="pre">00_Foundation_Sketches</span></code> (dashed, locked)</p></td>
+        <td><p>Inspect datum gridlines, elevation frames, and 2D push-pull footprint loops under or without solids.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><strong>Layer Folder ``01_Materials``</strong></p></td>
+        <td><p>One <code class="docutils literal notranslate"><span class="pre">Mat_&lt;slug&gt;</span></code> layer per <a class="reference internal" href="../modules/api/phiarchitect/fabrica/materials/index.html#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a></p></td>
+        <td><p>Pre-wired with native <code class="docutils literal notranslate"><span class="pre">core.hatches</span></code> pattern, ink color, ground tint, and <code class="docutils literal notranslate"><span class="pre">cut_weight</span></code> for independent system toggles and <code class="docutils literal notranslate"><span class="pre">fill={&quot;pattern&quot;:</span> <span class="pre">&quot;layers&quot;}</span></code> section hatching.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><strong>Preset ``SectionPlane`` Cuts</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">A-A</span></code> (longitudinal/envelope), <code class="docutils literal notranslate"><span class="pre">B-B</span></code> (frame/cross), <code class="docutils literal notranslate"><span class="pre">C-C</span></code> (horizontal plan), <code class="docutils literal notranslate"><span class="pre">D-D</span></code> (oblique 3D cutaway)</p></td>
+        <td><p>Pre-positioned display cuts with layer hatches enabled; deactivated on file open so the model starts unclipped.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><strong>Scene Folder ``01_Overview``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">01_Iso_Overview</span></code>, <code class="docutils literal notranslate"><span class="pre">01b_Iso_With_Sketches</span></code></p></td>
+        <td><p>One-click perspective views with SSAO and NOAA June shadows, either clean or overlaid with foundation sketches.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><strong>Scene Folder ``02_Sections``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">02_&lt;sym&gt;_&lt;cut&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">03_&lt;sym&gt;_Sketch</span></code></p></td>
+        <td><p>Each tab activates its <code class="docutils literal notranslate"><span class="pre">SectionPlane</span></code> UID, frames the cut, and restores either shaded+hatches or <code class="docutils literal notranslate"><span class="pre">hand_drawn</span></code> sketch ink style.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><strong>Scene Folder ``03_Audits``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">07_Foundation_Sketches</span></code>, <code class="docutils literal notranslate"><span class="pre">08_Structure_Only</span></code>, <code class="docutils literal notranslate"><span class="pre">09_Thermal_Envelope</span></code></p></td>
+        <td><p>Instant visibility isolation of sketches only, structural frame/foundation, or rigid insulation &amp; glazing continuity.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        <p>—</p>
+        </section>
+        <section class="level-2" id="dual-lane-cloud-cycles-handoff">
+        <h2><a class="toc-backref" href="#id6" role="doc-backlink">Dual-Lane Cloud Cycles Handoff</a><a class="headerlink" href="#dual-lane-cloud-cycles-handoff" title="Link to this heading">¶</a></h2>
+        <p>Production Cycles runs split cleanly across two complementary cloud lanes orchestrated through the <code class="docutils literal notranslate"><span class="pre">remote-render</span></code> workflow and <code class="docutils literal notranslate"><span class="pre">render-ops</span></code> subagent:</p>
+        <div class="table-wrap docutils container">
+        <table class="docutils align-default" id="id2">
+        <caption><span class="caption-text">Dual-Lane Cloud GPU Render Strategy</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+        <colgroup>
+        <col style="width: 18.0%" />
+        <col style="width: 38.0%" />
+        <col style="width: 44.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Lane</p></th>
+        <th class="head"><p>Payload &amp; Engine</p></th>
+        <th class="head"><p>Ideal Deliverables &amp; Advantages</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><strong>Lane A: Render Studio</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">.igz</span></code> + <code class="docutils literal notranslate"><span class="pre">fabrica_architectural_solids.igmat</span></code> + <code class="docutils literal notranslate"><span class="pre">job.json</span></code> + IngeTrazo <code class="docutils literal notranslate"><span class="pre">render_studio</span></code> (<code class="docutils literal notranslate"><span class="pre">studio_scene.py</span></code> + <code class="docutils literal notranslate"><span class="pre">croquis_engine</span></code>)</p></td>
+        <td><p>Architectural lighting presets (<code class="docutils literal notranslate"><span class="pre">clear</span></code>, <code class="docutils literal notranslate"><span class="pre">golden_hour</span></code>, <code class="docutils literal notranslate"><span class="pre">white_model</span></code>, <code class="docutils literal notranslate"><span class="pre">overcast</span></code>, <code class="docutils literal notranslate"><span class="pre">interior</span></code>, <code class="docutils literal notranslate"><span class="pre">night</span></code>), <code class="docutils literal notranslate"><span class="pre">Material.render</span></code> channels (<code class="docutils literal notranslate"><span class="pre">edge_radius</span></code>, <code class="docutils literal notranslate"><span class="pre">brushed</span></code>, <code class="docutils literal notranslate"><span class="pre">coat</span></code>, <code class="docutils literal notranslate"><span class="pre">thin</span></code>), and ~4s ink outlines faithful to the IngeTrazo scene.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><strong>Lane B: 3D Solid Section</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">scene.json</span></code> + custom procedural Blender script (<code class="docutils literal notranslate"><span class="pre">build_blender_sections.py</span></code>) with <code class="docutils literal notranslate"><span class="pre">EXACT</span></code> Boolean cutters &amp; object-space grain/aggregate shaders</p></td>
+        <td><p>Hero close-up material section cuts displaying true internal end-grain rings (aligned to <code class="docutils literal notranslate"><span class="pre">grain_axis</span></code>), CLT cross-plies, concrete aggregate, and <strong>binary-halving 30 fps QHD animation sweeps</strong> (<code class="docutils literal notranslate"><span class="pre">stride</span> <span class="pre">4</span> <span class="pre">-&gt;</span> <span class="pre">2</span> <span class="pre">-&gt;</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">--resume</span></code> checkpoints, remote Pod MP4 encode, mandatory GPU teardown).</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        <p>—</p>
+        </section>
+        <section class="level-2" id="strict-three-tier-artifact-collection-policy">
+        <h2><a class="toc-backref" href="#id7" role="doc-backlink">Strict Three-Tier Artifact Collection Policy</a><a class="headerlink" href="#strict-three-tier-artifact-collection-policy" title="Link to this heading">¶</a></h2>
+        <p>Heavy CAD binaries and multi-megabyte raw render directories must not bloat Git history, while curated proofs and reproducible definitions must remain versioned:</p>
+        <div class="table-wrap docutils container">
+        <table class="docutils align-default" id="id3">
+        <caption><span class="caption-text">Three-Tier Artifact Storage Contract</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+        <colgroup>
+        <col style="width: 20.0%" />
+        <col style="width: 34.0%" />
+        <col style="width: 16.0%" />
+        <col style="width: 30.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Tier</p></th>
+        <th class="head"><p>Location</p></th>
+        <th class="head"><p>Git Tracked</p></th>
+        <th class="head"><p>Contents &amp; Purpose</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><strong>Tier 1: Source &amp; Curated Proofs</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">src/phiarchitect/fabrica/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/*.py</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/materials/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/metrics_report.json</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/COMPARISON.md</span></code>, <code class="docutils literal notranslate"><span class="pre">docsrc/_static/&lt;slug&gt;/</span></code></p></td>
+        <td><p><strong>Yes</strong></p></td>
+        <td><p>Single-source foundation specs, <code class="docutils literal notranslate"><span class="pre">.igmat</span></code> / <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code> cards, reconciled cross-engine takeoffs, comparison reports, and curated web-ready PNG plates for Sphinx docs &amp; Git Snapshot Archaeology.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><strong>Tier 2: Local Build Cache</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/outputs/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/viewer/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/renders/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/&lt;slug&gt;/data/</span></code></p></td>
+        <td><p><strong>No</strong> (<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>)</p></td>
+        <td><p>Regenerable <code class="docutils literal notranslate"><span class="pre">.igz</span></code>, <code class="docutils literal notranslate"><span class="pre">.FCStd</span></code>, <code class="docutils literal notranslate"><span class="pre">.blend</span></code>, <code class="docutils literal notranslate"><span class="pre">.glb</span></code>, interactive <code class="docutils literal notranslate"><span class="pre">scene.json</span></code> caches, raw multi-engine PNG sweeps, and temporary Render Studio job trees.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><strong>Tier 3: Cloud Media Archive</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">gdrive:PHOTON-MEDIA/&lt;project&gt;/</span></code> (via <code class="docutils literal notranslate"><span class="pre">studio</span></code> / <code class="docutils literal notranslate"><span class="pre">rclone</span></code>)</p></td>
+        <td><p><strong>No</strong></p></td>
+        <td><p>Production 4K / QHD Cycles stills, EXR passes, full <code class="docutils literal notranslate"><span class="pre">2560x1440</span></code> 30 fps MP4 masters, cloud frame checkpoints, and raw archival scans.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        <p>—</p>
+        </section>
+        <section class="level-2" id="ingetrazo-v0-6-5-1-rendering-capabilities-open-gaps">
+        <h2><a class="toc-backref" href="#id8" role="doc-backlink">IngeTrazo <code class="docutils literal notranslate"><span class="pre">v0.6.5.1</span></code> Rendering Capabilities &amp; Open Gaps</a><a class="headerlink" href="#ingetrazo-v0-6-5-1-rendering-capabilities-open-gaps" title="Link to this heading">¶</a></h2>
+        <p>Current verified capabilities tested in <code class="docutils literal notranslate"><span class="pre">projects/material-sections/</span></code>:</p>
+        <ul class="simple">
+        <li><p><strong>Available now in OpenGL + Render Studio</strong>: <code class="docutils literal notranslate"><span class="pre">Capas</span> <span class="pre">2.0</span></code> foldered layers, native <code class="docutils literal notranslate"><span class="pre">Layer.hatch</span></code> fills across 60+ patterns, variable pixel <code class="docutils literal notranslate"><span class="pre">section_cut_width</span></code>, GPU SSAO, NOAA solar shadows, <code class="docutils literal notranslate"><span class="pre">hand_drawn</span></code> sketch ink + hatched shadows, 1-click <code class="docutils literal notranslate"><span class="pre">SavedView</span></code> state round-tripping, and vendored <code class="docutils literal notranslate"><span class="pre">render_studio</span></code> (<code class="docutils literal notranslate"><span class="pre">v0.30.2</span></code>) with AgX grading, <code class="docutils literal notranslate"><span class="pre">croquis_engine</span></code> outlines, <code class="docutils literal notranslate"><span class="pre">Material.render</span></code> (15 channels), and <code class="docutils literal notranslate"><span class="pre">Material.maps</span></code> (<cite>.pbr.json</cite> auto-discovery).</p></li>
+        <li><p><strong>Open upstream gaps handled via Dual-Lane handoff</strong>: live OpenGL <code class="docutils literal notranslate"><span class="pre">basic.frag</span></code> does not yet shade <code class="docutils literal notranslate"><span class="pre">Material.render</span></code> / <code class="docutils literal notranslate"><span class="pre">Material.maps</span></code> textures at interactive framerates, and true 3D anisotropic solid-section grain shaders (orienting timber growth rings perpendicular to <code class="docutils literal notranslate"><span class="pre">grain_axis</span></code>) still live in WebGL2 and Blender Lane B.</p></li>
+        </ul>
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="docent-manual.html" title="Docent &amp; Manual Clerk">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="index.html">Workshop</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../lessons/index.html" title="Processes &amp; Lessons Learned"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../log/26.352-091600/index.html">Sequential Building Systems, 1-Sided BIM/IFC Takeoffs & Material-Neutral Plan Geometry</a></li>
+        <li><a href="../log/26.351-065400/index.html">Foundation Geometry, Early IngeTrazo Inspection Packs & Wood Material Lab</a></li>
+        <li><a href="../log/26.341-165500/index.html">Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD</a></li>
+        <li><a href="../log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
+        <li><a href="../log/26.340-154000/index.html">Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../tags/13x21-spirals.html">13x21-spirals</a></li>
+        <li><a href="../tags/90-deg-joinery.html">90-deg-joinery</a></li>
+        <li><a href="../tags/active-bending.html">active-bending</a></li>
+        <li><a href="../tags/aerial-tracing.html">aerial-tracing</a></li>
+        <li><a href="../tags/arborea-90.html">arborea-90</a></li>
+        <li><a href="../tags/architecture.html">architecture</a></li>
+        <li><a href="../tags/archlang.html">archlang</a></li>
+        <li><a href="../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../tags/blender-5.2.html">blender-5.2</a></li>
+        <li><a href="../tags/blender-5.3.html">blender-5.3</a></li>
+        <li><a href="../tags/botany.html">botany</a></li>
+        <li><a href="../tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="../tags/cabin-systems.html">cabin-systems</a></li>
+        <li><a href="../tags/celestial-sky.html">celestial-sky</a></li>
+        <li><a href="../tags/cmu-block.html">cmu-block</a></li>
+        <li><a href="../tags/code-generation.html">code-generation</a></li>
+        <li><a href="../tags/corner-90.html">corner-90</a></li>
+        <li><a href="../tags/crossing-hubs.html">crossing-hubs</a></li>
+        <li><a href="../tags/dialogue.html">dialogue</a></li>
+        <li><a href="../tags/fabrica.html">fabrica</a></li>
+        <li><a href="../tags/foundation-geometry.html">foundation-geometry</a></li>
+        <li><a href="../tags/foundational-geometry.html">foundational-geometry</a></li>
+        <li><a href="../tags/framing-edges.html">framing-edges</a></li>
+        <li><a href="../tags/freecad.html">freecad</a></li>
+        <li><a href="../tags/geodesic-curvature.html">geodesic-curvature</a></li>
+        <li><a href="../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../tags/ifc4.html">ifc4</a></li>
+        <li><a href="../tags/ifc4x3.html">ifc4x3</a></li>
+        <li><a href="../tags/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../tags/init.html">init</a></li>
+        <li><a href="../tags/lidar.html">lidar</a></li>
+        <li><a href="../tags/lima.html">lima</a></li>
+        <li><a href="../tags/marion-county.html">marion-county</a></li>
+        <li><a href="../tags/mcp.html">mcp</a></li>
+        <li><a href="../tags/mep.html">mep</a></li>
+        <li><a href="../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../tags/mount-angel.html">mount-angel</a></li>
+        <li><a href="../tags/notched-connectors.html">notched-connectors</a></li>
+        <li><a href="../tags/optix.html">optix</a></li>
+        <li><a href="../tags/pacioli.html">pacioli</a></li>
+        <li><a href="../tags/philomath.html">philomath</a></li>
+        <li><a href="../tags/phyllo-bend.html">phyllo-bend</a></li>
+        <li><a href="../tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
+        <li><a href="../tags/phyllo-node-kit.html">phyllo-node-kit</a></li>
+        <li><a href="../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
+        <li><a href="../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../tags/qhd.html">qhd</a></li>
+        <li><a href="../tags/rtx-4090.html">rtx-4090</a></li>
+        <li><a href="../tags/runpod.html">runpod</a></li>
+        <li><a href="../tags/sections.html">sections</a></li>
+        <li><a href="../tags/sequential-shells.html">sequential-shells</a></li>
+        <li><a href="../tags/site-planning.html">site-planning</a></li>
+        <li><a href="../tags/studio-remote.html">studio-remote</a></li>
+        <li><a href="../tags/takeoff.html">takeoff</a></li>
+        <li><a href="../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
+        <li><a href="../tags/tree-columns.html">tree-columns</a></li>
+        <li><a href="../tags/vertex-90.html">vertex-90</a></li>
+        <li><a href="../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../tags/wood-materials.html">wood-materials</a></li>
+        <li><a href="../tags/zero-hardware.html">zero-hardware</a></li>
+        <li><a href="../tags/zero-waste.html">zero-waste</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../categories/architecture.html">architecture</a></li>
+        <li><a href="../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../categories/bim.html">bim</a></li>
+        <li><a href="../categories/blender.html">blender</a></li>
+        <li><a href="../categories/botany.html">botany</a></li>
+        <li><a href="../categories/cad.html">cad</a></li>
+        <li><a href="../categories/cnc-tectonics.html">cnc-tectonics</a></li>
+        <li><a href="../categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="../categories/framing.html">framing</a></li>
+        <li><a href="../categories/geometry.html">geometry</a></li>
+        <li><a href="../categories/gpu-cloud.html">gpu-cloud</a></li>
+        <li><a href="../categories/ifc.html">ifc</a></li>
+        <li><a href="../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../categories/initialization.html">initialization</a></li>
+        <li><a href="../categories/lessons-learned.html">lessons-learned</a></li>
+        <li><a href="../categories/lidar.html">lidar</a></li>
+        <li><a href="../categories/materials.html">materials</a></li>
+        <li><a href="../categories/process.html">process</a></li>
+        <li><a href="../categories/rendering.html">rendering</a></li>
+        <li><a href="../categories/site-planning.html">site-planning</a></li>
+        <li><a href="../categories/studio.html">studio</a></li>
+        <li><a href="../categories/systems.html">systems</a></li>
+        <li><a href="../categories/verification.html">verification</a></li>
+        <li><a href="../categories/workflow.html">workflow</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../types/gallery.html">gallery</a></li>
+        <li><a href="../types/lesson.html">lesson</a></li>
+        <li><a href="../types/log.html">log</a></li>
+        <li><a href="../types/project.html">project</a></li>
+        <li><a href="../types/role.html">role</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../usage/index.html"  >Usage</a></li>
+        <li><a href="../demos/index.html"  >Demos</a></li>
+        <li><a href="../glossary.html"  >Glossary</a></li>
+        <li><a href="../connect.html"  >Connect</a></li>
+        <li><a href="../todos/index.html"  >Todos</a></li>
+        <li><a href="../modules/index.html"  >Modules</a></li>
+        <li><a href="../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../_static/documentation_options.js?v=6c02275b"></script>
+  <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../_static/js/book_outline.js?v=d1e92592"></script>
+  <script src="../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

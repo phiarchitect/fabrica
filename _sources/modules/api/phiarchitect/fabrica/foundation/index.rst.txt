@@ -1,0 +1,586 @@
+phiarchitect.fabrica.foundation
+===============================
+
+.. py:module:: phiarchitect.fabrica.foundation
+
+.. autoapi-nested-parse::
+
+   Foundation geometry, parametric datums, 2D sketches, and watertight solid compilation.
+
+   Separates design intent into a clean build chain:
+   1. ``DatumGrid`` & ``DatumPlane`` — structural axes, elevations, and sketch planes.
+   2. ``ParameterSet`` — named SI-metre parameters mapped to FreeCAD ``VarSet`` & IngeTrazo.
+   3. ``Sketch2D`` — closed 2D profiles with optional inner holes (rings, punched openings).
+   4. ``SolidOp`` — push-pull extrusions and metadata compiled to watertight 2-manifold solids.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.foundation.DatumPlane
+   phiarchitect.fabrica.foundation.DatumGrid
+   phiarchitect.fabrica.foundation.ParameterSpec
+   phiarchitect.fabrica.foundation.ParameterSet
+   phiarchitect.fabrica.foundation.Sketch2D
+   phiarchitect.fabrica.foundation.SolidOp
+   phiarchitect.fabrica.foundation.FoundationModel
+   phiarchitect.fabrica.foundation.SolidMetrics
+   phiarchitect.fabrica.foundation.CompiledSolid
+   phiarchitect.fabrica.foundation.FoundationMetrics
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.foundation.polygon_area_2d
+   phiarchitect.fabrica.foundation.rect_sketch
+   phiarchitect.fabrica.foundation.notched_rect_sketch
+   phiarchitect.fabrica.foundation.ring_sketch
+   phiarchitect.fabrica.foundation.w_flange_sketch
+   phiarchitect.fabrica.foundation.wall_with_opening_sketch
+   phiarchitect.fabrica.foundation.triangulate_polygon_with_holes
+   phiarchitect.fabrica.foundation.plane_frame
+   phiarchitect.fabrica.foundation.compile_solid_mesh
+   phiarchitect.fabrica.foundation.compile_foundation_model
+   phiarchitect.fabrica.foundation.compute_foundation_metrics
+
+
+Module Contents
+---------------
+
+.. py:class:: DatumPlane
+
+   Reference 2D plane on which foundation sketches are drawn.
+
+   :ivar axis: Plane orientation (``"XY"``, ``"XZ"``, or ``"YZ"``).
+   :ivar offset_m: Offset along the plane's normal coordinate axis in metres.
+   :ivar name: Human-readable datum plane label.
+
+
+
+   .. py:attribute:: axis
+      :type:  str
+      :value: 'XY'
+
+
+
+   .. py:attribute:: offset_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: name
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: __post_init__() -> None
+
+      Normalize and validate plane axis.
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the datum plane to a JSON-safe dictionary.
+
+
+
+.. py:class:: DatumGrid
+
+   Named structural X/Y/Z coordinate grid anchoring all sketches and assemblies.
+
+   :ivar name: Grid identifier.
+   :ivar x_axes: Sequence of ``(label, x_m)`` structural gridlines.
+   :ivar y_axes: Sequence of ``(label, y_m)`` structural gridlines.
+   :ivar z_levels: Sequence of ``(label, z_m)`` vertical datum levels.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: x_axes
+      :type:  tuple[tuple[str, float], ...]
+
+
+   .. py:attribute:: y_axes
+      :type:  tuple[tuple[str, float], ...]
+
+
+   .. py:attribute:: z_levels
+      :type:  tuple[tuple[str, float], ...]
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the datum grid to a JSON-safe dictionary.
+
+
+
+.. py:class:: ParameterSpec
+
+   Single named parametric variable shared across Python, FreeCAD VarSet, and JSON.
+
+   :ivar name: Identifier valid as a FreeCAD ``App::VarSet`` property name.
+   :ivar value: Numeric parameter value.
+   :ivar unit: Unit label (``"m"``, ``"deg"``, or ``"count"``).
+   :ivar group: Logical parameter group name.
+   :ivar description: Human-readable design intent note.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: value
+      :type:  float
+
+
+   .. py:attribute:: unit
+      :type:  str
+      :value: 'm'
+
+
+
+   .. py:attribute:: group
+      :type:  str
+      :value: 'Dimensions'
+
+
+
+   .. py:attribute:: description
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize parameter specification to a JSON-safe dictionary.
+
+
+
+.. py:class:: ParameterSet
+
+   Ordered collection of named parametric variables.
+
+   :ivar params: Sequence of :class:`ParameterSpec` entries.
+
+
+
+   .. py:attribute:: params
+      :type:  tuple[ParameterSpec, ...]
+
+
+   .. py:method:: value(name: str) -> float
+
+      Look up a parameter's numeric value by name.
+
+
+
+   .. py:method:: as_map() -> dict[str, float]
+
+      Return a flat ``{name: value}`` dictionary.
+
+
+
+   .. py:method:: to_dict() -> list[dict[str, object]]
+
+      Serialize all parameters to a JSON-safe list.
+
+
+
+.. py:class:: Sketch2D
+
+   Closed 2D profile (with optional inner holes) on a :class:`DatumPlane`.
+
+   :ivar name: Sketch identifier.
+   :ivar plane: Host :class:`DatumPlane`.
+   :ivar outer: CCW outer boundary vertices ``(u, v)`` in metres.
+   :ivar holes: Optional sequence of inner void loops ``(u, v)`` in metres.
+   :ivar kind: Sketch archetype (``"rect"``, ``"polygon"``, ``"ring"``, ``"w_flange"``).
+   :ivar params: Parametric dimensions used to construct this sketch.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: plane
+      :type:  DatumPlane
+
+
+   .. py:attribute:: outer
+      :type:  tuple[Vec2, ...]
+
+
+   .. py:attribute:: holes
+      :type:  tuple[tuple[Vec2, ...], ...]
+      :value: ()
+
+
+
+   .. py:attribute:: kind
+      :type:  str
+      :value: 'polygon'
+
+
+
+   .. py:attribute:: params
+      :type:  dict[str, float]
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the 2D sketch to a JSON-safe dictionary.
+
+
+
+.. py:class:: SolidOp
+
+   Push-pull extrusion operation transforming a :class:`Sketch2D` into a solid.
+
+   :ivar name: Unique solid object name.
+   :ivar sketch: Foundation 2D sketch.
+   :ivar depth_m: Extrusion distance along the plane's positive normal in metres.
+   :ivar material_slug: Key in :data:`phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS`.
+   :ivar ifc_class: BuildingSMART IFC4 class name.
+   :ivar grain_axis: Optional override for primary anisotropic material axis.
+   :ivar operation_note: Brief description of the modeling step.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: sketch
+      :type:  Sketch2D
+
+
+   .. py:attribute:: depth_m
+      :type:  float
+
+
+   .. py:attribute:: material_slug
+      :type:  str
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: grain_axis
+      :type:  Vec3 | None
+      :value: None
+
+
+
+   .. py:attribute:: operation_note
+      :type:  str
+      :value: 'push-pull'
+
+
+
+   .. py:method:: resolved_grain_axis(spec: phiarchitect.fabrica.materials.SolidMaterialSpec | None = None) -> Vec3
+
+      Return the normalized grain/extrusion axis for this solid.
+
+
+
+.. py:class:: FoundationModel
+
+   Complete parametric architectural model built from datums, sketches, and solid ops.
+
+   :ivar name: Model slug.
+   :ivar title: Human-readable specimen title.
+   :ivar description: Modeling and section study summary.
+   :ivar grid: Shared structural :class:`DatumGrid`.
+   :ivar parameters: Shared :class:`ParameterSet`.
+   :ivar solids: Ordered sequence of :class:`SolidOp` extrusions.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: description
+      :type:  str
+
+
+   .. py:attribute:: grid
+      :type:  DatumGrid
+
+
+   .. py:attribute:: parameters
+      :type:  ParameterSet
+
+
+   .. py:attribute:: solids
+      :type:  tuple[SolidOp, ...]
+
+
+.. py:class:: SolidMetrics
+
+   Computed geometric, mass, and carbon metrics for one compiled solid.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: material_slug
+      :type:  str
+
+
+   .. py:attribute:: material_name
+      :type:  str
+
+
+   .. py:attribute:: trade
+      :type:  str
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: sketch_area_m2
+      :type:  float
+
+
+   .. py:attribute:: depth_m
+      :type:  float
+
+
+   .. py:attribute:: volume_m3
+      :type:  float
+
+
+   .. py:attribute:: analytical_volume_m3
+      :type:  float
+
+
+   .. py:attribute:: surface_area_m2
+      :type:  float
+
+
+   .. py:attribute:: mass_kg
+      :type:  float
+
+
+   .. py:attribute:: embodied_carbon_kgco2
+      :type:  float
+
+
+   .. py:attribute:: bbox_min
+      :type:  Vec3
+
+
+   .. py:attribute:: bbox_max
+      :type:  Vec3
+
+
+   .. py:attribute:: unpaired_edges
+      :type:  int
+
+
+   .. py:attribute:: tri_count
+      :type:  int
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize solid metrics to a JSON-safe dictionary.
+
+
+
+.. py:class:: CompiledSolid
+
+   Watertight 3D triangle mesh and analytical metadata compiled from a :class:`SolidOp`.
+
+
+   .. py:attribute:: op
+      :type:  SolidOp
+
+
+   .. py:attribute:: material
+      :type:  phiarchitect.fabrica.materials.SolidMaterialSpec
+
+
+   .. py:attribute:: vertices
+      :type:  tuple[Vec3, ...]
+
+
+   .. py:attribute:: triangles
+      :type:  tuple[tuple[int, int, int], ...]
+
+
+   .. py:attribute:: crease_edges
+      :type:  tuple[tuple[Vec3, Vec3], ...]
+
+
+   .. py:attribute:: base_loop_3d
+      :type:  tuple[Vec3, ...]
+
+
+   .. py:attribute:: hole_loops_3d
+      :type:  tuple[tuple[Vec3, ...], ...]
+
+
+   .. py:attribute:: sketch_centroid_3d
+      :type:  Vec3
+
+
+   .. py:attribute:: extrude_vector
+      :type:  Vec3
+
+
+   .. py:attribute:: grain_axis
+      :type:  Vec3
+
+
+   .. py:attribute:: metrics
+      :type:  SolidMetrics
+
+
+.. py:class:: FoundationMetrics
+
+   Aggregated takeoff summary across all solids in a :class:`FoundationModel`.
+
+
+   .. py:attribute:: model_name
+      :type:  str
+
+
+   .. py:attribute:: solid_count
+      :type:  int
+
+
+   .. py:attribute:: watertight_count
+      :type:  int
+
+
+   .. py:attribute:: total_volume_m3
+      :type:  float
+
+
+   .. py:attribute:: total_surface_area_m2
+      :type:  float
+
+
+   .. py:attribute:: total_mass_kg
+      :type:  float
+
+
+   .. py:attribute:: total_embodied_carbon_kgco2
+      :type:  float
+
+
+   .. py:attribute:: by_material
+      :type:  dict[str, dict[str, float]]
+
+
+   .. py:attribute:: by_trade
+      :type:  dict[str, dict[str, float]]
+
+
+   .. py:attribute:: by_ifc_class
+      :type:  dict[str, dict[str, float]]
+
+
+   .. py:attribute:: solids
+      :type:  tuple[SolidMetrics, ...]
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize aggregated metrics to a JSON-safe dictionary.
+
+
+
+.. py:function:: polygon_area_2d(outer: tuple[Vec2, ...], holes: tuple[tuple[Vec2, ...], ...] = ()) -> float
+
+   Compute exact net 2D area of an outer polygon minus any interior holes.
+
+
+.. py:function:: rect_sketch(name: str, plane: DatumPlane, u0: float, v0: float, width_u: float, height_v: float) -> Sketch2D
+
+   Create a CCW rectangular :class:`Sketch2D` from corner ``(u0, v0)``.
+
+
+.. py:function:: notched_rect_sketch(name: str, plane: DatumPlane, u0: float, v0: float, size_u: float, size_v: float, chamfer: float, rabbet: float) -> Sketch2D
+
+   Create a coupon profile with a 45-degree chamfer and stepped rabbet notch.
+
+
+.. py:function:: ring_sketch(name: str, plane: DatumPlane, cu: float, cv: float, r_outer: float, r_inner: float = 0.0, segments: int = 32) -> Sketch2D
+
+   Create a circular or hollow-annulus :class:`Sketch2D`.
+
+
+.. py:function:: w_flange_sketch(name: str, plane: DatumPlane, cu: float, cv: float, depth_u: float, flange_v: float, flange_t: float, web_t: float) -> Sketch2D
+
+   Create a structural steel W-flange / I-section :class:`Sketch2D`.
+
+
+.. py:function:: wall_with_opening_sketch(name: str, plane: DatumPlane, u0: float, v0: float, width_u: float, height_v: float, open_u0: float, open_v0: float, open_w: float, open_h: float) -> Sketch2D
+
+   Create a wall elevation :class:`Sketch2D` with a punched rectangular window hole.
+
+
+.. py:function:: triangulate_polygon_with_holes(outer: tuple[Vec2, ...], holes: tuple[tuple[Vec2, ...], ...] = ()) -> tuple[tuple[Vec2, ...], tuple[tuple[int, int, int], ...]]
+
+   Triangulate a CCW 2D polygon with optional inner holes into indexed triangles.
+
+   :param outer: Outer boundary polygon vertices.
+   :param holes: Optional interior void loops.
+
+   :returns: Tuple of ``(all_vertices_2d, triangle_index_triples)`` referencing unique vertices.
+
+
+.. py:function:: plane_frame(plane: DatumPlane) -> tuple[Vec3, Vec3, Vec3, Vec3]
+
+   Return ``(origin, u_axis, v_axis, normal_axis)`` for a :class:`DatumPlane`.
+
+   Mapping rules:
+       - ``"XY"``: ``u = +X``, ``v = +Y``, ``n = +Z`` (origin ``(0, 0, offset)``)
+       - ``"XZ"``: ``u = +X``, ``v = +Z``, ``n = +Y`` (origin ``(0, offset, 0)``)
+       - ``"YZ"``: ``u = +Y``, ``v = +Z``, ``n = +X`` (origin ``(offset, 0, 0)``)
+
+
+.. py:function:: compile_solid_mesh(op: SolidOp) -> CompiledSolid
+
+   Compile a :class:`SolidOp` into a watertight 2-manifold 3D mesh with metrics.
+
+   :param op: Extrusion operation referencing a :class:`Sketch2D` and material slug.
+
+   :returns: :class:`CompiledSolid` with verified positive volume and ``unpaired_edges == 0``.
+
+
+.. py:function:: compile_foundation_model(model: FoundationModel) -> tuple[CompiledSolid, ...]
+
+   Compile every :class:`SolidOp` in a :class:`FoundationModel`.
+
+
+.. py:function:: compute_foundation_metrics(model: FoundationModel, compiled: tuple[CompiledSolid, ...] | None = None) -> FoundationMetrics
+
+   Aggregate material, trade, and IFC-class quantity takeoffs for a model.
+
+

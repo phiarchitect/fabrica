@@ -1,0 +1,478 @@
+phiarchitect.fabrica.materials
+==============================
+
+.. py:module:: phiarchitect.fabrica.materials
+
+.. autoapi-nested-parse::
+
+   Canonical solid architectural material definitions for ``phiarchitect.fabrica``.
+
+   Unifies physical properties (density, elasticity, thermal conductivity, embodied carbon),
+   surface PBR appearance (IngeTrazo ``Material``/``finish``, FreeCAD ``.FCMat``, glTF/WebGL2),
+   and section appearance (IngeTrazo drafting hatch patterns, cut poché colors, and 3D solid
+   procedural shader descriptors) into a single pure-Python specification.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.materials.INGETRAZO_VALID_FINISHES
+   phiarchitect.fabrica.materials.SOLID_SHADER_KINDS
+   phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS
+   phiarchitect.fabrica.materials.FINE_WOOD_MATERIALS
+   phiarchitect.fabrica.materials.ALL_MATERIALS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.materials.PhysicalProperties
+   phiarchitect.fabrica.materials.SurfaceAppearance
+   phiarchitect.fabrica.materials.WoodGrainRecipe
+   phiarchitect.fabrica.materials.SectionAppearance
+   phiarchitect.fabrica.materials.SolidMaterialSpec
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.materials.get_material
+   phiarchitect.fabrica.materials.to_fcmat_yaml
+   phiarchitect.fabrica.materials.to_ingetrazo_dict
+   phiarchitect.fabrica.materials.to_shader_dict
+
+
+Module Contents
+---------------
+
+.. py:data:: INGETRAZO_VALID_FINISHES
+   :type:  tuple[str, ...]
+   :value: ('matte', 'satin', 'gloss', 'varnished', 'glow', 'metal', 'brushed', 'mirror', 'metallic_paint',...
+
+
+.. py:data:: SOLID_SHADER_KINDS
+   :type:  tuple[str, ...]
+   :value: ('concrete_aggregate', 'timber_grain', 'laminated_ply', 'machined_metal', 'fired_masonry',...
+
+
+.. py:class:: PhysicalProperties
+
+   Physical and environmental properties of a solid building material.
+
+   :ivar density_kg_m3: Bulk mass density in kg/m^3.
+   :ivar youngs_modulus_mpa: Elastic modulus in MPa, or ``None`` if non-structural/unspecified.
+   :ivar poisson_ratio: Poisson's ratio, or ``None`` if unspecified.
+   :ivar thermal_conductivity_w_mk: Thermal conductivity in W/(m*K).
+   :ivar embodied_carbon_kgco2_kg: Cradle-to-gate embodied carbon factor in kg CO2e / kg.
+
+
+
+   .. py:attribute:: density_kg_m3
+      :type:  float
+
+
+   .. py:attribute:: youngs_modulus_mpa
+      :type:  float | None
+
+
+   .. py:attribute:: poisson_ratio
+      :type:  float | None
+
+
+   .. py:attribute:: thermal_conductivity_w_mk
+      :type:  float
+
+
+   .. py:attribute:: embodied_carbon_kgco2_kg
+      :type:  float
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize physical properties to a JSON-safe dictionary.
+
+
+
+.. py:class:: SurfaceAppearance
+
+   Exterior surface PBR and rendering appearance of a material.
+
+   :ivar base_color: Linear/sRGB-normalized diffuse RGB triple in ``0..1``.
+   :ivar roughness: Surface roughness in ``0..1``.
+   :ivar metallic: Metalness factor in ``0..1``.
+   :ivar opacity: Opacity in ``0..1`` (``1.0`` = opaque).
+   :ivar ior: Index of refraction.
+   :ivar ingetrazo_finish: IngeTrazo finish key (``core.finish.FINISHES``).
+   :ivar fcmat_shininess: FreeCAD ``BasicRendering.Shininess`` factor in ``0..1``.
+   :ivar edge_radius_m: Cycles bevel radius in metres (``0..0.05``) for edge highlights.
+   :ivar bump: Surface micro-relief strength in ``0..1``.
+   :ivar brushed: Anisotropic brushed metal strength in ``0..1``.
+   :ivar coat: Clearcoat varnish weight in ``0..1``.
+   :ivar thin: Thin-sheet glazing mode (lets direct sun pass without thick refraction).
+
+
+
+   .. py:attribute:: base_color
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: roughness
+      :type:  float
+
+
+   .. py:attribute:: metallic
+      :type:  float
+
+
+   .. py:attribute:: opacity
+      :type:  float
+      :value: 1.0
+
+
+
+   .. py:attribute:: ior
+      :type:  float
+      :value: 1.5
+
+
+
+   .. py:attribute:: ingetrazo_finish
+      :type:  str
+      :value: 'matte'
+
+
+
+   .. py:attribute:: fcmat_shininess
+      :type:  float
+      :value: 0.2
+
+
+
+   .. py:attribute:: edge_radius_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: bump
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: brushed
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: coat
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: thin
+      :type:  bool
+      :value: False
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize surface appearance to a JSON-safe dictionary.
+
+
+
+.. py:class:: WoodGrainRecipe
+
+   Calibrated procedural woodgrain & end-grain ring parameters (graduated from Pacioli).
+
+   :ivar light_rgb: Earlywood / springwood highlight RGB triple in ``0..1``.
+   :ivar dark_rgb: Latewood / figure band RGB triple in ``0..1``.
+   :ivar wave_scale: Longitudinal ``Wave (BANDS)`` growth-band frequency multiplier.
+   :ivar grain_scale: Overall grain scaling multiplier along and across the timber axis.
+   :ivar pore_scale: Longitudinal fine pore ``Noise`` frequency.
+   :ivar bump_strength: Surface pore micro-bump strength on long-grain faces.
+   :ivar bump_distance_m: Bump displacement distance in metres.
+   :ivar ring_sharpness: Sharpness weighting between annual rings and fine fibers.
+   :ivar end_grain_light_rgb: End-grain light ring RGB triple (defaults to darkened ``light_rgb``).
+   :ivar end_grain_dark_rgb: End-grain dark ring RGB triple (defaults to darkened ``dark_rgb``).
+   :ivar end_grain_roughness: Base roughness on cross-cut / miter end-grain faces.
+   :ivar end_grain_coat: Clearcoat weight on porous end-grain faces.
+   :ivar end_grain_wave_scale: Concentric ``Wave (RINGS)`` scale on end-grain sections.
+   :ivar end_grain_pore_scale: Cross-cut open-pore ``Noise`` scale.
+   :ivar end_grain_bump_strength: End-grain micro-relief bump strength.
+
+
+
+   .. py:attribute:: light_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: dark_rgb
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: wave_scale
+      :type:  float
+      :value: 6.5
+
+
+
+   .. py:attribute:: grain_scale
+      :type:  float
+      :value: 1.6
+
+
+
+   .. py:attribute:: pore_scale
+      :type:  float
+      :value: 160.0
+
+
+
+   .. py:attribute:: bump_strength
+      :type:  float
+      :value: 0.14
+
+
+
+   .. py:attribute:: bump_distance_m
+      :type:  float
+      :value: 0.00025
+
+
+
+   .. py:attribute:: ring_sharpness
+      :type:  float
+      :value: 0.72
+
+
+
+   .. py:attribute:: end_grain_light_rgb
+      :type:  tuple[float, float, float] | None
+      :value: None
+
+
+
+   .. py:attribute:: end_grain_dark_rgb
+      :type:  tuple[float, float, float] | None
+      :value: None
+
+
+
+   .. py:attribute:: end_grain_roughness
+      :type:  float
+      :value: 0.58
+
+
+
+   .. py:attribute:: end_grain_coat
+      :type:  float
+      :value: 0.02
+
+
+
+   .. py:attribute:: end_grain_wave_scale
+      :type:  float
+      :value: 12.0
+
+
+
+   .. py:attribute:: end_grain_pore_scale
+      :type:  float
+      :value: 240.0
+
+
+
+   .. py:attribute:: end_grain_bump_strength
+      :type:  float
+      :value: 0.22
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the woodgrain recipe to a JSON-safe dictionary.
+
+
+
+.. py:class:: SectionAppearance
+
+   Section-cut drafting and 3D solid-interior appearance of a material.
+
+   :ivar ingetrazo_hatch: Key in IngeTrazo ``core/hatches.py`` (``HATCH_ORDER``).
+   :ivar cut_color: Base cut-face background color in ``0..1`` RGB.
+   :ivar hatch_ink_color: Line/stipple ink color for drafting hatches in ``0..1`` RGB.
+   :ivar solid_shader_kind: Procedural 3D solid shader identifier shared by WebGL2 and Blender.
+   :ivar grain_axis: Unit vector indicating default primary anisotropic grain/extrusion axis.
+   :ivar ply_thickness_m: Laminate ply thickness in metres (``0.0`` when isotropic/non-layered).
+   :ivar scale_m: Characteristic pattern repeat scale in metres.
+   :ivar wood_grain: Optional calibrated procedural grain and end-grain ring recipe.
+
+
+
+   .. py:attribute:: ingetrazo_hatch
+      :type:  str
+
+
+   .. py:attribute:: cut_color
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: hatch_ink_color
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: solid_shader_kind
+      :type:  str
+
+
+   .. py:attribute:: grain_axis
+      :type:  tuple[float, float, float]
+      :value: (0.0, 0.0, 1.0)
+
+
+
+   .. py:attribute:: ply_thickness_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: scale_m
+      :type:  float
+      :value: 0.05
+
+
+
+   .. py:attribute:: wood_grain
+      :type:  WoodGrainRecipe | None
+      :value: None
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize section appearance to a JSON-safe dictionary.
+
+
+
+.. py:class:: SolidMaterialSpec
+
+   Complete cross-toolchain solid architectural material specification.
+
+   :ivar slug: Stable snake_case identifier.
+   :ivar name: Human-readable display name.
+   :ivar description: Material summary for specs, ``.FCMat`` cards, and tooltips.
+   :ivar trade: Primary construction trade division.
+   :ivar ifc_class: Default buildingSMART IFC4 entity class (subset of ``core.bim.IFC_CLASSES``).
+   :ivar physical: Physical and embodied-carbon metrics.
+   :ivar surface: Surface PBR properties.
+   :ivar section: Section hatch and 3D solid-cut shader properties.
+   :ivar unit_basis: Standard takeoff measurement unit (default ``"m3"``).
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: description
+      :type:  str
+
+
+   .. py:attribute:: trade
+      :type:  phiarchitect.fabrica.vocabulary.TradeDivision
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: physical
+      :type:  PhysicalProperties
+
+
+   .. py:attribute:: surface
+      :type:  SurfaceAppearance
+
+
+   .. py:attribute:: section
+      :type:  SectionAppearance
+
+
+   .. py:attribute:: unit_basis
+      :type:  str
+      :value: 'm3'
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the full material specification to a JSON-safe dictionary.
+
+
+
+.. py:data:: CORE_ARCHITECTURAL_MATERIALS
+   :type:  dict[str, SolidMaterialSpec]
+
+.. py:data:: FINE_WOOD_MATERIALS
+   :type:  dict[str, SolidMaterialSpec]
+
+.. py:data:: ALL_MATERIALS
+   :type:  dict[str, SolidMaterialSpec]
+
+.. py:function:: get_material(slug: str) -> SolidMaterialSpec
+
+   Return a canonical material specification by slug.
+
+   :param slug: Material identifier key in :data:`ALL_MATERIALS`.
+
+   :returns: Matching :class:`SolidMaterialSpec`.
+
+   :raises KeyError: If ``slug`` is not registered in :data:`ALL_MATERIALS`.
+
+
+.. py:function:: to_fcmat_yaml(spec: SolidMaterialSpec) -> str
+
+   Format a :class:`SolidMaterialSpec` as a FreeCAD 1.1 ``.FCMat`` YAML card.
+
+   :param spec: Source material specification.
+
+   :returns: YAML string conforming to FreeCAD 1.1's material card schema.
+
+
+.. py:function:: to_ingetrazo_dict(spec: SolidMaterialSpec) -> dict[str, object]
+
+   Convert a :class:`SolidMaterialSpec` to an IngeTrazo material & layer dictionary.
+
+   The returned ``"material"`` dictionary matches ``core.materials.Material.from_dict``
+   in ``phi-WORKS/ingetrazo``.
+
+   :param spec: Source material specification.
+
+   :returns: Dictionary with ``material``, ``layer_name``, ``hatch``, and ``ifc_class``.
+
+
+.. py:function:: to_shader_dict(spec: SolidMaterialSpec) -> dict[str, object]
+
+   Export a unified shader contract consumed by WebGL2 and Blender Cycles.
+
+   :param spec: Source material specification.
+
+   :returns: JSON-serializable material dictionary for cross-renderer parity.
+
+

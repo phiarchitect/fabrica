@@ -1,0 +1,1377 @@
+phiarchitect.fabrica.systems
+============================
+
+.. py:module:: phiarchitect.fabrica.systems
+
+.. autoapi-nested-parse::
+
+   Sequential multi-layer building systems, framing edges, and shell compiler for ``fabrica``.
+
+   Models walls and enclosures not as single-centerline composite extrusions, but as ordered
+   construction systems anchored to foundational chalk lines:
+
+   1. **Base Geometry** (:class:`CabinBaseGeometry`) — modular :class:`DatumGrid`, georeferenced
+      :class:`SiteDatum`, foundation chalk perimeter, and substructure bearing support lines.
+   2. **Framing Types & Edges** (:class:`FramingTypeSpec`, :class:`FramingEdgeSpec`) — explicit
+      reference and opposite framing faces (no imaginary sandwich centerlines), through-vs-butt
+      junctions, bearing vs. non-bearing rules, and discrete member unfolding (plates, studs,
+      3-stud California corners, 3-stud U-channel wall intersections, headers/jacks vs. flat
+      non-bearing nailers).
+   3. **Sequential Outer & Inner Shells** (:class:`ShellLayerSpec`, :class:`ResolvedOuterShell`,
+      :class:`ResolvedInnerShell`) — continuous exterior weather/thermal shells wrapping outside
+      the frame past interior T-junctions, paired with discrete room-by-room interior shells
+      wrapping each enclosed cavity, plus stepped rough/weather/finish openings.
+   4. **Headless System Verification** (:func:`describe_cabin_system`, :func:`lint_cabin_system`,
+      :func:`impact_cabin_system`) — fast JSON topology, load-path/code linting, and locked
+      blast-radius diffing.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.systems.INCH_M
+   phiarchitect.fabrica.systems.FOOT_M
+   phiarchitect.fabrica.systems.SHEET_4X8_AREA_M2
+   phiarchitect.fabrica.systems.DEFAULT_FRAMING_TYPES
+   phiarchitect.fabrica.systems.DEFAULT_OUTER_SHELLS
+   phiarchitect.fabrica.systems.DEFAULT_INNER_SHELL
+   phiarchitect.fabrica.systems.DEFAULT_FOUNDATION_FLOOR
+   phiarchitect.fabrica.systems.DEFAULT_ROOF_CEILING
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.systems.FramingTypeSpec
+   phiarchitect.fabrica.systems.HostedOpeningSpec
+   phiarchitect.fabrica.systems.FramingEdgeSpec
+   phiarchitect.fabrica.systems.ShellLayerSpec
+   phiarchitect.fabrica.systems.RoomCavitySpec
+   phiarchitect.fabrica.systems.CabinBaseGeometry
+   phiarchitect.fabrica.systems.FoundationFloorSpec
+   phiarchitect.fabrica.systems.RoofCeilingSpec
+   phiarchitect.fabrica.systems.CabinSystemConfig
+   phiarchitect.fabrica.systems.SteppedOpeningAperture
+   phiarchitect.fabrica.systems.ResolvedFramingEdge
+   phiarchitect.fabrica.systems.JunctionRecord
+   phiarchitect.fabrica.systems.FramingMember
+   phiarchitect.fabrica.systems.ResolvedOuterShell
+   phiarchitect.fabrica.systems.ResolvedInnerShell
+   phiarchitect.fabrica.systems.LintFinding
+   phiarchitect.fabrica.systems.BimStoreySpec
+   phiarchitect.fabrica.systems.BimTagSpec
+   phiarchitect.fabrica.systems.CompiledCabinSystem
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.systems.build_cabin_system_config
+   phiarchitect.fabrica.systems.compile_cabin_system
+   phiarchitect.fabrica.systems.cabin_bim_storeys
+   phiarchitect.fabrica.systems.classify_bim_tag
+   phiarchitect.fabrica.systems.summarize_bim_stock_schedule
+   phiarchitect.fabrica.systems.describe_cabin_system
+   phiarchitect.fabrica.systems.lint_cabin_system
+   phiarchitect.fabrica.systems.impact_cabin_system
+   phiarchitect.fabrica.systems.render_cabin_plan_svg
+
+
+Module Contents
+---------------
+
+.. py:data:: INCH_M
+   :type:  float
+   :value: 0.0254
+
+
+.. py:data:: FOOT_M
+   :type:  float
+   :value: 0.3048
+
+
+.. py:data:: SHEET_4X8_AREA_M2
+   :type:  float
+   :value: 2.9728972799999993
+
+
+.. py:class:: FramingTypeSpec
+
+   Structural and dimensional rules for a distinct wall-framing family.
+
+   :ivar slug: Canonical framing type identifier.
+   :ivar label: Human-readable framing description.
+   :ivar member_thick_m: Individual stud/plate thickness in metres (standard 1.5 in = 0.0381 m).
+   :ivar depth_m: Framing cavity depth between inner and outer framing faces in metres.
+   :ivar is_exterior: Whether this framing family forms part of the exterior thermal boundary.
+   :ivar is_bearing: Whether this framing family carries floor or roof gravity loads from above.
+   :ivar stud_spacing_m: Nominal on-center layout module in metres.
+   :ivar top_plate_count: Number of top plates (2 for lapped bearing/exterior, 1 for partitions).
+   :ivar head_deflection_gap_m: Slip gap above non-bearing top plates for roof/truss deflection.
+   :ivar activity_layer: Canonical ``Capas 2.0`` activity layer name.
+   :ivar material_slug: Canonical solid material key in ``fabrica.materials``.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: member_thick_m
+      :type:  float
+
+
+   .. py:attribute:: depth_m
+      :type:  float
+
+
+   .. py:attribute:: is_exterior
+      :type:  bool
+
+
+   .. py:attribute:: is_bearing
+      :type:  bool
+
+
+   .. py:attribute:: stud_spacing_m
+      :type:  float
+      :value: 0.4064
+
+
+
+   .. py:attribute:: top_plate_count
+      :type:  int
+      :value: 2
+
+
+
+   .. py:attribute:: head_deflection_gap_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: activity_layer
+      :type:  str
+      :value: '04_Primary_Structure'
+
+
+
+   .. py:attribute:: material_slug
+      :type:  str
+      :value: 'timber_douglas_fir'
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize the framing type specification to a JSON-safe dictionary.
+
+
+
+.. py:data:: DEFAULT_FRAMING_TYPES
+   :type:  dict[str, FramingTypeSpec]
+
+.. py:class:: HostedOpeningSpec
+
+   Stepped window or door assembly anchored to base geometry on a :class:`FramingEdgeSpec`.
+
+   Openings can be positioned via four explicit geometric anchor modes (evaluated in priority):
+   1. ``grid_label`` (with ``anchor_align``): locks to a named :class:`DatumGrid` axis.
+   2. ``stud_station``: locks to the ``N``-th ``16 in. o.c.`` layout stud station.
+   3. ``bay_span_m`` (with ``anchor_align``): aligns (default ``"center"``) within a room/bay span.
+   4. ``offset_m``: explicit fallback distance in metres from ``p0``.
+
+   :ivar slug: Unique opening identifier.
+   :ivar kind: Opening category (``"door"`` or ``"window"``).
+   :ivar clear_width_m: Nominal unit/finish clear opening width in metres.
+   :ivar sill_z_m: Sill height above top of subfloor in metres (``0.0`` for doors).
+   :ivar head_z_m: Finish opening head elevation above top of subfloor in metres.
+   :ivar offset_m: Fallback distance from host edge ``p0`` when no symbolic anchor is set.
+   :ivar stud_station: Optional integer ``16 in. o.c.`` stud station index anchoring clear start.
+   :ivar grid_label: Optional :class:`DatumGrid` axis label anchoring this opening.
+   :ivar bay_span_m: Optional ``(u_min, u_max)`` room/bay interval along the host edge.
+   :ivar anchor_align: Alignment relative to ``grid_label`` or ``bay_span_m``
+                       (``"start"``, ``"center"``, or ``"end"``).
+   :ivar swing: Door swing hand (``"in_left"``, ``"in_right"``, ``"out_left"``, ``"out_right"``).
+   :ivar rough_shim_gap_m: Per-side framing shim clearance added to form the Rough Opening.
+   :ivar outer_trim_setback_m: Per-side weather/flange setback in outer shells.
+   :ivar connects_rooms: Pair of space identifiers connected across this opening.
+   :ivar header_depth_override_m: Optional manual header depth override for lint testing.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: kind
+      :type:  str
+
+
+   .. py:attribute:: clear_width_m
+      :type:  float
+
+
+   .. py:attribute:: sill_z_m
+      :type:  float
+
+
+   .. py:attribute:: head_z_m
+      :type:  float
+
+
+   .. py:attribute:: offset_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: stud_station
+      :type:  int | None
+      :value: None
+
+
+
+   .. py:attribute:: grid_label
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: bay_span_m
+      :type:  tuple[float, float] | None
+      :value: None
+
+
+
+   .. py:attribute:: anchor_align
+      :type:  str
+      :value: 'start'
+
+
+
+   .. py:attribute:: swing
+      :type:  str
+      :value: 'in_left'
+
+
+
+   .. py:attribute:: rough_shim_gap_m
+      :type:  float
+      :value: 0.0127
+
+
+
+   .. py:attribute:: outer_trim_setback_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: connects_rooms
+      :type:  tuple[str, str]
+      :value: ('', '')
+
+
+
+   .. py:attribute:: header_depth_override_m
+      :type:  float | None
+      :value: None
+
+
+
+.. py:class:: FramingEdgeSpec
+
+   Chalk-line-anchored wall framing segment with explicit inward/offset orientation.
+
+   Unlike single-centerline CAD walls, a :class:`FramingEdgeSpec` defines a jobsite chalk
+   reference line ``p0 -> p1`` and grows its framing depth toward ``offset_side`` (``"left"``
+   or ``"right"`` looking from ``p0`` toward ``p1``).
+
+   :ivar slug: Unique framing run identifier.
+   :ivar framing_type: Key into :data:`DEFAULT_FRAMING_TYPES`.
+   :ivar p0: Reference chalk-line start ``(x, y)`` in metres.
+   :ivar p1: Reference chalk-line end ``(x, y)`` in metres.
+   :ivar offset_side: Side of ``p0 -> p1`` into which the framing depth projects
+                      (``"left"`` = +90 deg CCW normal, ``"right"`` = -90 deg CW normal).
+   :ivar start_end_rule: Corner/junction trim mode at ``p0`` (``"through"`` or ``"butt"``).
+   :ivar end_end_rule: Corner/junction trim mode at ``p1`` (``"through"`` or ``"butt"``).
+   :ivar butt_start_depth_m: Depth of intersecting perpendicular frame at ``p0`` when ``"butt"``.
+   :ivar butt_end_depth_m: Depth of intersecting perpendicular frame at ``p1`` when ``"butt"``.
+   :ivar openings: Sequence of openings hosted on this framing edge.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: framing_type
+      :type:  str
+
+
+   .. py:attribute:: p0
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: p1
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: offset_side
+      :type:  str
+      :value: 'left'
+
+
+
+   .. py:attribute:: start_end_rule
+      :type:  str
+      :value: 'through'
+
+
+
+   .. py:attribute:: end_end_rule
+      :type:  str
+      :value: 'through'
+
+
+
+   .. py:attribute:: butt_start_depth_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: butt_end_depth_m
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: openings
+      :type:  tuple[HostedOpeningSpec, ...]
+      :value: ()
+
+
+
+.. py:class:: ShellLayerSpec
+
+   Sequential exterior or interior shell layer wrapping framing faces.
+
+   :ivar slug: Unique layer identifier.
+   :ivar label: Human-readable construction layer title.
+   :ivar side: ``"outer"`` (wraps outside exterior framing) or ``"inner"`` (wraps room cavities).
+   :ivar sequence_order: Integer installation order within its side (1, 2, ...).
+   :ivar thickness_m: Layer thickness in metres.
+   :ivar material_slug: Canonical solid material key in ``fabrica.materials``.
+   :ivar ifc_class: BuildingSMART IFC class (typically ``"IfcCovering"``).
+   :ivar activity_layer: Canonical ``Capas 2.0`` activity layer name.
+   :ivar continuous_air_thermal: Whether this shell must form an unbroken perimeter ring.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: side
+      :type:  str
+
+
+   .. py:attribute:: sequence_order
+      :type:  int
+
+
+   .. py:attribute:: thickness_m
+      :type:  float
+
+
+   .. py:attribute:: material_slug
+      :type:  str
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+      :value: 'IfcWall'
+
+
+
+   .. py:attribute:: activity_layer
+      :type:  str
+      :value: '05_Envelope_And_Roof'
+
+
+
+   .. py:attribute:: continuous_air_thermal
+      :type:  bool
+      :value: False
+
+
+
+.. py:data:: DEFAULT_OUTER_SHELLS
+   :type:  tuple[ShellLayerSpec, ...]
+
+.. py:data:: DEFAULT_INNER_SHELL
+   :type:  ShellLayerSpec
+
+.. py:class:: RoomCavitySpec
+
+   Enclosed interior room zone bounded by inner framing faces.
+
+   :ivar slug: Canonical room identifier.
+   :ivar label: Human-readable room display name.
+   :ivar habitable: Whether IRC R303 daylight/ventilation minimums apply.
+   :ivar framing_bounds_min: ``(x_min, y_min)`` of the raw framing cavity in metres.
+   :ivar framing_bounds_max: ``(x_max, y_max)`` of the raw framing cavity in metres.
+   :ivar bounding_edges: Mapping of ``{"south", "north", "west", "east"}`` to framing edge slugs.
+
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: habitable
+      :type:  bool
+
+
+   .. py:attribute:: framing_bounds_min
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: framing_bounds_max
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: bounding_edges
+      :type:  dict[str, str]
+
+
+.. py:class:: CabinBaseGeometry
+
+   Foundational chalk-line geometry, modular datum grid, and substructure bearing lines.
+
+   :ivar name: Base geometry identifier.
+   :ivar site_datum: Georeferenced :class:`SiteDatum` for orientation and solar hooks.
+   :ivar grid: Modular :class:`DatumGrid` anchoring bays and vertical elevations.
+   :ivar length_x_m: Foundation outer chalk-line dimension along ``+X`` (East) in metres.
+   :ivar width_y_m: Foundation outer chalk-line dimension along ``+Y`` (North) in metres.
+   :ivar slab_thickness_m: Substructure slab thickness below ``Z = 0`` in metres.
+   :ivar wall_height_m: Framing plate height above ``Z = 0`` in metres.
+   :ivar bearing_supports: Line segments ``(p0, p1)`` providing substructure bearing support.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: site_datum
+      :type:  phiarchitect.fabrica.vocabulary.SiteDatum
+
+
+   .. py:attribute:: grid
+      :type:  phiarchitect.fabrica.foundation.DatumGrid
+
+
+   .. py:attribute:: length_x_m
+      :type:  float
+
+
+   .. py:attribute:: width_y_m
+      :type:  float
+
+
+   .. py:attribute:: slab_thickness_m
+      :type:  float
+
+
+   .. py:attribute:: wall_height_m
+      :type:  float
+
+
+   .. py:attribute:: bearing_supports
+      :type:  tuple[tuple[phiarchitect.fabrica.foundation.Vec2, phiarchitect.fabrica.foundation.Vec2], ...]
+
+
+   .. py:property:: perimeter_ccw
+      :type: tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+      Return the CCW foundation chalk perimeter (outer face of exterior framing).
+
+
+.. py:class:: FoundationFloorSpec
+
+   Sequential crawlspace foundation, sill, girder, joist, and subfloor platform rules.
+
+   Elevations descend from ``Z = 0.0`` (top of subfloor deck, where wall bottom plates sit):
+
+   1. ``3/4 in.`` staggered ``4x8 ft`` T&G plywood subfloor sheets (``Z = [-subfloor_t, 0.0]``).
+   2. ``2x10`` rim joists, ``16 in. o.c.`` in-line floor joists, parallel-partition backing joist,
+      and mid-span solid blocking (``Z = [-subfloor_t - joist_d, -subfloor_t]``).
+   3. ``2x6`` treated perimeter mudsills & ``3-ply 2x10`` central built-up dropped girder seated
+      in concrete stem-wall beam pockets and interior concrete piers.
+   4. ``8 in.`` concrete stem walls + ``1.5 in.`` exterior stem XPS + ``16x8 in.`` strip footing
+      + ``24x24x8 in.`` interior pier spread footings.
+
+
+   .. py:attribute:: subfloor_thick_m
+      :type:  float
+      :value: 0.019049999999999997
+
+
+
+   .. py:attribute:: joist_depth_m
+      :type:  float
+      :value: 0.23495
+
+
+
+   .. py:attribute:: joist_spacing_m
+      :type:  float
+      :value: 0.4064
+
+
+
+   .. py:attribute:: max_joist_clear_span_m
+      :type:  float
+      :value: 3.81
+
+
+
+   .. py:attribute:: sill_thick_m
+      :type:  float
+      :value: 0.038099999999999995
+
+
+
+   .. py:attribute:: sill_width_m
+      :type:  float
+      :value: 0.1397
+
+
+
+   .. py:attribute:: include_treated_sill
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: include_center_girder
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: girder_ply_count
+      :type:  int
+      :value: 3
+
+
+
+   .. py:attribute:: include_parallel_partition_joist
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: stem_wall_thick_m
+      :type:  float
+      :value: 0.2032
+
+
+
+   .. py:attribute:: stem_wall_height_m
+      :type:  float
+      :value: 0.6095999999999999
+
+
+
+   .. py:attribute:: stem_xps_thick_m
+      :type:  float
+      :value: 0.038099999999999995
+
+
+
+   .. py:attribute:: footing_width_m
+      :type:  float
+      :value: 0.4064
+
+
+
+   .. py:attribute:: footing_thick_m
+      :type:  float
+      :value: 0.2032
+
+
+
+   .. py:attribute:: pier_footing_size_m
+      :type:  float
+      :value: 0.6095999999999999
+
+
+
+   .. py:attribute:: pier_column_size_m
+      :type:  float
+      :value: 0.2032
+
+
+
+   .. py:attribute:: sheathing_laps_rim
+      :type:  bool
+      :value: True
+
+
+
+.. py:data:: DEFAULT_FOUNDATION_FLOOR
+
+.. py:class:: RoofCeilingSpec
+
+   Sequential ceiling-joist tie, birdsmouth gable rafter, gable-stud, and roof-shell rules.
+
+
+   .. py:attribute:: enabled
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: pitch_rise_over_run
+      :type:  float
+      :value: 0.5
+
+
+
+   .. py:attribute:: rafter_depth_m
+      :type:  float
+      :value: 0.18414999999999998
+
+
+
+   .. py:attribute:: ceiling_joist_depth_m
+      :type:  float
+      :value: 0.1397
+
+
+
+   .. py:attribute:: ridge_board_depth_m
+      :type:  float
+      :value: 0.23495
+
+
+
+   .. py:attribute:: heel_hap_m
+      :type:  float
+      :value: 0.15875
+
+
+
+   .. py:attribute:: eave_overhang_m
+      :type:  float
+      :value: 0.4064
+
+
+
+   .. py:attribute:: rake_overhang_m
+      :type:  float
+      :value: 0.4064
+
+
+
+   .. py:attribute:: rafter_spacing_m
+      :type:  float
+      :value: 0.4064
+
+
+
+.. py:data:: DEFAULT_ROOF_CEILING
+
+.. py:class:: CabinSystemConfig
+
+   Complete parametric input configuration for a multi-layer cabin system study.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: base
+      :type:  CabinBaseGeometry
+
+
+   .. py:attribute:: framing_types
+      :type:  dict[str, FramingTypeSpec]
+
+
+   .. py:attribute:: framing_edges
+      :type:  tuple[FramingEdgeSpec, ...]
+
+
+   .. py:attribute:: outer_shells
+      :type:  tuple[ShellLayerSpec, ...]
+
+
+   .. py:attribute:: inner_shell
+      :type:  ShellLayerSpec
+
+
+   .. py:attribute:: rooms
+      :type:  tuple[RoomCavitySpec, ...]
+
+
+   .. py:attribute:: foundation_floor
+      :type:  FoundationFloorSpec
+
+
+   .. py:attribute:: roof_ceiling
+      :type:  RoofCeilingSpec
+
+
+.. py:class:: SteppedOpeningAperture
+
+   Resolved rough, weather, and finish apertures for one hosted opening.
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: host_edge
+      :type:  str
+
+
+   .. py:attribute:: kind
+      :type:  str
+
+
+   .. py:attribute:: anchor_mode
+      :type:  str
+
+
+   .. py:attribute:: swing
+      :type:  str
+
+
+   .. py:attribute:: is_bearing_host
+      :type:  bool
+
+
+   .. py:attribute:: rough_u0_m
+      :type:  float
+
+
+   .. py:attribute:: rough_u1_m
+      :type:  float
+
+
+   .. py:attribute:: rough_sill_z_m
+      :type:  float
+
+
+   .. py:attribute:: rough_head_z_m
+      :type:  float
+
+
+   .. py:attribute:: finish_u0_m
+      :type:  float
+
+
+   .. py:attribute:: finish_u1_m
+      :type:  float
+
+
+   .. py:attribute:: finish_sill_z_m
+      :type:  float
+
+
+   .. py:attribute:: finish_head_z_m
+      :type:  float
+
+
+   .. py:attribute:: header_depth_m
+      :type:  float
+
+
+   .. py:attribute:: required_header_depth_m
+      :type:  float
+
+
+   .. py:attribute:: jack_stud_count
+      :type:  int
+
+
+   .. py:attribute:: connects_rooms
+      :type:  tuple[str, str]
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize stepped opening geometry to a JSON-safe dictionary.
+
+
+
+.. py:class:: ResolvedFramingEdge
+
+   Resolved dual-edge geometry and trimmed footprint for a wall framing run.
+
+
+   .. py:attribute:: spec
+      :type:  FramingEdgeSpec
+
+
+   .. py:attribute:: ftype
+      :type:  FramingTypeSpec
+
+
+   .. py:attribute:: tangent
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: normal
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: untrimmed_length_m
+      :type:  float
+
+
+   .. py:attribute:: trim_start_m
+      :type:  float
+
+
+   .. py:attribute:: trim_end_m
+      :type:  float
+
+
+   .. py:attribute:: ref_edge_trimmed
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, phiarchitect.fabrica.foundation.Vec2]
+
+
+   .. py:attribute:: opp_edge_trimmed
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, phiarchitect.fabrica.foundation.Vec2]
+
+
+   .. py:attribute:: footprint_ccw
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+   .. py:attribute:: apertures
+      :type:  tuple[SteppedOpeningAperture, ...]
+
+
+   .. py:property:: trimmed_length_m
+      :type: float
+
+
+      Return net framed plate length after start/end corner or T-butt trims.
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize resolved dual-edge framing geometry to a JSON-safe dictionary.
+
+
+
+.. py:class:: JunctionRecord
+
+   Explicit system-to-system framing intersection record.
+
+
+   .. py:attribute:: slug
+      :type:  str
+
+
+   .. py:attribute:: kind
+      :type:  str
+
+
+   .. py:attribute:: primary_edge
+      :type:  str
+
+
+   .. py:attribute:: secondary_edge
+      :type:  str
+
+
+   .. py:attribute:: location_xy
+      :type:  phiarchitect.fabrica.foundation.Vec2
+
+
+   .. py:attribute:: detail_rule
+      :type:  str
+
+
+   .. py:attribute:: host_u_span_m
+      :type:  tuple[float, float]
+      :value: (0.0, 0.0)
+
+
+
+   .. py:attribute:: host_abut_side
+      :type:  str
+      :value: 'opp'
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize junction metadata to a JSON-safe dictionary.
+
+
+
+.. py:class:: FramingMember
+
+   Discrete lumber stick generated during framing unfolding.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: edge_slug
+      :type:  str
+
+
+   .. py:attribute:: role
+      :type:  str
+
+
+   .. py:attribute:: bbox_min
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: bbox_max
+      :type:  tuple[float, float, float]
+
+
+   .. py:attribute:: solid_op
+      :type:  phiarchitect.fabrica.foundation.SolidOp
+
+
+.. py:class:: ResolvedOuterShell
+
+   Continuous exterior shell ring wrapping outside the framing perimeter.
+
+
+   .. py:attribute:: spec
+      :type:  ShellLayerSpec
+
+
+   .. py:attribute:: offset_in_m
+      :type:  float
+
+
+   .. py:attribute:: offset_out_m
+      :type:  float
+
+
+   .. py:attribute:: inner_loop_ccw
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+   .. py:attribute:: outer_loop_ccw
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+   .. py:attribute:: ring_plan_area_m2
+      :type:  float
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize resolved outer shell loop geometry to a JSON-safe dictionary.
+
+
+
+.. py:class:: ResolvedInnerShell
+
+   Discrete room-by-room interior finish shell wrapping an enclosed framing cavity.
+
+
+   .. py:attribute:: room
+      :type:  RoomCavitySpec
+
+
+   .. py:attribute:: spec
+      :type:  ShellLayerSpec
+
+
+   .. py:attribute:: framing_cavity_ccw
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+   .. py:attribute:: finish_cavity_ccw
+      :type:  tuple[phiarchitect.fabrica.foundation.Vec2, ...]
+
+
+   .. py:attribute:: raw_cavity_area_m2
+      :type:  float
+
+
+   .. py:attribute:: net_finish_area_m2
+      :type:  float
+
+
+   .. py:attribute:: glazing_area_m2
+      :type:  float
+
+
+   .. py:property:: daylight_ratio
+      :type: float
+
+
+      Return glazing-to-net-floor-area ratio for IRC R303 checks.
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize resolved room inner shell geometry to a JSON-safe dictionary.
+
+
+
+.. py:class:: LintFinding
+
+   Structured multi-system architectural lint diagnostic.
+
+
+   .. py:attribute:: code
+      :type:  str
+
+
+   .. py:attribute:: severity
+      :type:  str
+
+
+   .. py:attribute:: system
+      :type:  str
+
+
+   .. py:attribute:: target_id
+      :type:  str
+
+
+   .. py:attribute:: message
+      :type:  str
+
+
+   .. py:attribute:: clause
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: fix_hint
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize lint diagnostic to a JSON-safe dictionary.
+
+
+
+.. py:class:: BimStoreySpec
+
+   BuildingSMART spatial storey elevation record for BIM containment and quantity takeoff.
+
+   :ivar id: Short immutable storey identifier (e.g. ``"S02"``).
+   :ivar name: Human-readable storey title (e.g. ``"02_Main_Storey"``).
+   :ivar elevation_m: Storey datum elevation in metres relative to top of subfloor ``Z = 0``.
+
+
+
+   .. py:attribute:: id
+      :type:  str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: elevation_m
+      :type:  float
+
+
+   .. py:method:: to_dict() -> dict[str, object]
+
+      Serialize storey record to IngeTrazo's ``storey`` / ``spatial.storeys`` format.
+
+
+
+.. py:class:: BimTagSpec
+
+   Builder-ready BIM classification, stock SKU, and IFC4 / IFC4.3 delivery metadata.
+
+   Uses honest 1-sided panel classes (``IfcWall`` for vertical sheathing/sheetrock/XPS,
+   ``IfcSlab`` for horizontal subfloor and ceiling lids, ``IfcRoof`` for sloped roof panels)
+   so closed 3D solids report exact 1-sided ``NetSideArea`` / ``NetArea`` / ``GrossArea`` in
+   IngeTrazo's ``takeoff`` rather than double-sided surface area.
+
+
+   .. py:attribute:: ifc_class
+      :type:  str
+
+
+   .. py:attribute:: predefined_type
+      :type:  str
+
+
+   .. py:attribute:: object_type
+      :type:  str
+
+
+   .. py:attribute:: tag
+      :type:  str
+
+
+   .. py:attribute:: material_spec
+      :type:  str
+
+
+   .. py:attribute:: storey
+      :type:  BimStoreySpec
+
+
+   .. py:attribute:: status
+      :type:  str
+      :value: 'NEW'
+
+
+
+   .. py:attribute:: is_external
+      :type:  bool | None
+      :value: None
+
+
+
+   .. py:attribute:: load_bearing
+      :type:  bool | None
+      :value: None
+
+
+
+   .. py:attribute:: room_number
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: psets
+      :type:  dict[str, dict[str, object]]
+
+
+   .. py:attribute:: system_layer
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: role
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: to_ingetrazo_ifc(element_name: str) -> dict[str, object]
+
+      Build a schema-valid ``group.ifc`` dict for IngeTrazo ``takeoff`` and ``save_ifc``.
+
+
+
+.. py:class:: CompiledCabinSystem
+
+   Fully unfolded multi-layer cabin assembly with framing sticks, shells, and 3D solids.
+
+
+   .. py:attribute:: config
+      :type:  CabinSystemConfig
+
+
+   .. py:attribute:: edges
+      :type:  dict[str, ResolvedFramingEdge]
+
+
+   .. py:attribute:: junctions
+      :type:  tuple[JunctionRecord, ...]
+
+
+   .. py:attribute:: members
+      :type:  tuple[FramingMember, ...]
+
+
+   .. py:attribute:: floor_members
+      :type:  tuple[FramingMember, ...]
+
+
+   .. py:attribute:: roof_members
+      :type:  tuple[FramingMember, ...]
+
+
+   .. py:attribute:: subfloor_sheets
+      :type:  tuple[phiarchitect.fabrica.foundation.SolidOp, ...]
+
+
+   .. py:attribute:: foundation_solids
+      :type:  tuple[phiarchitect.fabrica.foundation.SolidOp, ...]
+
+
+   .. py:attribute:: roof_shell_solids
+      :type:  tuple[phiarchitect.fabrica.foundation.SolidOp, ...]
+
+
+   .. py:attribute:: outer_shells
+      :type:  tuple[ResolvedOuterShell, ...]
+
+
+   .. py:attribute:: inner_shells
+      :type:  tuple[ResolvedInnerShell, ...]
+
+
+   .. py:attribute:: foundation_model
+      :type:  phiarchitect.fabrica.foundation.FoundationModel
+
+
+   .. py:attribute:: metrics
+      :type:  phiarchitect.fabrica.foundation.FoundationMetrics
+
+
+   .. py:attribute:: room_space_solids
+      :type:  tuple[phiarchitect.fabrica.foundation.SolidOp, ...]
+      :value: ()
+
+
+
+.. py:function:: build_cabin_system_config(*, partition_spine_x_m: float = 8.0 * FOOT_M, studio_south_win_offset_m: float | None = None, spine_is_bearing: bool = False, include_spine_footing: bool = False, foundation_floor: FoundationFloorSpec = DEFAULT_FOUNDATION_FLOOR, roof_ceiling: RoofCeilingSpec = DEFAULT_ROOF_CEILING) -> CabinSystemConfig
+
+   Create the canonical 24 ft x 16 ft three-room sequential-shell cabin testbed.
+
+   Rafters span North-South across the 16 ft width:
+
+   - ``south_bearing`` and ``north_bearing`` are ``2x6`` **load-bearing** exterior frames.
+   - ``west_end`` and ``east_end`` are ``2x6`` **non-bearing** exterior end frames.
+   - ``partition_spine`` (at ``X = 8 ft`` by default) and ``partition_cross`` (at ``Y = 8 ft``)
+     are ``2x4`` **non-bearing** interior partitions dividing ``main_studio``,
+     ``sleeping_nook``, and ``bath_entry``.
+
+   :param partition_spine_x_m: East face coordinate of the North-South interior spine partition.
+   :param studio_south_win_offset_m: Optional explicit override offset along ``south_bearing`` for
+                                     testing off-module lint checks (defaults to ``None``, anchoring to ``DatumGrid`` ``C``).
+   :param spine_is_bearing: Optional toggle to promote ``partition_spine`` to a bearing wall for
+                            testing substructure load-path linting.
+   :param include_spine_footing: Whether ``03_Substructure`` includes a bearing girder beneath
+                                 ``partition_spine``.
+   :param foundation_floor: Sequential foundation, sill, girder, joist, and subfloor specification.
+   :param roof_ceiling: Sequential ceiling joist, birdsmouth gable rafter, and roof shell rules.
+
+   :returns: Configured :class:`CabinSystemConfig` ready for compilation and verification.
+
+
+.. py:function:: compile_cabin_system(config: CabinSystemConfig) -> CompiledCabinSystem
+
+   Compile foundation, floor platform, framing edges, members, and outer/inner shells.
+
+   :param config: Complete parametric cabin system specification.
+
+   :returns: :class:`CompiledCabinSystem` containing resolved framing edges, members, sequential
+             foundation/floor/shell layers, and verified watertight 3D :class:`FoundationModel` solids.
+
+
+.. py:function:: cabin_bim_storeys(config: CabinSystemConfig) -> tuple[BimStoreySpec, ...]
+
+   Return the 4 canonical BuildingSMART storeys for a compiled cabin system.
+
+   :param config: Cabin system parametric configuration.
+
+   :returns: Ordered tuple ``(S00_Substructure, S01_Floor_Platform, S02_Main_Storey, S03_Roof)``.
+
+
+.. py:function:: classify_bim_tag(op: phiarchitect.fabrica.foundation.SolidOp, compiled: CompiledCabinSystem) -> BimTagSpec
+
+   Resolve schema-valid IFC4 / IFC4.3 BIM tags and stock SKUs for any cabin :class:`SolidOp`.
+
+   :param op: Physical or :class:`IfcSpace` room solid generated by :func:`compile_cabin_system`.
+   :param compiled: Compiled cabin system providing framing edge and room metadata.
+
+   :returns: :class:`BimTagSpec` with 1-sided panel class semantics, stock ``object_type`` SKU,
+             storey assignment, and validated ``Pset_*Common`` properties.
+
+
+.. py:function:: summarize_bim_stock_schedule(compiled: CompiledCabinSystem) -> dict[str, object]
+
+   Aggregate builder-ready BIM takeoff by stock ``object_type`` SKU and BuildingSMART storey.
+
+   Reports linear metres/feet for dimensional lumber, honest 1-sided ``NetArea`` / ``GrossArea``
+   and ``4x8 ft`` sheet equivalents (`2.9729 m²`) for plywood/sheetrock/XPS, cubic metres for
+   concrete footings/stems/piers, unit counts for windows, and net floor area + clear volume for
+   ``IfcSpace`` rooms.
+
+
+.. py:function:: describe_cabin_system(compiled: CompiledCabinSystem) -> dict[str, object]
+
+   Produce an image-free structural, spatial, and shell summary of a compiled cabin.
+
+   :param compiled: Compiled multi-layer cabin system.
+
+   :returns: Structured dictionary reporting base areas, framing stick breakdown, shell continuity,
+             net room areas, circulation reachability, and mass/carbon takeoffs.
+
+
+.. py:function:: lint_cabin_system(compiled: CompiledCabinSystem) -> tuple[LintFinding, ...]
+
+   Audit geometric, structural, envelope, and habitability rules across all cabin layers.
+
+   :param compiled: Compiled multi-layer cabin system.
+
+   :returns: Tuple of structured :class:`LintFinding` errors (``E_*``) and warnings (``W_*``).
+
+
+.. py:function:: impact_cabin_system(before: CompiledCabinSystem, after: CompiledCabinSystem, *, locked: tuple[str, ...] = ()) -> dict[str, object]
+
+   Compare two compiled cabin revisions and verify locked edges or shells stayed invariant.
+
+   :param before: Baseline compiled cabin system.
+   :param after: Modified compiled cabin system.
+   :param locked: Edge, outer-shell, or room slugs guaranteed not to shift geometry.
+
+   :returns: Structured impact report detailing lock violations, shifted edges, room area deltas,
+             stick count deltas, and total mass/carbon deltas.
+
+
+.. py:function:: render_cabin_plan_svg(compiled: CompiledCabinSystem, *, cut_z_m: float = 1.2) -> str
+
+   Render a multi-layer horizontal plan-section SVG cutting through framing and shells.
+
+   :param compiled: Compiled multi-layer cabin system.
+   :param cut_z_m: Horizontal section cut elevation in metres above top of slab.
+
+   :returns: Standalone SVG document string visualizing base datums, framing edges, discrete studs,
+             continuous outer shells, and per-room inner shells.
+
+

@@ -127,7 +127,7 @@ Module Contents
 
 .. py:data:: COASTAL_OREGON_SPECIES
    :type:  tuple[str, ...]
-   :value: ('sitka_spruce', 'western_hemlock', 'shore_pine', 'red_alder', 'pacific_rhododendron', 'fruit_orchard')
+   :value: ('sitka_spruce', 'western_hemlock', 'western_redcedar', 'shore_pine', 'red_alder',...
 
 
 .. py:data:: WILLAMETTE_VALLEY_SPECIES

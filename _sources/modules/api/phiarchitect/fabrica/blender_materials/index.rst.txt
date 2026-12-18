@@ -1,0 +1,64 @@
+phiarchitect.fabrica.blender_materials
+======================================
+
+.. py:module:: phiarchitect.fabrica.blender_materials
+
+.. autoapi-nested-parse::
+
+   Procedural Blender Cycles material builders graduated from ``geometor/pacioli``.
+
+   All Blender (``bpy`` / ``mathutils``) imports remain strictly lazy inside functions so that
+   ``phiarchitect.fabrica`` stays pure-Python and testable offline in Python 3.13.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.fabrica.blender_materials.golden_tone_seed
+   phiarchitect.fabrica.blender_materials.set_bsdf_input
+   phiarchitect.fabrica.blender_materials.build_pacioli_wood_shader
+
+
+Module Contents
+---------------
+
+.. py:function:: golden_tone_seed(index: int) -> float
+
+   Return a deterministic golden-ratio quasirandom wood-tone seed in ``[0, 1)``.
+
+   :param index: Zero-based piece or instance index.
+
+   :returns: Deterministic float in ``[0, 1)`` for natural board-to-board variation.
+
+
+.. py:function:: set_bsdf_input(bsdf: object, names: tuple[str, ...], value: object) -> None
+
+   Set a Principled BSDF input socket safely across Blender 4.x and 5.x versions.
+
+   :param bsdf: Blender ``ShaderNodeBsdfPrincipled`` node.
+   :param names: Ordered candidate socket names (e.g. ``("Coat Weight", "Coat")``).
+   :param value: Value to assign to the first matching socket.
+
+
+.. py:function:: build_pacioli_wood_shader(bpy: object, name: str, mat_spec: collections.abc.Mapping[str, Any], grain_axis: tuple[float, float, float], *, tone_seed: float = 0.5, clip_plane: tuple[tuple[float, float, float], float] | None = None) -> object
+
+   Build a volumetric Blender Cycles wood shader with automatic end-grain cut detection.
+
+   Combines the dual-scale macro growth-band + longitudinal pore shader graduated from
+   ``geometor/pacioli`` with automatic object-space ``dot(normal, grain_axis)`` blending
+   so long-grain sides show oiled timber figure while natural ends and Boolean section
+   cuts automatically expose darker, rougher concentric end-grain growth rings.
+
+   :param bpy: Live Blender ``bpy`` module.
+   :param name: Material name inside ``bpy.data.materials``.
+   :param mat_spec: Shader contract dict emitted by :func:`~phiarchitect.fabrica.to_shader_dict`.
+   :param grain_axis: Primary longitudinal timber grain vector in object space.
+   :param tone_seed: Quasirandom board variation seed in ``[0, 1)``.
+   :param clip_plane: Optional ``(normal, d)`` tuple for ``Is Camera Ray`` backface poché clipping.
+
+   :returns: Configured Blender ``Material`` object.
+
+

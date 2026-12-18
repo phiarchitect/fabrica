@@ -1,0 +1,835 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>phiarchitect.fabrica.materials — Fabrica • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/fabrica/modules/api/phiarchitect/fabrica/materials/" />
+  <meta name="description" content="Canonical solid architectural material definitions for phiarchitect.fabrica." />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="phiarchitect.fabrica.materials — Fabrica • phi ARCHITECT" />
+  <meta property="og:description" content="Canonical solid architectural material definitions for phiarchitect.fabrica." />
+  <meta property="og:url" content="https://phiarchitect.github.io/fabrica/modules/api/phiarchitect/fabrica/materials/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Fabrica — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="phiarchitect.fabrica.materials — Fabrica • phi ARCHITECT" />
+  <meta name="twitter:description" content="Canonical solid architectural material definitions for phiarchitect.fabrica." />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/fabrica/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Fabrica — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=13d04dd5" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=59938cd4" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../_static/logo.png" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../index.html" title="Home">
+        <img src="../../../../../_static/medallion.svg" class="logo" alt="PHI ARCHITECT fabrica"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">fabrica</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../workshop/index.html"  >Workshop</a>
+        </li>
+        <li>
+          <a href="../../../../../lessons/index.html"  >Lessons</a>
+        </li>
+        <li>
+          <a href="../../../../../gallery/index.html"  >Gallery</a>
+        </li>
+        <li>
+          <a href="../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">phiarchitect.fabrica.materials</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../lessons/index.html" title="phiarchitect.fabrica.lessons">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../systems/index.html" title="phiarchitect.fabrica.systems"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-phiarchitect.fabrica.materials">
+        <span id="phiarchitect-fabrica-materials"></span><h1>phiarchitect.fabrica.materials<a class="headerlink" href="#module-phiarchitect.fabrica.materials" title="Link to this heading">¶</a></h1>
+        <p>Canonical solid architectural material definitions for <code class="docutils literal notranslate"><span class="pre">phiarchitect.fabrica</span></code>.</p>
+        <p>Unifies physical properties (density, elasticity, thermal conductivity, embodied carbon),
+        surface PBR appearance (IngeTrazo <code class="docutils literal notranslate"><span class="pre">Material</span></code>/<code class="docutils literal notranslate"><span class="pre">finish</span></code>, FreeCAD <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code>, glTF/WebGL2),
+        and section appearance (IngeTrazo drafting hatch patterns, cut poché colors, and 3D solid
+        procedural shader descriptors) into a single pure-Python specification.</p>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.INGETRAZO_VALID_FINISHES" title="phiarchitect.fabrica.materials.INGETRAZO_VALID_FINISHES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">INGETRAZO_VALID_FINISHES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.SOLID_SHADER_KINDS" title="phiarchitect.fabrica.materials.SOLID_SHADER_KINDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SOLID_SHADER_KINDS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS" title="phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CORE_ARCHITECTURAL_MATERIALS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.FINE_WOOD_MATERIALS" title="phiarchitect.fabrica.materials.FINE_WOOD_MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FINE_WOOD_MATERIALS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.ALL_MATERIALS" title="phiarchitect.fabrica.materials.ALL_MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ALL_MATERIALS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="classes">
+        <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.PhysicalProperties" title="phiarchitect.fabrica.materials.PhysicalProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PhysicalProperties</span></code></a></p></td>
+        <td><p>Physical and environmental properties of a solid building material.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.SurfaceAppearance" title="phiarchitect.fabrica.materials.SurfaceAppearance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SurfaceAppearance</span></code></a></p></td>
+        <td><p>Exterior surface PBR and rendering appearance of a material.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.WoodGrainRecipe" title="phiarchitect.fabrica.materials.WoodGrainRecipe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WoodGrainRecipe</span></code></a></p></td>
+        <td><p>Calibrated procedural woodgrain &amp; end-grain ring parameters (graduated from Pacioli).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.SectionAppearance" title="phiarchitect.fabrica.materials.SectionAppearance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SectionAppearance</span></code></a></p></td>
+        <td><p>Section-cut drafting and 3D solid-interior appearance of a material.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a></p></td>
+        <td><p>Complete cross-toolchain solid architectural material specification.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.get_material" title="phiarchitect.fabrica.materials.get_material"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_material</span></code></a>(slug) → SolidMaterialSpec</p></td>
+        <td><p>Return a canonical material specification by slug.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.to_fcmat_yaml" title="phiarchitect.fabrica.materials.to_fcmat_yaml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_fcmat_yaml</span></code></a>(spec) → str</p></td>
+        <td><p>Format a <a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a> as a FreeCAD 1.1 <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code> YAML card.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.to_ingetrazo_dict" title="phiarchitect.fabrica.materials.to_ingetrazo_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_ingetrazo_dict</span></code></a>(spec) → dict[str, object]</p></td>
+        <td><p>Convert a <a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a> to an IngeTrazo material &amp; layer dictionary.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.materials.to_shader_dict" title="phiarchitect.fabrica.materials.to_shader_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_shader_dict</span></code></a>(spec) → dict[str, object]</p></td>
+        <td><p>Export a unified shader contract consumed by WebGL2 and Blender Cycles.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.INGETRAZO_VALID_FINISHES">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">INGETRAZO_VALID_FINISHES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('matte',</span> <span class="pre">'satin',</span> <span class="pre">'gloss',</span> <span class="pre">'varnished',</span> <span class="pre">'glow',</span> <span class="pre">'metal',</span> <span class="pre">'brushed',</span> <span class="pre">'mirror',</span> <span class="pre">'metallic_paint',...</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.INGETRAZO_VALID_FINISHES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SOLID_SHADER_KINDS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">SOLID_SHADER_KINDS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('concrete_aggregate',</span> <span class="pre">'timber_grain',</span> <span class="pre">'laminated_ply',</span> <span class="pre">'machined_metal',</span> <span class="pre">'fired_masonry',...</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SOLID_SHADER_KINDS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">PhysicalProperties</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties" title="Link to this definition">¶</a></dt>
+        <dd><p>Physical and environmental properties of a solid building material.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>density_kg_m3</strong> – Bulk mass density in kg/m^3.</p></li>
+        <li><p><strong>youngs_modulus_mpa</strong> – Elastic modulus in MPa, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if non-structural/unspecified.</p></li>
+        <li><p><strong>poisson_ratio</strong> – Poisson’s ratio, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unspecified.</p></li>
+        <li><p><strong>thermal_conductivity_w_mk</strong> – Thermal conductivity in W/(m*K).</p></li>
+        <li><p><strong>embodied_carbon_kgco2_kg</strong> – Cradle-to-gate embodied carbon factor in kg CO2e / kg.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.density_kg_m3">
+        <span class="sig-name descname"><span class="pre">density_kg_m3</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.density_kg_m3" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.youngs_modulus_mpa">
+        <span class="sig-name descname"><span class="pre">youngs_modulus_mpa</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.youngs_modulus_mpa" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.poisson_ratio">
+        <span class="sig-name descname"><span class="pre">poisson_ratio</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.poisson_ratio" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.thermal_conductivity_w_mk">
+        <span class="sig-name descname"><span class="pre">thermal_conductivity_w_mk</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.thermal_conductivity_w_mk" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.embodied_carbon_kgco2_kg">
+        <span class="sig-name descname"><span class="pre">embodied_carbon_kgco2_kg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.embodied_carbon_kgco2_kg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.PhysicalProperties.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.PhysicalProperties.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize physical properties to a JSON-safe dictionary.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">SurfaceAppearance</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance" title="Link to this definition">¶</a></dt>
+        <dd><p>Exterior surface PBR and rendering appearance of a material.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>base_color</strong> – Linear/sRGB-normalized diffuse RGB triple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>roughness</strong> – Surface roughness in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>metallic</strong> – Metalness factor in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>opacity</strong> – Opacity in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> (<code class="docutils literal notranslate"><span class="pre">1.0</span></code> = opaque).</p></li>
+        <li><p><strong>ior</strong> – Index of refraction.</p></li>
+        <li><p><strong>ingetrazo_finish</strong> – IngeTrazo finish key (<code class="docutils literal notranslate"><span class="pre">core.finish.FINISHES</span></code>).</p></li>
+        <li><p><strong>fcmat_shininess</strong> – FreeCAD <code class="docutils literal notranslate"><span class="pre">BasicRendering.Shininess</span></code> factor in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>edge_radius_m</strong> – Cycles bevel radius in metres (<code class="docutils literal notranslate"><span class="pre">0..0.05</span></code>) for edge highlights.</p></li>
+        <li><p><strong>bump</strong> – Surface micro-relief strength in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>brushed</strong> – Anisotropic brushed metal strength in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>coat</strong> – Clearcoat varnish weight in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>thin</strong> – Thin-sheet glazing mode (lets direct sun pass without thick refraction).</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.base_color">
+        <span class="sig-name descname"><span class="pre">base_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.base_color" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.roughness">
+        <span class="sig-name descname"><span class="pre">roughness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.roughness" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.metallic">
+        <span class="sig-name descname"><span class="pre">metallic</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.metallic" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.opacity">
+        <span class="sig-name descname"><span class="pre">opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.opacity" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.ior">
+        <span class="sig-name descname"><span class="pre">ior</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.ior" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.ingetrazo_finish">
+        <span class="sig-name descname"><span class="pre">ingetrazo_finish</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'matte'</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.ingetrazo_finish" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.fcmat_shininess">
+        <span class="sig-name descname"><span class="pre">fcmat_shininess</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.2</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.fcmat_shininess" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.edge_radius_m">
+        <span class="sig-name descname"><span class="pre">edge_radius_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.edge_radius_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.bump">
+        <span class="sig-name descname"><span class="pre">bump</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.bump" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.brushed">
+        <span class="sig-name descname"><span class="pre">brushed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.brushed" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.coat">
+        <span class="sig-name descname"><span class="pre">coat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.coat" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.thin">
+        <span class="sig-name descname"><span class="pre">thin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.thin" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SurfaceAppearance.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SurfaceAppearance.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize surface appearance to a JSON-safe dictionary.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">WoodGrainRecipe</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe" title="Link to this definition">¶</a></dt>
+        <dd><p>Calibrated procedural woodgrain &amp; end-grain ring parameters (graduated from Pacioli).</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>light_rgb</strong> – Earlywood / springwood highlight RGB triple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>dark_rgb</strong> – Latewood / figure band RGB triple in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+        <li><p><strong>wave_scale</strong> – Longitudinal <code class="docutils literal notranslate"><span class="pre">Wave</span> <span class="pre">(BANDS)</span></code> growth-band frequency multiplier.</p></li>
+        <li><p><strong>grain_scale</strong> – Overall grain scaling multiplier along and across the timber axis.</p></li>
+        <li><p><strong>pore_scale</strong> – Longitudinal fine pore <code class="docutils literal notranslate"><span class="pre">Noise</span></code> frequency.</p></li>
+        <li><p><strong>bump_strength</strong> – Surface pore micro-bump strength on long-grain faces.</p></li>
+        <li><p><strong>bump_distance_m</strong> – Bump displacement distance in metres.</p></li>
+        <li><p><strong>ring_sharpness</strong> – Sharpness weighting between annual rings and fine fibers.</p></li>
+        <li><p><strong>end_grain_light_rgb</strong> – End-grain light ring RGB triple (defaults to darkened <code class="docutils literal notranslate"><span class="pre">light_rgb</span></code>).</p></li>
+        <li><p><strong>end_grain_dark_rgb</strong> – End-grain dark ring RGB triple (defaults to darkened <code class="docutils literal notranslate"><span class="pre">dark_rgb</span></code>).</p></li>
+        <li><p><strong>end_grain_roughness</strong> – Base roughness on cross-cut / miter end-grain faces.</p></li>
+        <li><p><strong>end_grain_coat</strong> – Clearcoat weight on porous end-grain faces.</p></li>
+        <li><p><strong>end_grain_wave_scale</strong> – Concentric <code class="docutils literal notranslate"><span class="pre">Wave</span> <span class="pre">(RINGS)</span></code> scale on end-grain sections.</p></li>
+        <li><p><strong>end_grain_pore_scale</strong> – Cross-cut open-pore <code class="docutils literal notranslate"><span class="pre">Noise</span></code> scale.</p></li>
+        <li><p><strong>end_grain_bump_strength</strong> – End-grain micro-relief bump strength.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.light_rgb">
+        <span class="sig-name descname"><span class="pre">light_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.light_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.dark_rgb">
+        <span class="sig-name descname"><span class="pre">dark_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.dark_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.wave_scale">
+        <span class="sig-name descname"><span class="pre">wave_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6.5</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.wave_scale" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.grain_scale">
+        <span class="sig-name descname"><span class="pre">grain_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.6</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.grain_scale" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.pore_scale">
+        <span class="sig-name descname"><span class="pre">pore_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">160.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.pore_scale" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.bump_strength">
+        <span class="sig-name descname"><span class="pre">bump_strength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.14</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.bump_strength" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.bump_distance_m">
+        <span class="sig-name descname"><span class="pre">bump_distance_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.00025</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.bump_distance_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.ring_sharpness">
+        <span class="sig-name descname"><span class="pre">ring_sharpness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.72</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.ring_sharpness" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_light_rgb">
+        <span class="sig-name descname"><span class="pre">end_grain_light_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_light_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_dark_rgb">
+        <span class="sig-name descname"><span class="pre">end_grain_dark_rgb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_dark_rgb" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_roughness">
+        <span class="sig-name descname"><span class="pre">end_grain_roughness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.58</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_roughness" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_coat">
+        <span class="sig-name descname"><span class="pre">end_grain_coat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.02</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_coat" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_wave_scale">
+        <span class="sig-name descname"><span class="pre">end_grain_wave_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_wave_scale" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_pore_scale">
+        <span class="sig-name descname"><span class="pre">end_grain_pore_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">240.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_pore_scale" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_bump_strength">
+        <span class="sig-name descname"><span class="pre">end_grain_bump_strength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.22</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.end_grain_bump_strength" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.WoodGrainRecipe.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.WoodGrainRecipe.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize the woodgrain recipe to a JSON-safe dictionary.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">SectionAppearance</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance" title="Link to this definition">¶</a></dt>
+        <dd><p>Section-cut drafting and 3D solid-interior appearance of a material.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>ingetrazo_hatch</strong> – Key in IngeTrazo <code class="docutils literal notranslate"><span class="pre">core/hatches.py</span></code> (<code class="docutils literal notranslate"><span class="pre">HATCH_ORDER</span></code>).</p></li>
+        <li><p><strong>cut_color</strong> – Base cut-face background color in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> RGB.</p></li>
+        <li><p><strong>hatch_ink_color</strong> – Line/stipple ink color for drafting hatches in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> RGB.</p></li>
+        <li><p><strong>solid_shader_kind</strong> – Procedural 3D solid shader identifier shared by WebGL2 and Blender.</p></li>
+        <li><p><strong>grain_axis</strong> – Unit vector indicating default primary anisotropic grain/extrusion axis.</p></li>
+        <li><p><strong>ply_thickness_m</strong> – Laminate ply thickness in metres (<code class="docutils literal notranslate"><span class="pre">0.0</span></code> when isotropic/non-layered).</p></li>
+        <li><p><strong>scale_m</strong> – Characteristic pattern repeat scale in metres.</p></li>
+        <li><p><strong>wood_grain</strong> – Optional calibrated procedural grain and end-grain ring recipe.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.ingetrazo_hatch">
+        <span class="sig-name descname"><span class="pre">ingetrazo_hatch</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.ingetrazo_hatch" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.cut_color">
+        <span class="sig-name descname"><span class="pre">cut_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.cut_color" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.hatch_ink_color">
+        <span class="sig-name descname"><span class="pre">hatch_ink_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.hatch_ink_color" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.solid_shader_kind">
+        <span class="sig-name descname"><span class="pre">solid_shader_kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.solid_shader_kind" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.grain_axis">
+        <span class="sig-name descname"><span class="pre">grain_axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.grain_axis" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.ply_thickness_m">
+        <span class="sig-name descname"><span class="pre">ply_thickness_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.ply_thickness_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.scale_m">
+        <span class="sig-name descname"><span class="pre">scale_m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.05</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.scale_m" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.wood_grain">
+        <span class="sig-name descname"><span class="pre">wood_grain</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.WoodGrainRecipe" title="phiarchitect.fabrica.materials.WoodGrainRecipe"><span class="pre">WoodGrainRecipe</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.wood_grain" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SectionAppearance.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SectionAppearance.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize section appearance to a JSON-safe dictionary.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">SolidMaterialSpec</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="Link to this definition">¶</a></dt>
+        <dd><p>Complete cross-toolchain solid architectural material specification.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Variables<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>slug</strong> – Stable snake_case identifier.</p></li>
+        <li><p><strong>name</strong> – Human-readable display name.</p></li>
+        <li><p><strong>description</strong> – Material summary for specs, <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code> cards, and tooltips.</p></li>
+        <li><p><strong>trade</strong> – Primary construction trade division.</p></li>
+        <li><p><strong>ifc_class</strong> – Default buildingSMART IFC4 entity class (subset of <code class="docutils literal notranslate"><span class="pre">core.bim.IFC_CLASSES</span></code>).</p></li>
+        <li><p><strong>physical</strong> – Physical and embodied-carbon metrics.</p></li>
+        <li><p><strong>surface</strong> – Surface PBR properties.</p></li>
+        <li><p><strong>section</strong> – Section hatch and 3D solid-cut shader properties.</p></li>
+        <li><p><strong>unit_basis</strong> – Standard takeoff measurement unit (default <code class="docutils literal notranslate"><span class="pre">&quot;m3&quot;</span></code>).</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.slug">
+        <span class="sig-name descname"><span class="pre">slug</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.slug" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.name">
+        <span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.name" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.description">
+        <span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.description" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.trade">
+        <span class="sig-name descname"><span class="pre">trade</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../vocabulary/index.html#phiarchitect.fabrica.vocabulary.TradeDivision" title="phiarchitect.fabrica.vocabulary.TradeDivision"><span class="pre">phiarchitect.fabrica.vocabulary.TradeDivision</span></a></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.trade" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.ifc_class">
+        <span class="sig-name descname"><span class="pre">ifc_class</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.ifc_class" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.physical">
+        <span class="sig-name descname"><span class="pre">physical</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.PhysicalProperties" title="phiarchitect.fabrica.materials.PhysicalProperties"><span class="pre">PhysicalProperties</span></a></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.physical" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.surface">
+        <span class="sig-name descname"><span class="pre">surface</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.SurfaceAppearance" title="phiarchitect.fabrica.materials.SurfaceAppearance"><span class="pre">SurfaceAppearance</span></a></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.surface" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.section">
+        <span class="sig-name descname"><span class="pre">section</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.SectionAppearance" title="phiarchitect.fabrica.materials.SectionAppearance"><span class="pre">SectionAppearance</span></a></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.section" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.unit_basis">
+        <span class="sig-name descname"><span class="pre">unit_basis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'m3'</span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.unit_basis" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.SolidMaterialSpec.to_dict">
+        <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.SolidMaterialSpec.to_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Serialize the full material specification to a JSON-safe dictionary.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">CORE_ARCHITECTURAL_MATERIALS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.FINE_WOOD_MATERIALS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">FINE_WOOD_MATERIALS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.FINE_WOOD_MATERIALS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.ALL_MATERIALS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">ALL_MATERIALS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.ALL_MATERIALS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.get_material">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">get_material</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slug</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.get_material" title="Link to this definition">¶</a></dt>
+        <dd><p>Return a canonical material specification by slug.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>slug</strong> – Material identifier key in <a class="reference internal" href="#phiarchitect.fabrica.materials.ALL_MATERIALS" title="phiarchitect.fabrica.materials.ALL_MATERIALS"><code class="xref py py-data docutils literal notranslate"><span class="pre">ALL_MATERIALS</span></code></a>.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Matching <a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a>.</p>
+        </dd>
+        <dt class="field-odd">Raises<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>KeyError</strong> – If <code class="docutils literal notranslate"><span class="pre">slug</span></code> is not registered in <a class="reference internal" href="#phiarchitect.fabrica.materials.ALL_MATERIALS" title="phiarchitect.fabrica.materials.ALL_MATERIALS"><code class="xref py py-data docutils literal notranslate"><span class="pre">ALL_MATERIALS</span></code></a>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.to_fcmat_yaml">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">to_fcmat_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.to_fcmat_yaml" title="Link to this definition">¶</a></dt>
+        <dd><p>Format a <a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a> as a FreeCAD 1.1 <code class="docutils literal notranslate"><span class="pre">.FCMat</span></code> YAML card.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>spec</strong> – Source material specification.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>YAML string conforming to FreeCAD 1.1’s material card schema.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.to_ingetrazo_dict">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">to_ingetrazo_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.to_ingetrazo_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Convert a <a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code></a> to an IngeTrazo material &amp; layer dictionary.</p>
+        <p>The returned <code class="docutils literal notranslate"><span class="pre">&quot;material&quot;</span></code> dictionary matches <code class="docutils literal notranslate"><span class="pre">core.materials.Material.from_dict</span></code>
+        in <code class="docutils literal notranslate"><span class="pre">phi-WORKS/ingetrazo</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>spec</strong> – Source material specification.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary with <code class="docutils literal notranslate"><span class="pre">material</span></code>, <code class="docutils literal notranslate"><span class="pre">layer_name</span></code>, <code class="docutils literal notranslate"><span class="pre">hatch</span></code>, and <code class="docutils literal notranslate"><span class="pre">ifc_class</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.materials.to_shader_dict">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.materials.</span></span><span class="sig-name descname"><span class="pre">to_shader_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">SolidMaterialSpec</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.materials.to_shader_dict" title="Link to this definition">¶</a></dt>
+        <dd><p>Export a unified shader contract consumed by WebGL2 and Blender Cycles.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>spec</strong> – Source material specification.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>JSON-serializable material dictionary for cross-renderer parity.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../lessons/index.html" title="phiarchitect.fabrica.lessons">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../systems/index.html" title="phiarchitect.fabrica.systems"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../log/26.352-091600/index.html">Sequential Building Systems, 1-Sided BIM/IFC Takeoffs & Material-Neutral Plan Geometry</a></li>
+        <li><a href="../../../../../log/26.351-065400/index.html">Foundation Geometry, Early IngeTrazo Inspection Packs & Wood Material Lab</a></li>
+        <li><a href="../../../../../log/26.341-165500/index.html">Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD</a></li>
+        <li><a href="../../../../../log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
+        <li><a href="../../../../../log/26.340-154000/index.html">Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../tags/13x21-spirals.html">13x21-spirals</a></li>
+        <li><a href="../../../../../tags/90-deg-joinery.html">90-deg-joinery</a></li>
+        <li><a href="../../../../../tags/active-bending.html">active-bending</a></li>
+        <li><a href="../../../../../tags/aerial-tracing.html">aerial-tracing</a></li>
+        <li><a href="../../../../../tags/arborea-90.html">arborea-90</a></li>
+        <li><a href="../../../../../tags/architecture.html">architecture</a></li>
+        <li><a href="../../../../../tags/archlang.html">archlang</a></li>
+        <li><a href="../../../../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
+        <li><a href="../../../../../tags/blender-5.2.html">blender-5.2</a></li>
+        <li><a href="../../../../../tags/blender-5.3.html">blender-5.3</a></li>
+        <li><a href="../../../../../tags/botany.html">botany</a></li>
+        <li><a href="../../../../../tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="../../../../../tags/cabin-systems.html">cabin-systems</a></li>
+        <li><a href="../../../../../tags/celestial-sky.html">celestial-sky</a></li>
+        <li><a href="../../../../../tags/cmu-block.html">cmu-block</a></li>
+        <li><a href="../../../../../tags/code-generation.html">code-generation</a></li>
+        <li><a href="../../../../../tags/corner-90.html">corner-90</a></li>
+        <li><a href="../../../../../tags/crossing-hubs.html">crossing-hubs</a></li>
+        <li><a href="../../../../../tags/dialogue.html">dialogue</a></li>
+        <li><a href="../../../../../tags/fabrica.html">fabrica</a></li>
+        <li><a href="../../../../../tags/foundation-geometry.html">foundation-geometry</a></li>
+        <li><a href="../../../../../tags/foundational-geometry.html">foundational-geometry</a></li>
+        <li><a href="../../../../../tags/framing-edges.html">framing-edges</a></li>
+        <li><a href="../../../../../tags/freecad.html">freecad</a></li>
+        <li><a href="../../../../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
+        <li><a href="../../../../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../../../../tags/ifc4.html">ifc4</a></li>
+        <li><a href="../../../../../tags/ifc4x3.html">ifc4x3</a></li>
+        <li><a href="../../../../../tags/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../tags/lidar.html">lidar</a></li>
+        <li><a href="../../../../../tags/lima.html">lima</a></li>
+        <li><a href="../../../../../tags/marion-county.html">marion-county</a></li>
+        <li><a href="../../../../../tags/mcp.html">mcp</a></li>
+        <li><a href="../../../../../tags/mep.html">mep</a></li>
+        <li><a href="../../../../../tags/mobile-gallery.html">mobile-gallery</a></li>
+        <li><a href="../../../../../tags/mount-angel.html">mount-angel</a></li>
+        <li><a href="../../../../../tags/notched-connectors.html">notched-connectors</a></li>
+        <li><a href="../../../../../tags/optix.html">optix</a></li>
+        <li><a href="../../../../../tags/pacioli.html">pacioli</a></li>
+        <li><a href="../../../../../tags/philomath.html">philomath</a></li>
+        <li><a href="../../../../../tags/phyllo-bend.html">phyllo-bend</a></li>
+        <li><a href="../../../../../tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
+        <li><a href="../../../../../tags/phyllo-node-kit.html">phyllo-node-kit</a></li>
+        <li><a href="../../../../../tags/phyllo-notch-node.html">phyllo-notch-node</a></li>
+        <li><a href="../../../../../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../../../../../tags/polyhedra.html">polyhedra</a></li>
+        <li><a href="../../../../../tags/qhd.html">qhd</a></li>
+        <li><a href="../../../../../tags/rtx-4090.html">rtx-4090</a></li>
+        <li><a href="../../../../../tags/runpod.html">runpod</a></li>
+        <li><a href="../../../../../tags/sections.html">sections</a></li>
+        <li><a href="../../../../../tags/sequential-shells.html">sequential-shells</a></li>
+        <li><a href="../../../../../tags/site-planning.html">site-planning</a></li>
+        <li><a href="../../../../../tags/studio-remote.html">studio-remote</a></li>
+        <li><a href="../../../../../tags/takeoff.html">takeoff</a></li>
+        <li><a href="../../../../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
+        <li><a href="../../../../../tags/tree-columns.html">tree-columns</a></li>
+        <li><a href="../../../../../tags/vertex-90.html">vertex-90</a></li>
+        <li><a href="../../../../../tags/visual-review.html">visual-review</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../tags/wood-materials.html">wood-materials</a></li>
+        <li><a href="../../../../../tags/zero-hardware.html">zero-hardware</a></li>
+        <li><a href="../../../../../tags/zero-waste.html">zero-waste</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../categories/architecture.html">architecture</a></li>
+        <li><a href="../../../../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../../../../categories/bim.html">bim</a></li>
+        <li><a href="../../../../../categories/blender.html">blender</a></li>
+        <li><a href="../../../../../categories/botany.html">botany</a></li>
+        <li><a href="../../../../../categories/cad.html">cad</a></li>
+        <li><a href="../../../../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
+        <li><a href="../../../../../categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="../../../../../categories/framing.html">framing</a></li>
+        <li><a href="../../../../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../../../../categories/gpu-cloud.html">gpu-cloud</a></li>
+        <li><a href="../../../../../categories/ifc.html">ifc</a></li>
+        <li><a href="../../../../../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../categories/initialization.html">initialization</a></li>
+        <li><a href="../../../../../categories/lessons-learned.html">lessons-learned</a></li>
+        <li><a href="../../../../../categories/lidar.html">lidar</a></li>
+        <li><a href="../../../../../categories/materials.html">materials</a></li>
+        <li><a href="../../../../../categories/process.html">process</a></li>
+        <li><a href="../../../../../categories/rendering.html">rendering</a></li>
+        <li><a href="../../../../../categories/site-planning.html">site-planning</a></li>
+        <li><a href="../../../../../categories/studio.html">studio</a></li>
+        <li><a href="../../../../../categories/systems.html">systems</a></li>
+        <li><a href="../../../../../categories/verification.html">verification</a></li>
+        <li><a href="../../../../../categories/workflow.html">workflow</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../types/gallery.html">gallery</a></li>
+        <li><a href="../../../../../types/lesson.html">lesson</a></li>
+        <li><a href="../../../../../types/log.html">log</a></li>
+        <li><a href="../../../../../types/project.html">project</a></li>
+        <li><a href="../../../../../types/role.html">role</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../../../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../../../../glossary.html"  >Glossary</a></li>
+        <li><a href="../../../../../connect.html"  >Connect</a></li>
+        <li><a href="../../../../../todos/index.html"  >Todos</a></li>
+        <li><a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a></li>
+        <li><a href="../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/fabrica/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../_static/documentation_options.js?v=6c02275b"></script>
+  <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../_static/js/book_outline.js?v=d1e92592"></script>
+  <script src="../../../../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

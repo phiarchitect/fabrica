@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
-  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=89b465f5" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=13d04dd5" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=59938cd4" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
@@ -86,7 +86,7 @@
         </div>
         <div class="book-header-nav">
           <div class="book-nav-prev">
-            <a class="book-nav-btn" href="../botany/index.html" title="phiarchitect.fabrica.botany">&larr; <span class="nav-label">Prev</span></a>
+            <a class="book-nav-btn" href="../foundation/index.html" title="phiarchitect.fabrica.foundation">&larr; <span class="nav-label">Prev</span></a>
           </div>
           <div class="book-nav-center">
           </div>
@@ -108,6 +108,12 @@
         <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
         <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.INSPECTION_LAYER_FOLDERS" title="phiarchitect.fabrica.ingetrazo_kit.INSPECTION_LAYER_FOLDERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">INSPECTION_LAYER_FOLDERS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.INSPECTION_SCENE_FOLDERS" title="phiarchitect.fabrica.ingetrazo_kit.INSPECTION_SCENE_FOLDERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">INSPECTION_SCENE_FOLDERS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
         <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS" title="phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FAB_MATERIALS</span></code></a></p></td>
         <td><p></p></td>
         </tr>
@@ -151,11 +157,33 @@
         <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.build_personal_component_library" title="phiarchitect.fabrica.ingetrazo_kit.build_personal_component_library"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_personal_component_library</span></code></a>(library_root[, ...]) → list[pathlib.Path]</p></td>
         <td><p>Generate a Git-tracked IngeTrazo Personal Component Library (<code class="docutils literal notranslate"><span class="pre">$INGETRAZO_USER_LIBRARY</span></code>).</p></td>
         </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.foundation_bounding_box" title="phiarchitect.fabrica.ingetrazo_kit.foundation_bounding_box"><code class="xref py py-obj docutils literal notranslate"><span class="pre">foundation_bounding_box</span></code></a>(model) → tuple[tuple[float, float, float], tuple[float, float, float]]</p></td>
+        <td><p>Compute the tight 3D axis-aligned bounding box across all solids in a model.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers" title="phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_foundation_datum_layers</span></code></a>(scene, model, *[, ...]) → tuple[str, str]</p></td>
+        <td><p>Register <code class="docutils literal notranslate"><span class="pre">00_Foundation</span></code> layers and populate 3D datum grids plus 2D sketch loops.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers" title="phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaffold_material_layers</span></code></a>(scene[, materials, folder]) → tuple[dict[str, Any], dict[str, str]]</p></td>
+        <td><p>Register solid materials and matching native-hatch <code class="docutils literal notranslate"><span class="pre">Mat_*</span></code> layers in IngeTrazo.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack" title="phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attach_inspection_pack</span></code></a>(scene, model, section_presets, *) → list[dict[str, Any]]</p></td>
+        <td><p>Populate preset <code class="docutils literal notranslate"><span class="pre">SectionPlane</span></code> cuts and 1-click <code class="docutils literal notranslate"><span class="pre">SavedView</span></code> inspection tabs.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
         <section class="level-2" id="module-contents">
         <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.INSPECTION_LAYER_FOLDERS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">INSPECTION_LAYER_FOLDERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('00_Foundation',</span> <span class="pre">'01_Materials')</span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.INSPECTION_LAYER_FOLDERS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.INSPECTION_SCENE_FOLDERS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">INSPECTION_SCENE_FOLDERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('01_Overview',</span> <span class="pre">'02_Sections',</span> <span class="pre">'03_Audits')</span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.INSPECTION_SCENE_FOLDERS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
         <dl class="py data">
         <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS">
         <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">FAB_MATERIALS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS" title="Link to this definition">¶</a></dt>
@@ -353,6 +381,89 @@
         </dl>
         </dd></dl>
 
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.foundation_bounding_box">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">foundation_bounding_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../foundation/index.html#phiarchitect.fabrica.foundation.FoundationModel" title="phiarchitect.fabrica.foundation.FoundationModel"><span class="pre">phiarchitect.fabrica.foundation.FoundationModel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.foundation_bounding_box" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute the tight 3D axis-aligned bounding box across all solids in a model.</p>
+        <p>Runs in pure Python with zero Qt or IngeTrazo dependencies.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>model</strong> – Parametric <code class="xref py py-class docutils literal notranslate"><span class="pre">FoundationModel</span></code> instance.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">((min_x,</span> <span class="pre">min_y,</span> <span class="pre">min_z),</span> <span class="pre">(max_x,</span> <span class="pre">max_y,</span> <span class="pre">max_z))</span></code> in metres.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">add_foundation_datum_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../foundation/index.html#phiarchitect.fabrica.foundation.FoundationModel" title="phiarchitect.fabrica.foundation.FoundationModel"><span class="pre">phiarchitect.fabrica.foundation.FoundationModel</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">datum_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'00_Foundation_Datums'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sketch_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'00_Foundation_Sketches'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'00_Foundation'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers" title="Link to this definition">¶</a></dt>
+        <dd><p>Register <code class="docutils literal notranslate"><span class="pre">00_Foundation</span></code> layers and populate 3D datum grids plus 2D sketch loops.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>scene</strong> – Live IngeTrazo <code class="docutils literal notranslate"><span class="pre">core.scene.Scene</span></code> instance.</p></li>
+        <li><p><strong>model</strong> – Parametric <code class="xref py py-class docutils literal notranslate"><span class="pre">FoundationModel</span></code> whose grid and sketches are emitted.</p></li>
+        <li><p><strong>datum_layer</strong> – Layer name receiving 3D datum gridlines and level frames.</p></li>
+        <li><p><strong>sketch_layer</strong> – Layer name receiving 2D profile sketch boundaries.</p></li>
+        <li><p><strong>folder</strong> – <code class="docutils literal notranslate"><span class="pre">Capas</span> <span class="pre">2.0</span></code> layer-folder name organizing foundation layers.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(datum_layer,</span> <span class="pre">sketch_layer)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">scaffold_material_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">materials</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../materials/index.html#phiarchitect.fabrica.materials.SolidMaterialSpec" title="phiarchitect.fabrica.materials.SolidMaterialSpec"><span class="pre">phiarchitect.fabrica.materials.SolidMaterialSpec</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'01_Materials'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers" title="Link to this definition">¶</a></dt>
+        <dd><p>Register solid materials and matching native-hatch <code class="docutils literal notranslate"><span class="pre">Mat_*</span></code> layers in IngeTrazo.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>scene</strong> – Live IngeTrazo <code class="docutils literal notranslate"><span class="pre">core.scene.Scene</span></code> instance.</p></li>
+        <li><p><strong>materials</strong> – Mapping of material slug to <code class="xref py py-class docutils literal notranslate"><span class="pre">SolidMaterialSpec</span></code>. Defaults to
+        <a class="reference internal" href="../materials/index.html#phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS" title="phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS"><code class="xref py py-data docutils literal notranslate"><span class="pre">phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS</span></code></a>.</p></li>
+        <li><p><strong>folder</strong> – <code class="docutils literal notranslate"><span class="pre">Capas</span> <span class="pre">2.0</span></code> layer-folder name organizing material layers.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(mat_registry,</span> <span class="pre">layer_by_slug)</span></code> mapping each material slug to its registered
+        IngeTrazo <code class="docutils literal notranslate"><span class="pre">Material</span></code> object and <code class="docutils literal notranslate"><span class="pre">Mat_*</span></code> layer name.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.fabrica.ingetrazo_kit.</span></span><span class="sig-name descname"><span class="pre">attach_inspection_pack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../foundation/index.html#phiarchitect.fabrica.foundation.FoundationModel" title="phiarchitect.fabrica.foundation.FoundationModel"><span class="pre">phiarchitect.fabrica.foundation.FoundationModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">section_presets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">datum_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'00_Foundation_Datums'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sketch_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'00_Foundation_Sketches'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">section_cut_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structural_slugs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('concrete_board_formed',</span> <span class="pre">'timber_douglas_fir',</span> <span class="pre">'clt_plywood_laminated',</span> <span class="pre">'steel_a36',</span> <span class="pre">'stone_oregon_basalt',</span> <span class="pre">'brick_fired_clay',</span> <span class="pre">'wood_boxwood_oiled',</span> <span class="pre">'wood_walnut_oiled',</span> <span class="pre">'wood_beech_steamed')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">envelope_slugs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('insulation_xps_rigid',</span> <span class="pre">'glass_architectural',</span> <span class="pre">'brick_fired_clay',</span> <span class="pre">'clt_plywood_laminated')</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack" title="Link to this definition">¶</a></dt>
+        <dd><p>Populate preset <code class="docutils literal notranslate"><span class="pre">SectionPlane</span></code> cuts and 1-click <code class="docutils literal notranslate"><span class="pre">SavedView</span></code> inspection tabs.</p>
+        <p>Configures scene shadows, ambient occlusion, layer-hatch fills, heavy section cut ink,
+        section planes, and organized <code class="docutils literal notranslate"><span class="pre">SavedView</span></code> tabs across <code class="docutils literal notranslate"><span class="pre">01_Overview</span></code>, <code class="docutils literal notranslate"><span class="pre">02_Sections</span></code>,
+        and <code class="docutils literal notranslate"><span class="pre">03_Audits</span></code>. Starts with all section cuts deactivated so opening the <code class="docutils literal notranslate"><span class="pre">.igz</span></code> shows
+        the full clean assembly while each saved tab activates its corresponding cut in one click.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>scene</strong> – Live IngeTrazo <code class="docutils literal notranslate"><span class="pre">core.scene.Scene</span></code> instance.</p></li>
+        <li><p><strong>model</strong> – Parametric <code class="xref py py-class docutils literal notranslate"><span class="pre">FoundationModel</span></code> instance.</p></li>
+        <li><p><strong>section_presets</strong> – Preset section definitions keyed by slug containing <code class="docutils literal notranslate"><span class="pre">label</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">normal</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, and <code class="docutils literal notranslate"><span class="pre">active</span></code> keys.</p></li>
+        <li><p><strong>datum_layer</strong> – Name of the foundation datum grid layer.</p></li>
+        <li><p><strong>sketch_layer</strong> – Name of the foundation 2D sketch layer.</p></li>
+        <li><p><strong>section_cut_width</strong> – Viewport section cut outline width in pixels.</p></li>
+        <li><p><strong>structural_slugs</strong> – Material slugs treated as structural elements in <code class="docutils literal notranslate"><span class="pre">08_Structure_Only</span></code>.</p></li>
+        <li><p><strong>envelope_slugs</strong> – Material slugs treated as envelope elements in <code class="docutils literal notranslate"><span class="pre">09_Thermal_Envelope</span></code>.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of summary dictionaries describing every registered <code class="xref py py-class docutils literal notranslate"><span class="pre">SavedView</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
         </section>
         </section>
 
@@ -361,7 +472,7 @@
         <div class="book-footer-ornament">&#10086;</div>
         <div class="book-footer-nav">
           <div class="book-nav-prev">
-            <a class="book-nav-btn" href="../botany/index.html" title="phiarchitect.fabrica.botany">&larr; <span class="nav-label">Prev</span></a>
+            <a class="book-nav-btn" href="../foundation/index.html" title="phiarchitect.fabrica.foundation">&larr; <span class="nav-label">Prev</span></a>
           </div>
           <div class="book-nav-center">
             <a class="book-toc-link" href="../../../../index.html">Modules</a>
@@ -395,11 +506,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.352-091600/index.html">Sequential Building Systems, 1-Sided BIM/IFC Takeoffs & Material-Neutral Plan Geometry</a></li>
+        <li><a href="../../../../../log/26.351-065400/index.html">Foundation Geometry, Early IngeTrazo Inspection Packs & Wood Material Lab</a></li>
         <li><a href="../../../../../log/26.341-165500/index.html">Ephemeral RTX 4090 Cycles Production: From 5 min/Frame CPU to 2.2 s/Frame QHD</a></li>
         <li><a href="../../../../../log/26.340-173500/index.html">Mount Angel Abbey Butte: Broad-Site 1 m LiDAR Survey & Building Refinement Process</a></li>
         <li><a href="../../../../../log/26.340-154000/index.html">Fabrica v0.2.0: 8-Activity Site Architecture & Botanical Tree Engine</a></li>
-        <li><a href="../../../../../log/26.339-074500/index.html">The Architect as Orchestrator: Behind the Scenes of the Tectonica Dialogue</a></li>
-        <li><a href="../../../../../log/26.338-090000/index.html">PHYLLO-NOTCH-NODE: Single-Plate 90° Notched Star Connectors & Zero-Hardware Dome</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -411,28 +522,40 @@
         <li><a href="../../../../../tags/aerial-tracing.html">aerial-tracing</a></li>
         <li><a href="../../../../../tags/arborea-90.html">arborea-90</a></li>
         <li><a href="../../../../../tags/architecture.html">architecture</a></li>
+        <li><a href="../../../../../tags/archlang.html">archlang</a></li>
         <li><a href="../../../../../tags/behind-the-scenes.html">behind-the-scenes</a></li>
         <li><a href="../../../../../tags/blender-5.2.html">blender-5.2</a></li>
+        <li><a href="../../../../../tags/blender-5.3.html">blender-5.3</a></li>
         <li><a href="../../../../../tags/botany.html">botany</a></li>
         <li><a href="../../../../../tags/building-refinement.html">building-refinement</a></li>
+        <li><a href="../../../../../tags/cabin-systems.html">cabin-systems</a></li>
         <li><a href="../../../../../tags/celestial-sky.html">celestial-sky</a></li>
+        <li><a href="../../../../../tags/cmu-block.html">cmu-block</a></li>
         <li><a href="../../../../../tags/code-generation.html">code-generation</a></li>
         <li><a href="../../../../../tags/corner-90.html">corner-90</a></li>
         <li><a href="../../../../../tags/crossing-hubs.html">crossing-hubs</a></li>
         <li><a href="../../../../../tags/dialogue.html">dialogue</a></li>
         <li><a href="../../../../../tags/fabrica.html">fabrica</a></li>
+        <li><a href="../../../../../tags/foundation-geometry.html">foundation-geometry</a></li>
+        <li><a href="../../../../../tags/foundational-geometry.html">foundational-geometry</a></li>
+        <li><a href="../../../../../tags/framing-edges.html">framing-edges</a></li>
+        <li><a href="../../../../../tags/freecad.html">freecad</a></li>
         <li><a href="../../../../../tags/geodesic-curvature.html">geodesic-curvature</a></li>
         <li><a href="../../../../../tags/half-lap.html">half-lap</a></li>
+        <li><a href="../../../../../tags/ifc4.html">ifc4</a></li>
+        <li><a href="../../../../../tags/ifc4x3.html">ifc4x3</a></li>
         <li><a href="../../../../../tags/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../../../../tags/init.html">init</a></li>
         <li><a href="../../../../../tags/lidar.html">lidar</a></li>
         <li><a href="../../../../../tags/lima.html">lima</a></li>
         <li><a href="../../../../../tags/marion-county.html">marion-county</a></li>
         <li><a href="../../../../../tags/mcp.html">mcp</a></li>
+        <li><a href="../../../../../tags/mep.html">mep</a></li>
         <li><a href="../../../../../tags/mobile-gallery.html">mobile-gallery</a></li>
         <li><a href="../../../../../tags/mount-angel.html">mount-angel</a></li>
         <li><a href="../../../../../tags/notched-connectors.html">notched-connectors</a></li>
         <li><a href="../../../../../tags/optix.html">optix</a></li>
+        <li><a href="../../../../../tags/pacioli.html">pacioli</a></li>
         <li><a href="../../../../../tags/philomath.html">philomath</a></li>
         <li><a href="../../../../../tags/phyllo-bend.html">phyllo-bend</a></li>
         <li><a href="../../../../../tags/phyllo-deep-lap.html">phyllo-deep-lap</a></li>
@@ -443,13 +566,17 @@
         <li><a href="../../../../../tags/qhd.html">qhd</a></li>
         <li><a href="../../../../../tags/rtx-4090.html">rtx-4090</a></li>
         <li><a href="../../../../../tags/runpod.html">runpod</a></li>
+        <li><a href="../../../../../tags/sections.html">sections</a></li>
+        <li><a href="../../../../../tags/sequential-shells.html">sequential-shells</a></li>
         <li><a href="../../../../../tags/site-planning.html">site-planning</a></li>
         <li><a href="../../../../../tags/studio-remote.html">studio-remote</a></li>
+        <li><a href="../../../../../tags/takeoff.html">takeoff</a></li>
         <li><a href="../../../../../tags/timber-tectonics-2026.html">timber-tectonics-2026</a></li>
         <li><a href="../../../../../tags/tree-columns.html">tree-columns</a></li>
         <li><a href="../../../../../tags/vertex-90.html">vertex-90</a></li>
         <li><a href="../../../../../tags/visual-review.html">visual-review</a></li>
         <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../tags/wood-materials.html">wood-materials</a></li>
         <li><a href="../../../../../tags/zero-hardware.html">zero-hardware</a></li>
         <li><a href="../../../../../tags/zero-waste.html">zero-waste</a></li>
       </ul>
@@ -459,20 +586,28 @@
       <ul>
         <li><a href="../../../../../categories/architecture.html">architecture</a></li>
         <li><a href="../../../../../categories/augmented-architect.html">augmented-architect</a></li>
+        <li><a href="../../../../../categories/bim.html">bim</a></li>
         <li><a href="../../../../../categories/blender.html">blender</a></li>
         <li><a href="../../../../../categories/botany.html">botany</a></li>
+        <li><a href="../../../../../categories/cad.html">cad</a></li>
         <li><a href="../../../../../categories/cnc-tectonics.html">cnc-tectonics</a></li>
         <li><a href="../../../../../categories/design-experiment.html">design-experiment</a></li>
+        <li><a href="../../../../../categories/framing.html">framing</a></li>
         <li><a href="../../../../../categories/geometry.html">geometry</a></li>
         <li><a href="../../../../../categories/gpu-cloud.html">gpu-cloud</a></li>
+        <li><a href="../../../../../categories/ifc.html">ifc</a></li>
         <li><a href="../../../../../categories/ingetrazo.html">ingetrazo</a></li>
         <li><a href="../../../../../categories/initialization.html">initialization</a></li>
         <li><a href="../../../../../categories/lessons-learned.html">lessons-learned</a></li>
         <li><a href="../../../../../categories/lidar.html">lidar</a></li>
+        <li><a href="../../../../../categories/materials.html">materials</a></li>
         <li><a href="../../../../../categories/process.html">process</a></li>
         <li><a href="../../../../../categories/rendering.html">rendering</a></li>
         <li><a href="../../../../../categories/site-planning.html">site-planning</a></li>
         <li><a href="../../../../../categories/studio.html">studio</a></li>
+        <li><a href="../../../../../categories/systems.html">systems</a></li>
+        <li><a href="../../../../../categories/verification.html">verification</a></li>
+        <li><a href="../../../../../categories/workflow.html">workflow</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
@@ -510,7 +645,7 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=e259d695"></script>
+  <script src="../../../../../_static/documentation_options.js?v=6c02275b"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>

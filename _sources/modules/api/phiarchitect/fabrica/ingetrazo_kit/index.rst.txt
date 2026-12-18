@@ -21,6 +21,8 @@ Attributes
 
 .. autoapisummary::
 
+   phiarchitect.fabrica.ingetrazo_kit.INSPECTION_LAYER_FOLDERS
+   phiarchitect.fabrica.ingetrazo_kit.INSPECTION_SCENE_FOLDERS
    phiarchitect.fabrica.ingetrazo_kit.FAB_MATERIALS
 
 
@@ -40,10 +42,24 @@ Functions
    phiarchitect.fabrica.ingetrazo_kit.stamp_tree_group_m
    phiarchitect.fabrica.ingetrazo_kit.audit_scene_solids
    phiarchitect.fabrica.ingetrazo_kit.build_personal_component_library
+   phiarchitect.fabrica.ingetrazo_kit.foundation_bounding_box
+   phiarchitect.fabrica.ingetrazo_kit.add_foundation_datum_layers
+   phiarchitect.fabrica.ingetrazo_kit.scaffold_material_layers
+   phiarchitect.fabrica.ingetrazo_kit.attach_inspection_pack
 
 
 Module Contents
 ---------------
+
+.. py:data:: INSPECTION_LAYER_FOLDERS
+   :type:  tuple[str, ...]
+   :value: ('00_Foundation', '01_Materials')
+
+
+.. py:data:: INSPECTION_SCENE_FOLDERS
+   :type:  tuple[str, ...]
+   :value: ('01_Overview', '02_Sections', '03_Audits')
+
 
 .. py:data:: FAB_MATERIALS
    :type:  dict[str, dict[str, Any]]
@@ -178,5 +194,64 @@ Module Contents
    :param ingetrazo_root: Optional path to IngeTrazo repo root.
 
    :returns: List of generated ``.igz`` component :class:`Path` objects.
+
+
+.. py:function:: foundation_bounding_box(model: phiarchitect.fabrica.foundation.FoundationModel) -> tuple[tuple[float, float, float], tuple[float, float, float]]
+
+   Compute the tight 3D axis-aligned bounding box across all solids in a model.
+
+   Runs in pure Python with zero Qt or IngeTrazo dependencies.
+
+   :param model: Parametric :class:`FoundationModel` instance.
+
+   :returns: Tuple ``((min_x, min_y, min_z), (max_x, max_y, max_z))`` in metres.
+
+
+.. py:function:: add_foundation_datum_layers(scene: object, model: phiarchitect.fabrica.foundation.FoundationModel, *, datum_layer: str = '00_Foundation_Datums', sketch_layer: str = '00_Foundation_Sketches', folder: str = '00_Foundation') -> tuple[str, str]
+
+   Register ``00_Foundation`` layers and populate 3D datum grids plus 2D sketch loops.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene`` instance.
+   :param model: Parametric :class:`FoundationModel` whose grid and sketches are emitted.
+   :param datum_layer: Layer name receiving 3D datum gridlines and level frames.
+   :param sketch_layer: Layer name receiving 2D profile sketch boundaries.
+   :param folder: ``Capas 2.0`` layer-folder name organizing foundation layers.
+
+   :returns: Tuple ``(datum_layer, sketch_layer)``.
+
+
+.. py:function:: scaffold_material_layers(scene: object, materials: collections.abc.Mapping[str, phiarchitect.fabrica.materials.SolidMaterialSpec] | None = None, *, folder: str = '01_Materials') -> tuple[dict[str, Any], dict[str, str]]
+
+   Register solid materials and matching native-hatch ``Mat_*`` layers in IngeTrazo.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene`` instance.
+   :param materials: Mapping of material slug to :class:`SolidMaterialSpec`. Defaults to
+                     :data:`phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS`.
+   :param folder: ``Capas 2.0`` layer-folder name organizing material layers.
+
+   :returns: Tuple ``(mat_registry, layer_by_slug)`` mapping each material slug to its registered
+             IngeTrazo ``Material`` object and ``Mat_*`` layer name.
+
+
+.. py:function:: attach_inspection_pack(scene: object, model: phiarchitect.fabrica.foundation.FoundationModel, section_presets: collections.abc.Mapping[str, collections.abc.Mapping[str, Any]], *, datum_layer: str = '00_Foundation_Datums', sketch_layer: str = '00_Foundation_Sketches', section_cut_width: float = 5.0, structural_slugs: collections.abc.Sequence[str] = ('concrete_board_formed', 'timber_douglas_fir', 'clt_plywood_laminated', 'steel_a36', 'stone_oregon_basalt', 'brick_fired_clay', 'wood_boxwood_oiled', 'wood_walnut_oiled', 'wood_beech_steamed'), envelope_slugs: collections.abc.Sequence[str] = ('insulation_xps_rigid', 'glass_architectural', 'brick_fired_clay', 'clt_plywood_laminated')) -> list[dict[str, Any]]
+
+   Populate preset ``SectionPlane`` cuts and 1-click ``SavedView`` inspection tabs.
+
+   Configures scene shadows, ambient occlusion, layer-hatch fills, heavy section cut ink,
+   section planes, and organized ``SavedView`` tabs across ``01_Overview``, ``02_Sections``,
+   and ``03_Audits``. Starts with all section cuts deactivated so opening the ``.igz`` shows
+   the full clean assembly while each saved tab activates its corresponding cut in one click.
+
+   :param scene: Live IngeTrazo ``core.scene.Scene`` instance.
+   :param model: Parametric :class:`FoundationModel` instance.
+   :param section_presets: Preset section definitions keyed by slug containing ``label``,
+                           ``normal``, ``d``, and ``active`` keys.
+   :param datum_layer: Name of the foundation datum grid layer.
+   :param sketch_layer: Name of the foundation 2D sketch layer.
+   :param section_cut_width: Viewport section cut outline width in pixels.
+   :param structural_slugs: Material slugs treated as structural elements in ``08_Structure_Only``.
+   :param envelope_slugs: Material slugs treated as envelope elements in ``09_Thermal_Envelope``.
+
+   :returns: List of summary dictionaries describing every registered :class:`SavedView`.
 
 
