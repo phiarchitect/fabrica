@@ -35,8 +35,9 @@ resources/**/scans/*.tif
 .ipynb_checkpoints/
 scratch/
 
-# Project GIS/LiDAR raw caches & generated viewer/render bundles
+# Project GIS/LiDAR raw caches & generated viewer/render bundles (Strict 3-Tier Policy)
 projects/*/data/
+projects/*/outputs/
 projects/*/renders/
 projects/*/viewer/
 projects/*/tracing_pack/

@@ -50,3 +50,18 @@ Glossary
 
    Flared Tree-Column Canopy
       A column-and-canopy tectonic assembly built strictly from small ``90°`` corner-slotted squares and triangles whose bases widen into linked floor buttress roots and whose capitals branch overhead into a continuous coffered shade lattice.
+
+   Dual Framing Edges
+      Defining every wall run by explicit reference (chalk) and opposite framing faces plus a topological end rule (``through`` vs. ``butt``) rather than an imaginary composite centerline, exposing true member thickness and junction geometry.
+
+   Sequential Outer & Inner Shells
+      Layering continuous weather and rigid-insulation shells outward from the exterior chalk perimeter (lapping rim joists past interior tees) while fitting interior wall and ceiling finishes independently around each enclosed room cavity.
+
+   One-Sided BIM Panel Takeoff
+      Assigning closed 3D sheathing, sheetrock, and rigid-foam panel solids to 1-sided panel classes (``IfcWall``, ``IfcSlab``, ``IfcRoof``) rather than ``IfcCovering`` so IngeTrazo and ``IFC4`` / ``IFC4X3_ADD2`` report true single-face sheet area instead of ~2× total surface area.
+
+   MEP (Mechanical, Electrical, and Plumbing)
+      HVAC ducting/ventilation, electrical wiring/boxes, and supply/DWV plumbing routed inside real ``16 in. o.c.`` stud and floor-joist bays under IRC R502.8 / R602.6 boring and notching rules.
+
+   Material-Neutral Plan Geometry
+      Separating invariant plan geometry (chalk perimeter, interior reference lines, bearing vs. non-bearing roles, topological ``abut`` endpoints, derived room cavities, and common ``8 in. / 16 in.`` anchors) from swappable Structure Kits (``2x6`` wood frame vs. ``8 in.`` running-bond CMU block).

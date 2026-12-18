@@ -12,8 +12,9 @@ from __future__ import annotations
 
 import math
 import os
+import re
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -27,24 +28,48 @@ from .botany import (
     build_approach_c_sprigs,
     tree_instance_transform,
 )
+from .foundation import (
+    FoundationModel,
+    compile_solid_mesh,
+    plane_frame,
+)
+from .materials import (
+    ALL_MATERIALS,
+    CORE_ARCHITECTURAL_MATERIALS,
+    SolidMaterialSpec,
+    get_material,
+    to_ingetrazo_dict,
+)
 from .vocabulary import CANONICAL_ACTIVITY_LAYERS, ActivityLayerSpec
 
 __all__ = [
     "FAB_MATERIALS",
+    "INSPECTION_LAYER_FOLDERS",
+    "INSPECTION_SCENE_FOLDERS",
     "add_boundary_ribbon_m",
     "add_draped_terrain_m",
     "add_extruded_polygon_m",
+    "add_foundation_datum_layers",
     "add_pitched_building_m",
+    "attach_inspection_pack",
     "audit_scene_solids",
     "build_personal_component_library",
     "ensure_ingetrazo_on_path",
     "ensure_offscreen_qt",
+    "foundation_bounding_box",
     "register_fabrica_materials",
     "scaffold_activity_layers",
+    "scaffold_material_layers",
     "stamp_tree_group_m",
 ]
 
 DEFAULT_INGETRAZO_ROOT = Path("/home/phi/PROJECTS/phi-WORKS/ingetrazo")
+
+#: Canonical ``Capas 2.0`` layer folder hierarchy for early IngeTrazo inspection.
+INSPECTION_LAYER_FOLDERS: tuple[str, ...] = ("00_Foundation", "01_Materials")
+
+#: Canonical ``SavedView`` folder hierarchy for 1-click IngeTrazo scene tabs.
+INSPECTION_SCENE_FOLDERS: tuple[str, ...] = ("01_Overview", "02_Sections", "03_Audits")
 
 #: Canonical named PBR materials for architectural site planning and terrain studies.
 FAB_MATERIALS: dict[str, dict[str, Any]] = {
@@ -851,3 +876,521 @@ def build_personal_component_library(
         _write_tree_comp("Trees_Willamette", slug, valley_heights[slug])
 
     return written
+
+
+def foundation_bounding_box(
+    model: FoundationModel,
+) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
+    """Compute the tight 3D axis-aligned bounding box across all solids in a model.
+
+    Runs in pure Python with zero Qt or IngeTrazo dependencies.
+
+    Args:
+        model: Parametric :class:`FoundationModel` instance.
+
+    Returns:
+        Tuple ``((min_x, min_y, min_z), (max_x, max_y, max_z))`` in metres.
+    """
+    if not model.solids:
+        return ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+
+    min_x = min_y = min_z = math.inf
+    max_x = max_y = max_z = -math.inf
+    for op in model.solids:
+        compiled = compile_solid_mesh(op)
+        bmin = compiled.metrics.bbox_min
+        bmax = compiled.metrics.bbox_max
+        min_x = min(min_x, bmin[0])
+        min_y = min(min_y, bmin[1])
+        min_z = min(min_z, bmin[2])
+        max_x = max(max_x, bmax[0])
+        max_y = max(max_y, bmax[1])
+        max_z = max(max_z, bmax[2])
+    return ((min_x, min_y, min_z), (max_x, max_y, max_z))
+
+
+def _ensure_folders(target: list[str], folders: Sequence[str]) -> None:
+    for folder in folders:
+        if folder not in target:
+            target.append(folder)
+
+
+def _short_view_label(label: str) -> str:
+    cleaned = re.sub(r"^\s*section\s+[a-z]-[a-z]\s*", "", label, flags=re.IGNORECASE)
+    token = re.sub(r"[^A-Za-z0-9]+", "_", cleaned).strip("_")
+    if not token:
+        token = re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_") or "Cut"
+    return token[:24]
+
+
+def add_foundation_datum_layers(
+    scene: object,
+    model: FoundationModel,
+    *,
+    datum_layer: str = "00_Foundation_Datums",
+    sketch_layer: str = "00_Foundation_Sketches",
+    folder: str = "00_Foundation",
+) -> tuple[str, str]:
+    """Register ``00_Foundation`` layers and populate 3D datum grids plus 2D sketch loops.
+
+    Args:
+        scene: Live IngeTrazo ``core.scene.Scene`` instance.
+        model: Parametric :class:`FoundationModel` whose grid and sketches are emitted.
+        datum_layer: Layer name receiving 3D datum gridlines and level frames.
+        sketch_layer: Layer name receiving 2D profile sketch boundaries.
+        folder: ``Capas 2.0`` layer-folder name organizing foundation layers.
+
+    Returns:
+        Tuple ``(datum_layer, sketch_layer)``.
+    """
+    from core.group import Group
+    from core.layers import Layer
+    from PySide6.QtGui import QVector3D
+
+    if not hasattr(scene, "layer_folders") or scene.layer_folders is None:
+        scene.layer_folders = []
+    _ensure_folders(scene.layer_folders, (folder,))
+
+    existing = {lyr.name for lyr in getattr(scene, "layers", [])}
+    if datum_layer not in existing:
+        scene.layers.append(
+            Layer(
+                name=datum_layer,
+                visible=True,
+                locked=True,
+                color=(0.30, 0.72, 0.88),
+                folder=folder,
+                linetype="center",
+                lineweight=0.13,
+                cut_weight=0.13,
+                printable=True,
+            )
+        )
+    if sketch_layer not in existing:
+        scene.layers.append(
+            Layer(
+                name=sketch_layer,
+                visible=True,
+                locked=True,
+                color=(0.24, 0.86, 0.52),
+                folder=folder,
+                linetype="dashed",
+                lineweight=0.18,
+                cut_weight=0.18,
+                printable=True,
+            )
+        )
+
+    (min_x, min_y, min_z), (max_x, max_y, max_z) = foundation_bounding_box(model)
+    margin = 0.25
+    x0, x1 = min_x - margin, max_x + margin
+    y0, y1 = min_y - margin, max_y + margin
+    z_base = 0.0 if any(abs(z) < 1e-6 for _, z in model.grid.z_levels) else min_z
+
+    datum_group = Group(name="Foundation_Datums_Grid")
+    datum_group.layer = datum_layer
+    dmesh = datum_group.mesh
+
+    def _add_datum_edge(p0: tuple[float, float, float], p1: tuple[float, float, float]) -> None:
+        edge = dmesh.add_edge(QVector3D(*p0), QVector3D(*p1))
+        if edge is not None:
+            edge.layer = datum_layer
+
+    for _, x_val in model.grid.x_axes:
+        _add_datum_edge((x_val, y0, z_base), (x_val, y1, z_base))
+        _add_datum_edge((x_val, min_y, min_z), (x_val, min_y, max_z + margin * 0.5))
+
+    for _, y_val in model.grid.y_axes:
+        _add_datum_edge((x0, y_val, z_base), (x1, y_val, z_base))
+        _add_datum_edge((min_x, y_val, min_z), (min_x, y_val, max_z + margin * 0.5))
+
+    for _, z_val in model.grid.z_levels:
+        corners = (
+            (x0, y0, z_val),
+            (x1, y0, z_val),
+            (x1, y1, z_val),
+            (x0, y1, z_val),
+        )
+        for i in range(4):
+            _add_datum_edge(corners[i], corners[(i + 1) % 4])
+
+    scene.groups.append(datum_group)
+
+    sketch_group = Group(name="Foundation_Sketches_2D")
+    sketch_group.layer = sketch_layer
+    smesh = sketch_group.mesh
+    for op in model.solids:
+        plane = op.sketch.plane
+        origin, u_ax, v_ax, _ = plane_frame(plane)
+        for ring in (op.sketch.outer, *op.sketch.holes):
+            n = len(ring)
+            for i in range(n):
+                u0, v0 = ring[i]
+                u1, v1 = ring[(i + 1) % n]
+                p0 = QVector3D(
+                    origin[0] + u0 * u_ax[0] + v0 * v_ax[0],
+                    origin[1] + u0 * u_ax[1] + v0 * v_ax[1],
+                    origin[2] + u0 * u_ax[2] + v0 * v_ax[2],
+                )
+                p1 = QVector3D(
+                    origin[0] + u1 * u_ax[0] + v1 * v_ax[0],
+                    origin[1] + u1 * u_ax[1] + v1 * v_ax[1],
+                    origin[2] + u1 * u_ax[2] + v1 * v_ax[2],
+                )
+                edge = smesh.add_edge(p0, p1)
+                if edge is not None:
+                    edge.layer = sketch_layer
+
+    scene.groups.append(sketch_group)
+    return datum_layer, sketch_layer
+
+
+def scaffold_material_layers(
+    scene: object,
+    materials: Mapping[str, SolidMaterialSpec] | None = None,
+    *,
+    folder: str = "01_Materials",
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Register solid materials and matching native-hatch ``Mat_*`` layers in IngeTrazo.
+
+    Args:
+        scene: Live IngeTrazo ``core.scene.Scene`` instance.
+        materials: Mapping of material slug to :class:`SolidMaterialSpec`. Defaults to
+            :data:`phiarchitect.fabrica.materials.CORE_ARCHITECTURAL_MATERIALS`.
+        folder: ``Capas 2.0`` layer-folder name organizing material layers.
+
+    Returns:
+        Tuple ``(mat_registry, layer_by_slug)`` mapping each material slug to its registered
+        IngeTrazo ``Material`` object and ``Mat_*`` layer name.
+    """
+    from core.layers import Layer
+    from core.materials import Material, register
+
+    src = materials if materials is not None else CORE_ARCHITECTURAL_MATERIALS
+    if not hasattr(scene, "layer_folders") or scene.layer_folders is None:
+        scene.layer_folders = []
+    _ensure_folders(scene.layer_folders, (folder,))
+
+    existing = {lyr.name for lyr in getattr(scene, "layers", [])}
+    mat_registry: dict[str, Any] = {}
+    layer_by_slug: dict[str, str] = {}
+
+    for slug, spec in src.items():
+        info = to_ingetrazo_dict(spec)
+        mat = Material.from_dict(info["material"])
+        final_name = register(scene.materials, mat)
+        mat_registry[slug] = scene.materials[final_name]
+        layer_name = str(info["layer_name"])
+        layer_by_slug[slug] = layer_name
+        if layer_name not in existing:
+            scene.layers.append(
+                Layer(
+                    name=layer_name,
+                    visible=True,
+                    locked=False,
+                    color=spec.surface.base_color,
+                    folder=folder,
+                    lineweight=0.25,
+                    cut_weight=0.35,
+                    printable=True,
+                    hatch=str(info["hatch"]),
+                    hatch_color=spec.section.hatch_ink_color,
+                    hatch_ground=spec.section.cut_color,
+                )
+            )
+            existing.add(layer_name)
+
+    return mat_registry, layer_by_slug
+
+
+def attach_inspection_pack(
+    scene: object,
+    model: FoundationModel,
+    section_presets: Mapping[str, Mapping[str, Any]],
+    *,
+    datum_layer: str = "00_Foundation_Datums",
+    sketch_layer: str = "00_Foundation_Sketches",
+    section_cut_width: float = 5.0,
+    structural_slugs: Sequence[str] = (
+        "concrete_board_formed",
+        "timber_douglas_fir",
+        "clt_plywood_laminated",
+        "steel_a36",
+        "stone_oregon_basalt",
+        "brick_fired_clay",
+        "wood_boxwood_oiled",
+        "wood_walnut_oiled",
+        "wood_beech_steamed",
+    ),
+    envelope_slugs: Sequence[str] = (
+        "insulation_xps_rigid",
+        "glass_architectural",
+        "brick_fired_clay",
+        "clt_plywood_laminated",
+    ),
+) -> list[dict[str, Any]]:
+    """Populate preset ``SectionPlane`` cuts and 1-click ``SavedView`` inspection tabs.
+
+    Configures scene shadows, ambient occlusion, layer-hatch fills, heavy section cut ink,
+    section planes, and organized ``SavedView`` tabs across ``01_Overview``, ``02_Sections``,
+    and ``03_Audits``. Starts with all section cuts deactivated so opening the ``.igz`` shows
+    the full clean assembly while each saved tab activates its corresponding cut in one click.
+
+    Args:
+        scene: Live IngeTrazo ``core.scene.Scene`` instance.
+        model: Parametric :class:`FoundationModel` instance.
+        section_presets: Preset section definitions keyed by slug containing ``label``,
+            ``normal``, ``d``, and ``active`` keys.
+        datum_layer: Name of the foundation datum grid layer.
+        sketch_layer: Name of the foundation 2D sketch layer.
+        section_cut_width: Viewport section cut outline width in pixels.
+        structural_slugs: Material slugs treated as structural elements in ``08_Structure_Only``.
+        envelope_slugs: Material slugs treated as envelope elements in ``09_Thermal_Envelope``.
+
+    Returns:
+        List of summary dictionaries describing every registered :class:`SavedView`.
+    """
+    from core.saved_views import SavedView
+    from core.section import SectionPlane
+    from core.style import Style
+    from PySide6.QtGui import QVector3D
+
+    (min_x, min_y, min_z), (max_x, max_y, max_z) = foundation_bounding_box(model)
+    cx = 0.5 * (min_x + max_x)
+    cy = 0.5 * (min_y + max_y)
+    cz = 0.5 * (min_z + max_z)
+    span = max(max_x - min_x, max_y - min_y, max_z - min_z, 0.5)
+
+    scene.show_axes = False
+    scene.shadows.enabled = True
+    scene.shadows.month = 6
+    scene.shadows.hour = 14
+    scene.shadows.minute = 30
+
+    scene.display_style.ambient_occlusion = True
+    scene.display_style.ao_distance = 0.35
+    scene.display_style.ao_intensity = 1.25
+    scene.display_style.section_fill = True
+    scene.display_style.section_fill_pattern = "layers"
+    scene.display_style.section_cut_width = float(section_cut_width)
+
+    shaded_style_dict = scene.display_style.to_dict()
+    sketch_style = Style.from_dict(shaded_style_dict)
+    sketch_style.hand_drawn = True
+    sketch_style.hand_style = "sketch"
+    sketch_style.hand_amount = 4
+    sketch_style.hand_double = True
+    sketch_style.shadow_fill = "hatch"
+    sketch_style_dict = sketch_style.to_dict()
+    shadow_dict = scene.shadows.to_dict()
+
+    if not hasattr(scene, "scene_folders") or scene.scene_folders is None:
+        scene.scene_folders = []
+    _ensure_folders(scene.scene_folders, INSPECTION_SCENE_FOLDERS)
+
+    registered_planes: list[tuple[Any, tuple[float, float, float], str]] = []
+    for _, cfg in section_presets.items():
+        if not cfg.get("active"):
+            continue
+        nx, ny, nz = (float(v) for v in cfg["normal"])  # type: ignore[union-attr]
+        d = float(cfg["d"])  # type: ignore[arg-type]
+        symbol = chr(ord("A") + len(scene.section_planes))
+        sp = SectionPlane(
+            point=QVector3D(nx * d, ny * d, nz * d),
+            normal=QVector3D(nx, ny, nz),
+            name=str(cfg["label"]),
+            symbol=symbol,
+            active=False,
+            hidden=True,
+        )
+        sp.fill = {"pattern": "layers"}
+        scene.section_planes.append(sp)
+        registered_planes.append((sp, (nx, ny, nz), str(cfg["label"])))
+
+    scene.set_active_section(None)
+    scene.show_section_planes = False
+    scene.show_section_cuts = True
+
+    summaries: list[dict[str, Any]] = []
+
+    def _add_view(
+        *,
+        name: str,
+        folder: str,
+        target: tuple[float, float, float],
+        distance: float,
+        yaw: float,
+        pitch: float,
+        perspective: bool,
+        hidden_layers: Sequence[str],
+        style_dict: dict[str, Any],
+        active_uid: int | None,
+        cuts_shown: bool = True,
+    ) -> None:
+        section_state = {
+            "active": active_uid,
+            "planes_shown": False,
+            "cuts_shown": cuts_shown,
+        }
+        view = SavedView(
+            name=name,
+            target=target,
+            distance=distance,
+            yaw=yaw,
+            pitch=pitch,
+            fov_deg=45.0,
+            perspective=perspective,
+            hidden_layers=list(hidden_layers),
+            style=style_dict,
+            section=section_state,
+            shadows=shadow_dict,
+            folder=folder,
+        )
+        scene.saved_views.append(view)
+        summaries.append(
+            {
+                "name": name,
+                "folder": folder,
+                "perspective": perspective,
+                "active_section": active_uid,
+                "hidden_layers": list(hidden_layers),
+            }
+        )
+
+    foundation_layers = [datum_layer, sketch_layer]
+    _add_view(
+        name="01_Iso_Overview",
+        folder="01_Overview",
+        target=(cx, cy, cz),
+        distance=span * 1.55,
+        yaw=-0.82,
+        pitch=0.44,
+        perspective=True,
+        hidden_layers=foundation_layers,
+        style_dict=shaded_style_dict,
+        active_uid=None,
+    )
+    _add_view(
+        name="01b_Iso_With_Sketches",
+        folder="01_Overview",
+        target=(cx, cy, cz),
+        distance=span * 1.55,
+        yaw=-0.82,
+        pitch=0.44,
+        perspective=True,
+        hidden_layers=[],
+        style_dict=shaded_style_dict,
+        active_uid=None,
+    )
+
+    for idx, (sp, (nx, ny, nz), label) in enumerate(registered_planes):
+        if abs(nz) > 0.9:
+            cam_perspective, cam_yaw, cam_pitch, cam_dist = False, 0.0, 1.55, span * 1.45
+        elif abs(nx) > 0.2 and abs(ny) > 0.2:
+            cam_perspective, cam_yaw, cam_pitch, cam_dist = True, -0.82, 0.48, span * 1.65
+        elif abs(nx) >= abs(ny):
+            cam_perspective = True
+            cam_yaw = 0.68 if nx > 0 else -0.82
+            cam_pitch, cam_dist = 0.44, span * 1.65
+        else:
+            cam_perspective = True
+            cam_yaw = 2.35 if ny > 0 else -0.78
+            cam_pitch, cam_dist = 0.44, span * 1.65
+
+        short = _short_view_label(label)
+        _add_view(
+            name=f"02_{sp.symbol}_{short}",
+            folder="02_Sections",
+            target=(cx, cy, cz),
+            distance=cam_dist,
+            yaw=cam_yaw,
+            pitch=cam_pitch,
+            perspective=cam_perspective,
+            hidden_layers=foundation_layers,
+            style_dict=shaded_style_dict,
+            active_uid=sp.uid,
+            cuts_shown=True,
+        )
+        if idx == 0:
+            _add_view(
+                name=f"03_{sp.symbol}_Sketch",
+                folder="02_Sections",
+                target=(cx, cy, cz),
+                distance=cam_dist,
+                yaw=cam_yaw,
+                pitch=cam_pitch,
+                perspective=cam_perspective,
+                hidden_layers=foundation_layers,
+                style_dict=sketch_style_dict,
+                active_uid=sp.uid,
+                cuts_shown=True,
+            )
+
+    all_mat_layers = [
+        lyr.name for lyr in getattr(scene, "layers", []) if str(lyr.name).startswith("Mat_")
+    ]
+    _add_view(
+        name="07_Foundation_Sketches",
+        folder="03_Audits",
+        target=(cx, cy, cz),
+        distance=span * 1.55,
+        yaw=-0.82,
+        pitch=0.44,
+        perspective=True,
+        hidden_layers=all_mat_layers,
+        style_dict=shaded_style_dict,
+        active_uid=None,
+        cuts_shown=False,
+    )
+
+    used_slugs = {op.material_slug for op in model.solids}
+    used_layers_by_slug: dict[str, str] = {}
+    for slug in used_slugs:
+        info = to_ingetrazo_dict(ALL_MATERIALS.get(slug) or get_material(slug))
+        used_layers_by_slug[slug] = str(info["layer_name"])
+
+    struct_set = set(structural_slugs)
+    has_struct = bool(used_slugs & struct_set)
+    has_non_struct = bool(used_slugs - struct_set)
+    if has_struct and has_non_struct:
+        hidden_struct = foundation_layers + [
+            lyr_name
+            for slug, lyr_name in used_layers_by_slug.items()
+            if slug not in struct_set
+        ]
+        _add_view(
+            name="08_Structure_Only",
+            folder="03_Audits",
+            target=(cx, cy, cz),
+            distance=span * 1.55,
+            yaw=-0.82,
+            pitch=0.44,
+            perspective=True,
+            hidden_layers=sorted(set(hidden_struct)),
+            style_dict=shaded_style_dict,
+            active_uid=None,
+        )
+
+    env_set = set(envelope_slugs)
+    has_env = bool(used_slugs & {"insulation_xps_rigid", "glass_architectural"})
+    has_non_env = bool(used_slugs - env_set)
+    if has_env and has_non_env:
+        hidden_env = foundation_layers + [
+            lyr_name
+            for slug, lyr_name in used_layers_by_slug.items()
+            if slug not in env_set
+        ]
+        _add_view(
+            name="09_Thermal_Envelope",
+            folder="03_Audits",
+            target=(cx, cy, cz),
+            distance=span * 1.55,
+            yaw=-0.82,
+            pitch=0.44,
+            perspective=True,
+            hidden_layers=sorted(set(hidden_env)),
+            style_dict=shaded_style_dict,
+            active_uid=None,
+        )
+
+    return summaries

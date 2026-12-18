@@ -1,0 +1,790 @@
+{
+  "tolerance_pct": 0.5,
+  "all_within_tolerance": true,
+  "models": {
+    "tectonic_junction": {
+      "model_name": "tectonic_junction",
+      "title": "Tectonic Wall / Slab / Timber-Steel Junction",
+      "solid_count": 14,
+      "watertight_count": 14,
+      "max_delta_pct": 0.03263,
+      "within_tolerance": true,
+      "breaches": [],
+      "totals": {
+        "analytical_m3": 1.376231,
+        "mesh_m3": 1.376231,
+        "ingetrazo_m3": 1.376231,
+        "freecad_m3": 1.376231,
+        "blender_m3": 1.376231,
+        "mass_kg": 2123.2664,
+        "carbon_kgco2": 412.5386
+      },
+      "by_material": {
+        "stone_oregon_basalt": {
+          "count": 1.0,
+          "volume_m3": 0.2688,
+          "surface_area_m2": 3.088,
+          "mass_kg": 766.08,
+          "carbon_kgco2": 61.2864
+        },
+        "concrete_board_formed": {
+          "count": 2.0,
+          "volume_m3": 0.29952,
+          "surface_area_m2": 5.8784,
+          "mass_kg": 718.848,
+          "carbon_kgco2": 93.45024
+        },
+        "insulation_xps_rigid": {
+          "count": 2.0,
+          "volume_m3": 0.19548,
+          "surface_area_m2": 7.3236,
+          "mass_kg": 6.25536,
+          "carbon_kgco2": 20.642688
+        },
+        "brick_fired_clay": {
+          "count": 1.0,
+          "volume_m3": 0.185,
+          "surface_area_m2": 4.55,
+          "mass_kg": 355.2,
+          "carbon_kgco2": 85.248
+        },
+        "clt_plywood_laminated": {
+          "count": 2.0,
+          "volume_m3": 0.318,
+          "surface_area_m2": 6.824,
+          "mass_kg": 178.08,
+          "carbon_kgco2": 67.6704
+        },
+        "glass_architectural": {
+          "count": 1.0,
+          "volume_m3": 0.00936,
+          "surface_area_m2": 0.84,
+          "mass_kg": 23.4,
+          "carbon_kgco2": 33.696
+        },
+        "steel_a36": {
+          "count": 3.0,
+          "volume_m3": 0.003055,
+          "surface_area_m2": 0.400352,
+          "mass_kg": 23.984576,
+          "carbon_kgco2": 37.176093
+        },
+        "timber_douglas_fir": {
+          "count": 2.0,
+          "volume_m3": 0.097016,
+          "surface_area_m2": 2.1688,
+          "mass_kg": 51.41848,
+          "carbon_kgco2": 13.368805
+        }
+      },
+      "by_trade": {
+        "masonry": {
+          "count": 2.0,
+          "volume_m3": 0.4538,
+          "surface_area_m2": 7.638,
+          "mass_kg": 1121.28,
+          "carbon_kgco2": 146.5344
+        },
+        "concrete": {
+          "count": 2.0,
+          "volume_m3": 0.29952,
+          "surface_area_m2": 5.8784,
+          "mass_kg": 718.848,
+          "carbon_kgco2": 93.45024
+        },
+        "thermal-and-moisture": {
+          "count": 2.0,
+          "volume_m3": 0.19548,
+          "surface_area_m2": 7.3236,
+          "mass_kg": 6.25536,
+          "carbon_kgco2": 20.642688
+        },
+        "wood-and-plastics": {
+          "count": 4.0,
+          "volume_m3": 0.415016,
+          "surface_area_m2": 8.9928,
+          "mass_kg": 229.49848,
+          "carbon_kgco2": 81.039205
+        },
+        "openings": {
+          "count": 1.0,
+          "volume_m3": 0.00936,
+          "surface_area_m2": 0.84,
+          "mass_kg": 23.4,
+          "carbon_kgco2": 33.696
+        },
+        "metals": {
+          "count": 3.0,
+          "volume_m3": 0.003055,
+          "surface_area_m2": 0.400352,
+          "mass_kg": 23.984576,
+          "carbon_kgco2": 37.176093
+        }
+      },
+      "solids": [
+        {
+          "name": "footing_basalt",
+          "material_slug": "stone_oregon_basalt",
+          "ifc_class": "IfcFooting",
+          "analytical_vol_m3": 0.2688,
+          "mesh_vol_m3": 0.2688,
+          "ingetrazo_vol_m3": 0.2688,
+          "freecad_vol_m3": 0.2688,
+          "blender_vol_m3": 0.2688,
+          "mass_kg": 766.08,
+          "carbon_kgco2": 61.2864,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "stem_concrete",
+          "material_slug": "concrete_board_formed",
+          "ifc_class": "IfcFooting",
+          "analytical_vol_m3": 0.03072,
+          "mesh_vol_m3": 0.03072,
+          "ingetrazo_vol_m3": 0.03072,
+          "freecad_vol_m3": 0.03072,
+          "blender_vol_m3": 0.03072,
+          "mass_kg": 73.728,
+          "carbon_kgco2": 9.5846,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "subslab_xps",
+          "material_slug": "insulation_xps_rigid",
+          "ifc_class": "IfcCovering",
+          "analytical_vol_m3": 0.08448,
+          "mesh_vol_m3": 0.08448,
+          "ingetrazo_vol_m3": 0.08448,
+          "freecad_vol_m3": 0.08448,
+          "blender_vol_m3": 0.08448,
+          "mass_kg": 2.7034,
+          "carbon_kgco2": 8.9211,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "slab_concrete",
+          "material_slug": "concrete_board_formed",
+          "ifc_class": "IfcSlab",
+          "analytical_vol_m3": 0.2688,
+          "mesh_vol_m3": 0.2688,
+          "ingetrazo_vol_m3": 0.2688,
+          "freecad_vol_m3": 0.2688,
+          "blender_vol_m3": 0.2688,
+          "mass_kg": 645.12,
+          "carbon_kgco2": 83.8656,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "wall_brick",
+          "material_slug": "brick_fired_clay",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.185,
+          "mesh_vol_m3": 0.185,
+          "ingetrazo_vol_m3": 0.185,
+          "freecad_vol_m3": 0.185,
+          "blender_vol_m3": 0.185,
+          "mass_kg": 355.2,
+          "carbon_kgco2": 85.248,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "wall_insulation_xps",
+          "material_slug": "insulation_xps_rigid",
+          "ifc_class": "IfcCovering",
+          "analytical_vol_m3": 0.111,
+          "mesh_vol_m3": 0.111,
+          "ingetrazo_vol_m3": 0.111,
+          "freecad_vol_m3": 0.111,
+          "blender_vol_m3": 0.111,
+          "mass_kg": 3.552,
+          "carbon_kgco2": 11.7216,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "wall_clt_core",
+          "material_slug": "clt_plywood_laminated",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.222,
+          "mesh_vol_m3": 0.222,
+          "ingetrazo_vol_m3": 0.222,
+          "freecad_vol_m3": 0.222,
+          "blender_vol_m3": 0.222,
+          "mass_kg": 124.32,
+          "carbon_kgco2": 47.2416,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "window_glazing",
+          "material_slug": "glass_architectural",
+          "ifc_class": "IfcWindow",
+          "analytical_vol_m3": 0.00936,
+          "mesh_vol_m3": 0.00936,
+          "ingetrazo_vol_m3": 0.00936,
+          "freecad_vol_m3": 0.00936,
+          "blender_vol_m3": 0.00936,
+          "mass_kg": 23.4,
+          "carbon_kgco2": 33.696,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "steel_base_plate",
+          "material_slug": "steel_a36",
+          "ifc_class": "IfcMember",
+          "analytical_vol_m3": 0.001152,
+          "mesh_vol_m3": 0.001152,
+          "ingetrazo_vol_m3": 0.001152,
+          "freecad_vol_m3": 0.001152,
+          "blender_vol_m3": 0.001152,
+          "mass_kg": 9.0432,
+          "carbon_kgco2": 14.017,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "steel_w_stub",
+          "material_slug": "steel_a36",
+          "ifc_class": "IfcColumn",
+          "analytical_vol_m3": 0.001103,
+          "mesh_vol_m3": 0.001103,
+          "ingetrazo_vol_m3": 0.001103,
+          "freecad_vol_m3": 0.001103,
+          "blender_vol_m3": 0.001103,
+          "mass_kg": 8.6614,
+          "carbon_kgco2": 13.4251,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.03263,
+            "freecad_pct": 0.03263,
+            "blender_pct": 0.03263
+          }
+        },
+        {
+          "name": "steel_cap_plate",
+          "material_slug": "steel_a36",
+          "ifc_class": "IfcMember",
+          "analytical_vol_m3": 0.0008,
+          "mesh_vol_m3": 0.0008,
+          "ingetrazo_vol_m3": 0.0008,
+          "freecad_vol_m3": 0.0008,
+          "blender_vol_m3": 0.0008,
+          "mass_kg": 6.28,
+          "carbon_kgco2": 9.734,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "timber_post_df",
+          "material_slug": "timber_douglas_fir",
+          "ifc_class": "IfcColumn",
+          "analytical_vol_m3": 0.030456,
+          "mesh_vol_m3": 0.030456,
+          "ingetrazo_vol_m3": 0.030456,
+          "freecad_vol_m3": 0.030456,
+          "blender_vol_m3": 0.030456,
+          "mass_kg": 16.1417,
+          "carbon_kgco2": 4.1968,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "timber_beam_df",
+          "material_slug": "timber_douglas_fir",
+          "ifc_class": "IfcBeam",
+          "analytical_vol_m3": 0.06656,
+          "mesh_vol_m3": 0.06656,
+          "ingetrazo_vol_m3": 0.06656,
+          "freecad_vol_m3": 0.06656,
+          "blender_vol_m3": 0.06656,
+          "mass_kg": 35.2768,
+          "carbon_kgco2": 9.172,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        },
+        {
+          "name": "deck_clt_upper",
+          "material_slug": "clt_plywood_laminated",
+          "ifc_class": "IfcSlab",
+          "analytical_vol_m3": 0.096,
+          "mesh_vol_m3": 0.096,
+          "ingetrazo_vol_m3": 0.096,
+          "freecad_vol_m3": 0.096,
+          "blender_vol_m3": 0.096,
+          "mass_kg": 53.76,
+          "carbon_kgco2": 20.4288,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.0,
+            "freecad_pct": 0.0,
+            "blender_pct": 0.0
+          }
+        }
+      ]
+    },
+    "material_coupons": {
+      "model_name": "material_coupons",
+      "title": "Fabrica 8-Material Calibration Matrix (Notched Blocks & Hollow Tubes)",
+      "solid_count": 16,
+      "watertight_count": 16,
+      "max_delta_pct": 0.00747,
+      "within_tolerance": true,
+      "breaches": [],
+      "totals": {
+        "analytical_m3": 0.062671,
+        "mesh_m3": 0.062671,
+        "ingetrazo_m3": 0.062672,
+        "freecad_m3": 0.062671,
+        "blender_m3": 0.062672,
+        "mass_kg": 146.0402,
+        "carbon_kgco2": 134.9356
+      },
+      "by_material": {
+        "concrete_board_formed": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 18.801443,
+          "carbon_kgco2": 2.444188
+        },
+        "timber_douglas_fir": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 4.151985,
+          "carbon_kgco2": 1.079516
+        },
+        "clt_plywood_laminated": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 4.387003,
+          "carbon_kgco2": 1.667061
+        },
+        "steel_a36": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 61.496386,
+          "carbon_kgco2": 95.319399
+        },
+        "brick_fired_clay": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 15.041154,
+          "carbon_kgco2": 3.609877
+        },
+        "stone_oregon_basalt": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 22.326713,
+          "carbon_kgco2": 1.786137
+        },
+        "insulation_xps_rigid": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 0.250686,
+          "carbon_kgco2": 0.827263
+        },
+        "glass_architectural": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 19.584836,
+          "carbon_kgco2": 28.202164
+        }
+      },
+      "by_trade": {
+        "concrete": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 18.801443,
+          "carbon_kgco2": 2.444188
+        },
+        "wood-and-plastics": {
+          "count": 4.0,
+          "volume_m3": 0.015668,
+          "surface_area_m2": 0.672212,
+          "mass_kg": 8.538989,
+          "carbon_kgco2": 2.746577
+        },
+        "metals": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 61.496386,
+          "carbon_kgco2": 95.319399
+        },
+        "masonry": {
+          "count": 4.0,
+          "volume_m3": 0.015668,
+          "surface_area_m2": 0.672212,
+          "mass_kg": 37.367868,
+          "carbon_kgco2": 5.396014
+        },
+        "thermal-and-moisture": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 0.250686,
+          "carbon_kgco2": 0.827263
+        },
+        "openings": {
+          "count": 2.0,
+          "volume_m3": 0.007834,
+          "surface_area_m2": 0.336106,
+          "mass_kg": 19.584836,
+          "carbon_kgco2": 28.202164
+        }
+      },
+      "solids": [
+        {
+          "name": "coupon_block_concrete_board_formed",
+          "material_slug": "concrete_board_formed",
+          "ifc_class": "IfcSlab",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 12.8682,
+          "carbon_kgco2": 1.6729,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_concrete_board_formed",
+          "material_slug": "concrete_board_formed",
+          "ifc_class": "IfcSlab",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 5.9332,
+          "carbon_kgco2": 0.7713,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_timber_douglas_fir",
+          "material_slug": "timber_douglas_fir",
+          "ifc_class": "IfcBeam",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 2.8417,
+          "carbon_kgco2": 0.7388,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_timber_douglas_fir",
+          "material_slug": "timber_douglas_fir",
+          "ifc_class": "IfcBeam",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 1.3103,
+          "carbon_kgco2": 0.3407,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_clt_plywood_laminated",
+          "material_slug": "clt_plywood_laminated",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 3.0026,
+          "carbon_kgco2": 1.141,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_clt_plywood_laminated",
+          "material_slug": "clt_plywood_laminated",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 1.3844,
+          "carbon_kgco2": 0.5261,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_steel_a36",
+          "material_slug": "steel_a36",
+          "ifc_class": "IfcColumn",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 42.0897,
+          "carbon_kgco2": 65.2391,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_steel_a36",
+          "material_slug": "steel_a36",
+          "ifc_class": "IfcColumn",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 19.4066,
+          "carbon_kgco2": 30.0803,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_brick_fired_clay",
+          "material_slug": "brick_fired_clay",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 10.2946,
+          "carbon_kgco2": 2.4707,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_brick_fired_clay",
+          "material_slug": "brick_fired_clay",
+          "ifc_class": "IfcWall",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 4.7466,
+          "carbon_kgco2": 1.1392,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_stone_oregon_basalt",
+          "material_slug": "stone_oregon_basalt",
+          "ifc_class": "IfcFooting",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 15.281,
+          "carbon_kgco2": 1.2225,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_stone_oregon_basalt",
+          "material_slug": "stone_oregon_basalt",
+          "ifc_class": "IfcFooting",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 7.0457,
+          "carbon_kgco2": 0.5637,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_insulation_xps_rigid",
+          "material_slug": "insulation_xps_rigid",
+          "ifc_class": "IfcCovering",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 0.1716,
+          "carbon_kgco2": 0.5662,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_insulation_xps_rigid",
+          "material_slug": "insulation_xps_rigid",
+          "ifc_class": "IfcCovering",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 0.0791,
+          "carbon_kgco2": 0.2611,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        },
+        {
+          "name": "coupon_block_glass_architectural",
+          "material_slug": "glass_architectural",
+          "ifc_class": "IfcWindow",
+          "analytical_vol_m3": 0.005362,
+          "mesh_vol_m3": 0.005362,
+          "ingetrazo_vol_m3": 0.005362,
+          "freecad_vol_m3": 0.005362,
+          "blender_vol_m3": 0.005362,
+          "mass_kg": 13.4044,
+          "carbon_kgco2": 19.3023,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00466,
+            "freecad_pct": 0.00466,
+            "blender_pct": 0.00466
+          }
+        },
+        {
+          "name": "coupon_tube_glass_architectural",
+          "material_slug": "glass_architectural",
+          "ifc_class": "IfcWindow",
+          "analytical_vol_m3": 0.002472,
+          "mesh_vol_m3": 0.002472,
+          "ingetrazo_vol_m3": 0.002472,
+          "freecad_vol_m3": 0.002472,
+          "blender_vol_m3": 0.002472,
+          "mass_kg": 6.1805,
+          "carbon_kgco2": 8.8999,
+          "deltas_pct": {
+            "mesh_pct": 0.0,
+            "ingetrazo_pct": 0.00747,
+            "freecad_pct": 0.00747,
+            "blender_pct": 0.00747
+          }
+        }
+      ]
+    }
+  }
+}

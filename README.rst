@@ -21,9 +21,10 @@ Sibling Ventures
 Repository Contents
 -------------------
 
-- ``src/phiarchitect/fabrica/`` — Core Python 3.13 domain vocabulary, 8-Activity taxonomy, atelier role registry, 14-lesson ledger, Hybrid ``C+B+D`` Botanical Engine, SI-metre IngeTrazo kit, WebGL2 site planner exporter, and CLI.
+- ``src/phiarchitect/fabrica/`` — Core Python 3.13 domain vocabulary, 8-Activity taxonomy, atelier role registry, 27-lesson ledger, Foundation Geometry & 11 single-source material cards, sequential multi-system cabin compiler (``systems.py``), Hybrid ``C+B+D`` Botanical Engine, SI-metre IngeTrazo kit, WebGL2 site planner exporter, and CLI.
+- ``projects/cabin-systems/`` & ``projects/material-sections/`` — Sequential ``24 x 16 ft`` multi-layer framing/shell/BIM-takeoff cabin testbed and cross-engine solid material & section benchmark (IngeTrazo ``0.6.5.1``, FreeCAD ``1.1.3``, WebGL2, Blender ``5.3``).
 - ``extensions/`` — Custom IngeTrazo API 2 plugins (``fabrica_trees.py``, ``fabrica_site.py``) and extension catalog.
-- ``library/`` — 10 watertight ``.igz`` botanical components (Coastal Oregon & Willamette Valley trees).
+- ``library/`` — 12 watertight ``.igz`` botanical & site structure components (Coastal Oregon & Willamette Valley trees).
 - ``docsrc/`` — Sphinx Foundation documentation site compiled by `PHOTON publish <https://github.com/photon-platform/publish>`_.
 - ``tests/`` & ``demos/`` — Automated verification suite and runnable architectural brief examples.
 

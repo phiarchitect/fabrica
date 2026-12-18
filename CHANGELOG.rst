@@ -2,6 +2,28 @@
 Changelog
 =========
 
+0.4.0 (2026-12-18)
+------------------
+
+**added**
+
+- Added sequential multi-layer building systems & BIM takeoff compiler (``phiarchitect.fabrica.systems``) with ``24 x 16 ft`` three-room cabin testbed (``projects/cabin-systems/build_cabin_systems.py``):
+  - **Foundational Geometry & Dual Framing Edges** (``CabinBaseGeometry``, ``FramingTypeSpec``, ``FramingEdgeSpec``) with explicit reference/opposite faces, ``through`` vs. ``butt`` trims, 3-stud California corners, 3-stud U-channel intersections (zero solid blocks), flush interlocking double top plates, bearing vs. non-bearing differentiation (headers/jacks vs. flat head nailers), and semantic opening anchors (``grid_label``, ``stud_station``, ``bay_span_m``).
+  - **Foundation, Floor Platform & Birdsmouth Gable Roof** (``FoundationFloorSpec``, ``RoofCeilingSpec``) unfolding strip/pier footings, air-gapped girder pockets, stem XPS, treated mudsills, ``3-ply 2x10`` girder, ``16 in. o.c.`` floor joists, parallel-partition backing joist, staggered ``4x8`` subfloor sheets, ceiling ties, rafters, and beveled gable studs (``355 / 355`` watertight solids).
+  - **Sequential Outer & Per-Room Inner Shells + Headless Compiler Loop** (``describe_cabin_system``, ``lint_cabin_system``, ``impact_cabin_system``, ``render_cabin_plan_svg``) verifying continuous outer sheathing/XPS lapping the rim joist and discrete per-room inner shells.
+  - **Full BIM Stock Tagging & Dual IFC4 / IFC4.3 Export** (``BimStoreySpec``, ``BimTagSpec``, ``classify_bim_tag``, ``summarize_bim_stock_schedule``) mapping ``358`` elements (``355`` physical + ``3`` watertight ``IfcSpace`` room volumes) across 4 storeys with honest 1-sided sheet areas (``IfcWall``/``IfcSlab``/``IfcRoof``) into 7-stage IngeTrazo ``.igz``, ``cabin_takeoff.json``/``.csv``, and validated ``IFC4`` / ``IFC4X3_ADD2`` exports.
+- Added Foundation Geometry compiler (``phiarchitect.fabrica.foundation``), 11 single-source architectural & Pacioli fine-wood material cards (``phiarchitect.fabrica.materials``, ``phiarchitect.fabrica.blender_materials``), IngeTrazo ``v0.6.5.1`` Early Inspection Packs (``attach_inspection_pack`` in ``ingetrazo_kit.py``), and the 4-engine ``projects/material-sections/`` benchmark.
+- Expanded ``LESSONS_LEDGER`` from 21 to 27 instrumental process lessons across Foundation Geometry, Flush Screen-Space Cut Lines, Early IngeTrazo Inspection Packs, Sequential Framing Edges & Material-Neutral Plan Geometry, Describe/Lint/Impact Compiler Loops, and 1-Sided BIM/IFC4.3 Takeoffs, plus dated logs (``26.351-065400``, ``26.352-091600``) and galleries (``material-sections``, ``wood-materials``, ``cabin-systems``).
+- Expanded coastal botany species catalog in ``phiarchitect.fabrica.botany`` with ``western_redcedar`` and ``california_laurel`` (12 total species).
+
+0.3.0 (2026-12-11)
+------------------
+
+**added**
+
+- Added Mount Angel Broad-Site survey/GIS pipeline (``projects/mount-angel-site/``) with 20 cm OSIP aerial geodetic calibration, 1 m LiDAR NAVD88 locking, Marion County layer fetchers, and 3D tracing packs.
+- Expanded ``LESSONS_LEDGER`` from 16 to 21 instrumental craft lessons (lessons 17–21: ``osip-sub20cm-geodetic-datum-lock``, ``seamless-valley-apron-analytical-mist``, ``cycles-exterior-pbr-anti-flicker``, ``broad-site-director-and-sharded-l4``, ``git-snapshot-archaeology``) with mirrored Sphinx lesson cards.
+
 0.2.1 (2026-12-07)
 ------------------
 

@@ -580,6 +580,206 @@ LESSONS_LEDGER: tuple[ProcessLesson, ...] = (
             "browser scrubber verified with 0 JS console errors and 0 broken WebP frames."
         ),
     ),
+    ProcessLesson(
+        slug="foundation-geometry-solid-materials",
+        title=(
+            "Compile solids from parametric datums and 2D sketches bound to single-source "
+            "material cards"
+        ),
+        source_project="phiarchitect/fabrica:material-sections",
+        clerk_role="arch-model",
+        process_rule=(
+            "Author assemblies strictly as `DatumGrid` axes, `ParameterSet` variables, `Sketch2D` "
+            "loops (CCW outer + CW holes), and push-pull `SolidOp` steps compiled via an "
+            "`unpaired_edges == 0` manifold compiler; bind every solid to a `SolidMaterialSpec` "
+            "card emitting `.igmat`, `.FCMat`, and shader contracts so FreeCAD, IngeTrazo, "
+            "WebGL2, and Blender operate on one geometric and material source of truth."
+        ),
+        anti_pattern=(
+            "Hand-coding raw triangle vertex buffers without datum provenance or duplicating RGB, "
+            "density, hatch, and carbon values inside CAD, viewer, and render scripts."
+        ),
+        vocabulary_terms=(
+            "Foundation Geometry",
+            "SolidMaterialSpec Card",
+            "Hole-Bridged Ear Clipping",
+            "Cross-Engine Volume Reconciliation",
+        ),
+        verification_gate=(
+            "unpaired_edges == 0 across all compiled solids and < 0.05% volume delta across "
+            "analytical, IngeTrazo, FreeCAD B-Rep, and Blender bmesh takeoffs."
+        ),
+    ),
+    ProcessLesson(
+        slug="screen-space-cut-lines-section-parity",
+        title=(
+            "Render flush screen-space section cut lines and true solid interior texture across "
+            "real-time and path-traced views"
+        ),
+        source_project="phiarchitect/fabrica:material-sections",
+        clerk_role="arch-render",
+        process_rule=(
+            "Draw architectural section cut outlines as single-pass flush screen-space extruded "
+            "ribbons (`bias = 0.0`, subtle clip-space depth nudge under `LEQUAL`) separating a "
+            "constant-pixel heavy outer cut envelope (`4.5 px`) from thin interior material seams "
+            "(`1.35 px`), pair CPU-analytic WebGL2 caps (live `cm^2` cut area) and IngeTrazo layer "
+            "hatches with FreeCAD B-Rep slices and Blender `EXACT` Boolean 3D procedural shaders "
+            "whose growth rings orient to per-solid `grain_axis`."
+        ),
+        anti_pattern=(
+            "Using dual-pass overlapping stipple halos with positive 3D normal bias (causing "
+            "Z-fighting dashes and zoom parallax) or relying solely on hollow `Is Camera Ray` "
+            "backface poché that conceals timber end-grain, concrete aggregate, and CLT plies."
+        ),
+        vocabulary_terms=(
+            "Flush Screen-Space Cut Ribbon",
+            "CPU-Analytic Cap Slicer",
+            "Anisotropic Grain Axis",
+            "Solid-Cut Shader Parity",
+        ),
+        verification_gate=(
+            "Solid non-dashed 4.5 px outer cut silhouette verified at >= 2.5x browser zoom plus "
+            "verified end-grain rings and ply orientation in Blender exact Boolean Cycles renders."
+        ),
+    ),
+    ProcessLesson(
+        slug="early-ingetrazo-inspection-cloud-cycles",
+        title=(
+            "Emit early IngeTrazo inspection packs with SavedView tabs before dual-lane cloud "
+            "Cycles and 3-tier archival"
+        ),
+        source_project="phiarchitect/fabrica:material-sections",
+        clerk_role="arch-docent",
+        process_rule=(
+            "Auto-generate an IngeTrazo `v0.6.5.1` Inspection Pack right after Stage 0 "
+            "(`00_Foundation` & `01_Materials` `Capas 2.0` layer folders, preset `SectionPlane` "
+            "cuts with `fill={'pattern':'layers'}`, and 1-click `SavedView` tabs across Overview, "
+            "Sections, and Audits) for early architect review; once approved, dispatch production "
+            "Cycles through dual cloud lanes (`render-ops` — Lane A Render Studio `.igz` stills + "
+            "Lane B Fabrica 3D solid-cut & QHD sweeps) and enforce strict 3-tier artifact hygiene."
+        ),
+        anti_pattern=(
+            "Dumping raw layerless `.igz` files with manual camera hunting, locking local CPUs on "
+            "high-sample Cycles sweeps, or committing multi-megabyte binary renders into Git."
+        ),
+        vocabulary_terms=(
+            "Early Inspection Pack",
+            "1-Click SavedView Tab",
+            "Dual-Lane Cloud Cycles",
+            "Three-Tier Artifact Collection",
+        ),
+        verification_gate=(
+            "Reloaded `.igz` preserves layer_folders, scene_folders, SectionPlanes, and valid "
+            "SavedView UID links; cloud runs teardown cleanly and `projects/*/outputs/` stays "
+            "git-ignored."
+        ),
+    ),
+    ProcessLesson(
+        slug="sequential-systems-dual-framing-edges",
+        title=(
+            "Model buildings as sequential framing edges, member-level junctions, and continuous "
+            "outer vs. discrete room inner shells"
+        ),
+        source_project="phiarchitect/fabrica:cabin-systems",
+        clerk_role="arch-model",
+        process_rule=(
+            "Anchor exterior structure to the foundation chalk perimeter (core growing inward, "
+            "continuous outer sheathing/XPS shells growing outward and lapping the rim joist to "
+            "the mudsill); unfold discrete studs, 3-stud insulated California corners, 3-stud "
+            "U-channel tees (zero solid blocks), flush interlocking double top plates, and "
+            "bearing headers/jacks vs. flat non-bearing head nailers; wrap interior finishes "
+            "room-by-room inside derived cavities; and decouple material-neutral Fundamental Plan "
+            "Geometry (lines, inward sides, bearing/non-bearing roles, topological abut line IDs, "
+            "derived room loops, and 8 in. / 16 in. common modular anchors) from swappable "
+            "Structure Kits (2x6 wood frame vs. 8 in. running-bond CMU block)."
+        ),
+        anti_pattern=(
+            "Drawing walls as single-centerline monolithic ribbons, filling corners or T-junctions "
+            "with solid blocks, mismatching interior/exterior top-plate heights, or hardcoding "
+            "DEPTH_2X6_M into room bounds and butt trims."
+        ),
+        vocabulary_terms=(
+            "Dual Framing Edges",
+            "3-Stud U-Channel Tee",
+            "Continuous Outer vs. Room Inner Shells",
+            "Material-Neutral Plan Geometry",
+        ),
+        verification_gate=(
+            "unpaired_edges == 0 across all 355+ unfolded framing/foundation/roof/shell solids, "
+            "flush Z = wall_h interlocking plates, and 0 solid intersection blocks."
+        ),
+    ),
+    ProcessLesson(
+        slug="compiler-loop-describe-lint-impact",
+        title=(
+            "Layer image-free describe, multi-system code linting, and locked blast-radius "
+            "impact diffs over foundational geometry"
+        ),
+        source_project="phiarchitect/fabrica:cabin-systems",
+        clerk_role="arch-code",
+        process_rule=(
+            "Combine foundational chalk/grid datums and semantic opening anchors (grid_label, "
+            "stud_station, bay_span_m center, door swing) with a three-stage headless compiler "
+            "loop (describe, lint, impact) verifying circulation reachability, net room finish "
+            "areas, IRC R303 daylight ratios, vertical bearing load-path continuity down to "
+            "footings/girders, floor joist span and parallel-partition backing joists, treated "
+            "concrete sill contact, bearing header sizing vs. non-bearing over-framing, 16 in. "
+            "stud / 8 in. masonry module alignment, MEP stud/joist bay awareness, and locked "
+            "exterior invariance across interior partition shifts."
+        ),
+        anti_pattern=(
+            "Letting LLMs or scripts emit raw floating opening coordinates without modular "
+            "anchors, relying on viewport screenshots to check spatial reachability, or "
+            "modifying interior layouts without locking the exterior structural/thermal envelope."
+        ),
+        vocabulary_terms=(
+            "Headless Describe-Lint-Impact Loop",
+            "Semantic Opening Anchor",
+            "Vertical Load-Path Lint",
+            "Locked Blast-Radius Diff",
+        ),
+        verification_gate=(
+            "Baseline compiles with 0 lint findings, injected structural/module faults emit "
+            "deterministic E_*/W_* codes, and partition shifts pass impact(..., locked=...) with "
+            "lock_violations == []."
+        ),
+    ),
+    ProcessLesson(
+        slug="one-sided-bim-sheets-and-ifc-spaces",
+        title=(
+            "Tag closed 3D sheet solids with 1-sided BIM panel classes, stock ObjectType SKUs, "
+            "4 storeys, and watertight IfcSpace rooms"
+        ),
+        source_project="phiarchitect/fabrica:cabin-systems",
+        clerk_role="arch-code",
+        process_rule=(
+            "Avoid tagging closed 6-face 3D sheathing, sheetrock, or rigid-foam solids as "
+            "IfcCovering (which sums front + back + thin edges to ~2.02x real sheet area). "
+            "Classify vertical wall/gable sheets as IfcWall (SHEAR / USERDEFINED), horizontal "
+            "subfloor and ceiling sheetrock lids as IfcSlab (FLOOR / USERDEFINED), and sloped "
+            "roof decks as IfcRoof (GABLE_ROOF) with canonical stock SKUs in "
+            "delivery.object_type and group.definition, bind every element to explicit "
+            "IfcBuildingStorey datums (S00..S03), emit separate watertight IfcSpace room "
+            "air-volumes (room_number='101'.., no material/tag), and capture saved views via "
+            "export_view so live user cameras are never moved."
+        ),
+        anti_pattern=(
+            "Tagging closed 3D drywall/plywood solids as IfcCovering (doubling sheet orders), "
+            "attaching material or tag to IfcSpace entities (failing IFC4/IFC4.3 validation), or "
+            "hijacking the live viewport camera with set_camera + screenshot."
+        ),
+        vocabulary_terms=(
+            "One-Sided Panel Takeoff",
+            "Stock ObjectType SKU",
+            "Watertight IfcSpace Volume",
+            "Dual IFC4 / IFC4.3 Export Gate",
+        ),
+        verification_gate=(
+            "IngeTrazo get_takeoff matches exact 1-sided 4x8 sheet areas (12.00 net subfloor "
+            "sheets on 24x16 ft) and save_ifc exports 358/358 elements cleanly in IFC4 and "
+            "IFC4X3_ADD2."
+        ),
+    ),
 )
 
 
